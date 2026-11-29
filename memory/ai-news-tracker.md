@@ -1,5 +1,25 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-11-29
+
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| Claude-Riemann-Hypothesis-Lean-MIT-Waterloo-Verified | 2026-11-29 | https://www.qbitai.com/2026/11/513484.html | 黎曼猜想 7.6 万行精简版 Lean 证明通过 MIT 与滑铁卢独立断网复现验证，六项检查全通过；Clay 官网仍标 Active，更新既有 Riemann 事件线 |
+| ChinaTelecom-Xing4.1-285B-Ascend910C-8192-Open | 2026-11-29 | https://www.qbitai.com/2026/11/513535.html | 中国电信开源 285B MoE 模型 Xing4.1-Preview，8192 张昇腾 910C 全程训练，32 页报告公开，万亿模型在训（性能官方口径） |
+| Tesla-Emag-Acquisition-Antitrust-Filing | 2026-11-29 | https://www.ithome.com/1/034/034.htm | 特斯拉提请德国卡特尔局批准收购机床商 Emag，Optimus 供应链垂直整合（商报+监管机构，独立信源） |
+| Anthropic-Claude-Sabotage-Denial-Fable52 | 2026-11-29 | https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/ | Anthropic 否认 Claude 被训练破坏工作，承认 Fable 5.2 有意限制 AI 研究能力，定性为过度谨慎 |
+| Sakana-CEO-No-IPO-Sawara-Pretrain | 2026-11-29 | https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/ | Sakana CEO 否认近期 IPO，自研基座 Sawara 本月启动预训练，2027 年初发小模型（一手专访） |
+| US-AIDC-Construction-Worker-Poaching | 2026-11-29 | https://www.ithome.com/1/034/038.htm | CNBC：AI 数据中心抢熟练建筑工，有电气公司单日被挖 42 人，劳动力成算力扩张新瓶颈 |
+| SKHynix-Bonus-230M-KRW-KoreaPM-Hiring | 2026-11-29 | https://www.ithome.com/1/034/036.htm | SK 海力士人均季度奖金 2.3 亿韩元；韩国总理敦促三星/SK 扩招，存储景气成国家就业议题 |
+| China-SpaceDC-Orbital-Test-Platform | 2026-11-29 | https://www.ithome.com/1/033/983.htm | 我国太空数据中心在轨技术试验平台上线，与 SpaceX Starmind、谷歌 Suncatcher 构成中美对照 |
+| Tesla-Cybercab-Texas-1000-Registered | 2026-11-29 | https://www.ithome.com/1/034/037.htm | Cybercab 得州注册破 1000 辆，感恩节单日 285 辆创纪录，Robotaxi 投放爬坡 |
+| Musk-FSD-v15-Two-Weeks | 2026-11-29 | https://www.ithome.com/1/034/032.htm | 马斯克确认 FSD v15 一两周内上线「点哪开哪」功能（本人口径） |
+| US-SchoolDistricts-Ban-Google-AI | 2026-11-29 | https://www.ithome.com/1/033/977.htm | 美国多个学区禁用谷歌 AI 功能，首次指向平台级 AI 功能（Gemini），部分考虑弃用谷歌产品 |
+| CollegeBoard-AI-Hack-Breach | 2026-11-29 | https://www.ithome.com/1/034/039.htm | 黑客用 AI 工具入侵美国大学理事会系统，部分账号信息泄露 |
+| India-Police-WaterCannon-Meta-Protest | 2026-11-29 | https://www.theverge.com/tech/1045256/indian-police-reportedly-turn-water-cannons-on-protesters-outside-meta-offices | 印度警方水炮驱散 Meta 办公室外抗议者，11-23 事件升级为警民对峙 |
+| OpenHarmony-RoboOH-2.0-EmbodiedOS | 2026-11-29 | https://www.ithome.com/1/033/980.htm | 开源鸿蒙社区首个具身智能操作系统 RoboOH 2.0 发布 |
+| Netflix-GPU-Reliability-Distributed | 2026-11-29 | https://www.infoq.cn/article/PdhfyXFhNVWNK5055l2H | Netflix 将 GPU 可靠性视为分布式系统问题，GPU 运维转向系统级容错 |
+
 ## 2026-11-28
 
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
