@@ -1,5 +1,22 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-11-30
+
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| SpaceX-Tesla-3.5T-Merger-Talks-FT | 2026-11-30 | https://www.ithome.com/1/034/255.htm | 消息称 SpaceX 与特斯拉推进 3.5 万亿美元全股票合并，5 人特别委员会谈判、马斯克回避，须流通股 50%+ 批准（FT 独立报道，未达成最终条款） |
+| Amazon-Sell-AI-Chips-Fourth-Pillar-Trainium4 | 2026-11-30 | https://www.ithome.com/1/034/264.htm | 亚马逊确认对外销售自研 AI 芯片，贝索斯称第四支柱；直销对应约 500 亿美元年规模，Trainium4 数月内推出，re:Invent 披露（彭博一手） |
+| Xpeng-IRON-MassProduction-Jan2027-6.3B-Valuation | 2026-11-30 | https://www.infoq.cn/article/yBW8DMsxTdqOzpmqJCCZ | 小鹏机器人业务估值 63 亿美元、9 亿美元融资，IRON 2027 年 1 月量产、三颗图灵芯片 2250 TOPS，何小鹏兼任 CEO（InfoQ 深度采访） |
+| PKU-360-TriPlay-RL-ACL2026-SafetyGaming | 2026-11-30 | https://www.qbitai.com/2026/11/513642.html | 360×北大 ACL 2026 论文：红蓝对抗闭环 RL，红队攻击成功率 98.2%→0.2%，JailBreakBench 攻破率 25.6%→4.6%，代码开源 |
+| SK-KAI-Alliance-100-Firms-100T-KRW | 2026-11-30 | https://en.sedaily.com/business/2026/11/29/sk-aims-to-grow-k-ai-alliance-to-100-firms-worth-68-billion | SK 宣布 K-AI 联盟扩至 100 家企业，目标 100 万亿韩元 AI 生态（多家韩媒独立报道） |
+| Samsung-2nm-Graviton6-Axion3-TSMC-Overflow | 2026-11-30 | https://wccftech.com/samsung-2nm-contender-amazon-graviton-6-google-axion-3-cpus/ | 三星欲以 2nm 抢谷歌 Axion 3、亚马逊 Graviton 6 代工订单，台积电 3nm 产能外溢（单一信源传闻） |
+| Manifold-WorldScape-Policy2.5-RoboDojo-Top | 2026-11-30 | https://www.qbitai.com/2026/11/513753.html | Manifold 世界动作模型 WorldScape Policy 2.5 登顶 RoboDojo-Sim 主榜，超英伟达/OpenAI/PI（官方口径，榜单可核验） |
+| Rocket-India-VibeCoding-Shutdown | 2026-11-30 | https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/ | 印度 vibe coding 公司 Rocket 关停，AI 编码工具头部集中化下区域模仿者出清（TechCrunch 独家） |
+| Tencent-WorkBuddy-Agent-Project | 2026-11-30 | https://www.qbitai.com/2026/11/513721.html | 腾讯 B 端智能体产品 WorkBuddy 立项，内部赛马机制加码 Agent（媒体独家，未经官方确认） |
+| AntGroup-Ming-Image-0.2-Design-Open | 2026-11-30 | https://www.ithome.com/1/034/198.htm | 蚂蚁百灵开源 Ming-Image-0.2-Design 文生图模型，官方称 AA 开放权重榜第一 |
+| Huang-Senate-Hearing-Dec3 | 2026-11-30 | https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week | 黄仁勋定于 12 月 3 日出庭参议院银行委员会公开听证，事件线跟踪更新 |
+| Uber-DeliveryHero-87pct-Tender | 2026-11-30 | https://www.ithome.com/1/034/217.htm | Uber 收购 Delivery Hero 要约获 87.13% 股本支持，预计 2027 年下半年完成 |
+
 ## 2026-11-29
 
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
