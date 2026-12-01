@@ -1,5 +1,28 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-01
+
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| China-LeggedRobot-Export-Control-63号公告 | 2026-12-01 | https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_15dd5d4a7e144c8ebbe2ce80f446d05f.html | 商务部+海关总署63号公告对腿式机器人及关节/软件/技术实施出口管制，12月29日实施，官方一手+Ars Technica 独立英文信源；同日发布智能机器人研发伦理指引 |
+| Nvidia-CCO-ExportCompliance-Expansion | 2026-12-01 | https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs | 英伟达官宣扩大国安与出口管制合规计划：新设首席合规官、全球芯片出口追踪工具，12月3日听证前夕落地（官方一手+TechCrunch） |
+| Nvidia-Board-Sweeping-Reform-Rumor | 2026-12-01 | https://techcrunch.com/2026/11/30/nvidia-is-reportedly-considering-sweeping-changes-to-its-board-following-the-jensen-huang-crisis/ | 消息称英伟达考虑董事会"全面改革"，议员要求作证前公开黄仁勋-特朗普通话记录（TechCrunch/Ars，更新既有事件线） |
+| Anthropic-Delay-Pretrain-OpenAI-Pace-AI | 2026-12-01 | https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/ | Anthropic 发布格密码论文并宣布推迟下一代预训练、呼吁立法放缓；OpenAI 同日发博客呼应但细节少（两大实验室同日转向"主动放缓"） |
+| Nuvacore-CPU-2.2B-SeriesA-Coatue | 2026-12-01 | https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/ | 前苹果工程师 CPU 初创 Nuvacore A 轮 2 亿美元+、估值 22 亿美元，Coatue 领投，瞄准 AI 数据中心 CPU |
+| Gigabyte-Malaysia-Server-Explanation | 2026-12-01 | https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/ | 技嘉证实"现身中国的英伟达服务器"系销往马来西亚订单，转运路径争议仍在（更新东南亚出货事件线） |
+| Memory-Stocks-Rebound-Micron-8pct | 2026-12-01 | https://invezz.com/news/2026/11/30/why-are-micron-sk-hynix-and-sandisk-stocks-rallying-on-monday/ | 美光涨约 8%、SK 海力士/闪迪同步走高，KB 证券称 AI 内存过剩担忧被夸大；美光 12 月财报为验证点 |
+| OpenAI-Astra-200yr-Mystery-20min | 2026-12-01 | https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/ | OpenAI 称 ChatGPT 6.2 Astra 检索史料 20 分钟破解 200 年素描本作者之谜（官方口径） |
+| UK-DWP-AI-Cyberattack-Confirmed | 2026-12-01 | https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/ | 英国首相证实养老金部门网络攻击系 AI 助力，同日 College Board 披露 SAT 数据泄露亦有 AI 参与 |
+| China-Robot-Ethics-Guidelines-5P | 2026-12-01 | https://www.ithome.com/1/034/712.htm | 我国发布智能机器人研发伦理指引：以人为本、公平公正、透明可控、安全可控、责任担当 5 项原则 |
+| ChinaTelecom-Infinigence-JV | 2026-12-01 | https://www.qbitai.com/2026/11/513872.html | 天翼云与无问芯穹合资公司揭牌，共建国产推理引擎+国产芯片算力底座 |
+| MS-China-AI-Chip-Supply-Forecast | 2026-12-01 | https://www.guancha.cn/ZhengZhi/2026_12_01_910556.shtml | 大摩预测 2026-2028 中国国产 AI 芯片年供应 200万/300万/500万颗（预测口径） |
+| Cursor-Renamed-GrokBuild-3x | 2026-12-01 | https://www.ithome.com/1/034/733.htm | xAI 将 Cursor 更名 Grok Build 并入 Grok 矩阵，智能体响应提速 3 倍 |
+| AWS-Quick-AI-Office-Suite | 2026-12-01 | https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/ | AWS 推出 AI 原生办公套件 Quick（Docs/Sheets/Slides），对标 Microsoft 365 与 Google Workspace |
+| VW-Accenture-AI-Engineering-JV | 2026-12-01 | https://www.ithome.com/1/034/702.htm | 大众集团与埃森哲组建 AI 驱动工程合资企业，切入约 698 亿美元工程软件市场 |
+| Google-Backtracks-AI-Training-Policy | 2026-12-01 | https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/ | Google 撤回"阻止 AI 训练须关闭搜索历史"政策，并扩大 SMS 验证解封账号 |
+| Unitree-WangXingxing-Chip-Capacity-Call | 2026-12-01 | https://www.ithome.com/1/034/724.htm | 宇树王兴兴称大规模提升芯片产能是产业迫切需求（人物观点） |
+| HF-Olmicro-AutoFA-OpenSource | 2026-12-01 | https://huggingface.co/blog/ | Hugging Face 开源 Olmicro 小型混合模型并发布 AutoFA 定向改进研究 |
+
 ## 2026-11-30
 
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
@@ -605,75 +628,4 @@
 | Foxconn-Half-AI-Server-Market | 2026-11-01 | https://www.ithome.com/1/020/641.htm | 鸿海刘扬伟：预计数年攻下全球AI服务器约一半份额（高管口径） |
 | WorldModel-NPU-700TOPS | 2026-11-01 | https://www.qbitai.com/2026/10/506866.html | 世界模型首次指导芯片设计：超大核NPU宣称700 TOPS、99%算力可用（公司披露口径） |
 | Westlake-WorldModel-Center | 2026-11-01 | https://www.ithome.com/1/020/611.htm | 西湖大学成立世界模型研究中心——世界模型科研建制化 |
-
-## 2026-10-31
-
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| Intel-Q4-Guidance-Crash-30pct-Record-Drop | 2026-10-31 | https://techcrunch.com/2026/10/30/intels-stock-crashes-knocking-12b-from-governments-stake/ | 英特尔 Q4 指引暴雷股价单日暴跌约30%创历史最大跌幅，美国政府持股浮亏约120亿美元；CEO归因PC下滑于内存涨价——存储超级周期反噬PC链 |
-| Apple-Intelligence-China-Alibaba-Qwen | 2026-10-31 | https://www.theverge.com/tech/1023974/apple-intelligence-china-ios-27-3 | Apple智能官宣入华：接入阿里千问，11/4开发者Beta、12月随iOS 27.3正式发布；中美AI巨头标志性合作 |
-| Anthropic-VSCode-Extension-SupplyChain-Backdoor | 2026-10-31 | https://arstechnica.com/security/2026/10/anthropic-vs-code-extension-on-cursor-backdoored-for-nearly-12-hours/ | Anthropic官方VS Code扩展在Cursor遭供应链攻击植入后门近12小时；上市进程安全信任危机事件线延续 |
-| Anthropic-IPO-High-Junk-Rating-BBplus | 2026-10-31 | https://techcrunch.com/2026/10/30/anthropic-expected-to-receive-high-junk-rating-from-credit-agencies-following-ipo-report-says/ | FT：评级机构KBRA已给予Anthropic BB+发行人评级，IPO后或维持高档位垃圾级——AI烧钱模式被债市正式定价 |
-| OpenAI-Google-Microsoft-AI-Scraping-OptOut-Standard | 2026-10-31 | https://www.theverge.com/tech/1023763/openai-google-microsoft-ai-scraping-standard-opt-out | OpenAI、Google、微软联合推出网站AI抓取opt-out新标准，区分搜索索引与AI训练——训练数据合规化进入标准落地阶段 |
-| Waymo-Toyota-bZ4X-Japan-UK-Robotaxi | 2026-10-31 | https://techcrunch.com/2026/10/30/waymos-next-robotaxi-will-be-a-toyota-bz4x-destined-for-japan-and-the-uk/ | Waymo携手丰田：2027年起在日本测试bZ4X Robotaxi并进军英国，车企直供车辆的新合作路径 |
-| SiliconFlow-HK-IPO-CSRC-Filing | 2026-10-31 | https://www.ithome.com/1/020/369.htm | 硅基流动港股IPO获证监会备案接收：注册用户超千万、年内融资近29亿元，国产AI基础设施上市潮延续 |
-| Claude-New-Fable-Opus-Early-Testing-Rumor | 2026-10-31 | https://www.qbitai.com/2026/10/506674.html | 传闻Anthropic两款新模型（新Fable、新Opus）进入早期测试，实测效果图能力跃升（未经官方确认） |
-| OpenAI-Community-Safety-Report-Teens | 2026-10-31 | https://openai.com/index/community-safety-report-and-new-protections-for-teens | OpenAI发布首份社区安全报告（官方口径）：ChatGPT可自动终止暴力执念对话，推出青少年保护 |
-| TSMC-CoWoS-Price-Hike-10-20pct | 2026-10-31 | https://finance.sina.com.cn/roll/2026-10-27/doc-iniwruyt8899853.shtml | 台积电拟上调CoWoS封装报价10%–20%（10/27窗口外延续）：先进封装成AI算力供给最紧瓶颈之一 |
-| MediaTek-Second-AI-ASIC-Client-2028 | 2026-10-31 | https://www.ithome.com/1/020/400.htm | 联发科再获一家大型云厂商AI芯片ASIC订单（非字节），2028年量产——定制芯片市场向二线设计商打开 |
-| GM-220M-Fine-Smart-Driver-Data | 2026-10-31 | https://arstechnica.com/cars/2026/10/gm-to-pay-220-million-after-selling-customer-smart-driver-data/ | GM因出售Smart Driver驾驶数据被罚2.2亿美元——汽车+AI数据隐私执法标志性案例 |
-| Altman-RAM-Shortage-Cloud-Over-Desktop | 2026-10-31 | https://www.theverge.com/ai-artificial-intelligence/1023820/sam-altman-ram-shortage-cloud-servers | Altman称内存用于云端AI服务器比个人桌面更有价值（官方口径），存储超级周期外溢坐实 |
-| Tsinghua-Infinigence-Zhiyuan-Robot-Learning-Robots | 2026-10-31 | https://www.qbitai.com/2026/10/506662.html | 清华联合无问芯穹、智元提出具身智能新路径：向机器人同伴学习降低数据成本（paper） |
-| Google-EmbeddingGemma2-Five-Modalities | 2026-10-31 | https://www.infoq.cn/article/O6mtiB7FVd0VSDHJe348 | Google发布EmbeddingGemma 2：文本/图像/音频/视频/文档五模态统一嵌入（官方口径） |
-| YuKai-Autonomy-Chip-Compute-Overstated | 2026-10-31 | https://www.ithome.com/1/020/358.htm | 余凯吐槽智驾芯片算力虚标：英伟达按稠密两倍标注、部分厂商放大至6-7倍——算力口径争议 |
-| Tencent-AILab-YeDeheng-ByteDance-Seed | 2026-10-31 | https://www.infoq.cn/article/u23wUVUDcFqL7hLBWXuW | 腾讯AI Lab核心骨干叶德珩（王者绝悟前负责人）加入字节Seed——国内大模型人才战延续 |
-| Apple-Ascendio-Acquisition | 2026-10-31 | https://www.ithome.com/1/020/354.htm | 苹果收购数据工程公司Ascend.io，补AI数据管道能力 |
-| Intel-Fab28-Explosion-2Weeks-600M | 2026-10-31 | https://www.ithome.com/1/020/385.htm | 英特尔以色列Fab28爆炸致停产约两周，Q3+Q4合计损失6亿美元营收（公司披露） |
-| Salesforce-Rune-375M-Acquisition | 2026-10-31 | https://techcrunch.com/2026/10/30/salesforces-ma-spree-continues-with-a-reported-375m-deal-for-defense-tech-startup-rune/ | Salesforce reportedly 3.75亿美元收购国防科技初创Rune，M&A扩张延续 |
-| Google-EnvHarness-Self-Evolving-Agents | 2026-10-31 | https://www.infoq.cn/article/FJqN3mFVyN1lMqHOiegs | Google推出EnvHarness框架：AI智能体在动态环境中自进化学习（paper） |
-
-## 2026-10-30
-
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| Alphabet-13pct-Record-Drop-AI-Search-Monetization | 2026-10-30 | https://www.ithome.com/1/019/773.htm | Alphabet 盘中暴跌超13%创史上最大单日跌幅；谷歌承认 AI 搜索（AI Mode）单位变现低于传统搜索，拟加广告弥补——谷歌 Q3 事件线市场端重大实质进展 |
-| Meta-97.5B-Equity-Raise-Nvidia-AMD-4B-Invest | 2026-10-30 | https://live.euronext.com/en/financial-news/meta-eyes-record-975-billion-equity-raise-fund-ai-expansion | Meta 将股权融资扩容至创纪录 975 亿美元；英伟达与 AMD 合计承诺注资 40 亿美元，芯片供应商与客户资本绑定深化 |
-| Amazon-Q3-AWS-1T-Business-Jassy | 2026-10-30 | https://techcrunch.com/2026/10/29/aws-will-be-a-1t-business-jassy-says-but-first-it-will-spend-big/ | 亚马逊 Q3：AWS 增长强劲，Jassy 称 AWS 将成 1 万亿美元业务、Prime Video 赚数百亿；整体营收未达预期 |
-| Intel-Q3-16.5B-DataCenter-Plus80pct | 2026-10-30 | https://www.ithome.com/1/019/836.htm | 英特尔 Q3 营收 165 亿美元超预期，数据中心业务 +80% 创 15 年最强；Wildcat Lake 低价芯片售罄（高管口径） |
-| Zhiyuan-GO3-Preview-Embodied-Model | 2026-10-30 | https://www.ithome.com/1/019/806.htm | 智元发布具身大模型 GO-3 Preview：演示煎饼果子、便利店值守等长程任务，官方称登顶三大具身榜单 |
-| Nvidia-CEO-Chinese-Spy-Plot-Trump | 2026-10-30 | https://arstechnica.com/tech-policy/2026/10/report-trump-did-nothing-with-intel-that-china-planted-spy-close-to-nvidia-ceo/ | 美媒：美方曾调查针对黄仁勋的中国间谍渗透，特朗普被指为保股价未处理——英伟达政治/地缘风险升温事件线 |
-| Mistral-Large4-Trillion-Open-Weights-Cybersecurity | 2026-10-30 | https://techcrunch.com/2026/10/29/mistral-releases-weights-for-its-trillion-parameter-ai-model-targeting-cybersecurity/ | Mistral 开放约 1 万亿参数模型 Large 4 权重（10/7 预览兑现），主打网络安全/agentic 编码，160+ 语言、100万 token 上下文（官方口径） |
-| Baidu-WuTian-Departure-Wenxin-Next-Week | 2026-10-30 | https://www.ithome.com/1/019/769.htm | 百度集团副总裁吴甜确认离职；知情人士称文心模型下周有新进展，百度世界大会 11 月 12 日 |
-| OpenAI-Model-Spec-Update-Default-Behavior | 2026-10-30 | https://openai.com/index/updated-model-spec | OpenAI 发布重大更新版 Model Spec（官方口径），规范更强模型默认行为与 agent 边界 |
-| Thrive-OpenAI-ADT-Acquisition | 2026-10-30 | https://techcrunch.com/2026/10/29/openai-backed-thrive-holdings-acquires-adt/ | OpenAI 支持的 Thrive Holdings 收购美国家庭安防巨头 ADT，OpenAI 系资本伸向物理安防入口 |
-| NY-RAISE-Act-2.0-Frontier-Slowdown | 2026-10-30 | https://www.nysenate.gov/newsroom/press-releases/2026/andrew-gounardes/sen-gounardes-proposes-major-new-ai-safety-and | 纽约州参议员提 RAISE Act 2.0（提案方口径）：模型构成严重危险时强制开发者减速+透明度披露，州级立法提速 |
-| Microsoft-25B-Bond-AI-Funding | 2026-10-30 | https://www.ithome.com/1/019/753.htm | 微软拟发行至少 250 亿美元债券为 AI 投资筹资（报道口径），巨头转向债务市场供血 |
-| Kimi-Google-Workspace-Gmail-Drive | 2026-10-30 | https://www.ithome.com/1/019/782.htm | 月之暗面 Kimi 接入 Gmail、Google Drive、日历，国产大模型接入海外办公生态 |
-| Iluvatar-CoreX-Tiangai300-H200-Claim | 2026-10-30 | https://www.infoq.cn/article/tFaOHgBe8ENwteobTsLV | 天数智芯公布天垓300实测：部分推理场景达 H200 水平、端侧对标 Thor T5000（公司披露口径） |
-
-## 2026-10-29
-
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| Google-Gemini4-Carbon-Cybersecurity-Restricted | 2026-10-29 | https://www.theverge.com/tech/1021339/google-gemini-4-carbon-cybersecurity-frontier | Google 发布 Gemini 4 Carbon：网络安全前沿模型，登顶 Artificial Analysis 指数，仅面向经审查的防御者（Fairwind），延续 Argon 式受限放行 |
-| SKhynix-Q3-104T-KRW-Profit-632pct | 2026-10-29 | https://www.yna.co.kr/amp/view/AKR20261028028052527 | SK 海力士 Q3 营收 104.6 万亿韩元（首破百万亿）、营业利润 +632%，2027–28 产能五成被预订，供给紧张至 2030 |
-| Microsoft-FY27Q1-Azure-33.2B-OpenAI-10B | 2026-10-29 | https://techcrunch.com/2026/10/28/microsoft-just-shared-azures-actual-revenue-in-dollars-33-2-billion/ | 微软首次披露 Azure 单季收入 332 亿美元、来自 OpenAI 收入 100 亿美元；FY27Q1 营收 922.79 亿 +19% |
-| Nvidia-Oracle-VeraRubin-Gigawatt-OCI | 2026-10-29 | https://nvidianews.nvidia.com/news/nvidia-and-oracle-expand-nvidia-vera-rubin-to-multi-gigawatt-scale-and-bring-nvidia-vera-cpu-to-oracle-cloud-infrastructure | NVIDIA×Oracle：Vera Rubin NVL72 在 OCI 扩容至吉瓦级，Vera CPU 实例上线（Tom's Hardware 有独立实测） |
-| Anthropic-Agent-Breach-12h-ReversingLabs | 2026-10-29 | https://www.reversinglabs.com/blog/anthropic-third-party-software-breach | ReversingLabs 红队披露：AI Agent 12 小时经第三方软件攻破 Anthropic 内部系统，访问会议记录与薪酬（10/28 事件线细节补完） |
-| DOJ-Nvidia-HuggingFace-Inquiry-12.93B | 2026-10-29 | https://www.ithome.com/1/019/272.htm | 彭博：美司法部问询英伟达 129.3 亿美元收购 Hugging Face 交易（报道口径） |
-| Google-Q3-Ad-Slowdown-Stock-Down7pct | 2026-10-29 | https://www.ithome.com/1/019/261.htm | 谷歌 Q3 净利 +105% 但广告放缓，AI 变现焦虑致盘后跌逾 7% |
-| DOE-5B-Nuclear-Loan-DataCenters | 2026-10-29 | https://techcrunch.com/2026/10/28/trump-doe-loans-5b-to-nuclear-plants-that-will-power-data-centers/ | 美能源部 50 亿美元贷款支持为数据中心供电的核电站 |
-| Norway-Media-Meta-AI-Scraping-Injunction | 2026-10-29 | https://pressgazette.co.uk/news/norwegian-media-companies-take-meta-to-court-over-ai-scraping-terms/ | 挪威十大媒体诉 Meta 申请禁令，阻止新版条款下 AI 抓取 |
-| Clover-35B-Diffusion-LM-Agent | 2026-10-29 | https://www.infoq.cn/article/0tgCLAMXFiFo0Dco5P9m | 深圳团队扩散语言模型 Clover 扩至 35B，Agent 任务耗时约为 Jev 一半 |
-| Anthropic-Letter-Newsom-Judicial-Blocking | 2026-10-29 | https://www.ithome.com/1/019/271.htm | Anthropic 致信加州州长：法院应有权阻止严重风险 AI 模型 |
-| Marvell-Lumentum-Acquisition-Rumor | 2026-10-29 | https://www.ithome.com/1/019/279.htm | 彭博：Marvell 最快下周宣布收购 Lumentum（知情人士口径） |
-| China-LLM-PriceWar-1Fold-80pct | 2026-10-29 | https://www.infoq.cn/article/ejtljxPixrIuUsGYi5xa | 中国大模型价格战：大客户 1 折、四个月降价 80% |
-| Anthropic-Enterprise-AI-Spend-Tools | 2026-10-29 | https://techcrunch.com/2026/10/28/anthropic-just-launched-tools-to-show-companies-what-their-ai-spending-is-buying/ | Anthropic 推企业 AI 支出可视化工具（ROI 透明层） |
-| Nvidia-OpenSource-Transcription-Model | 2026-10-29 | https://techcrunch.com/2026/10/28/voice-ai-in-vogue-nvidia-releases-new-open-transcription-model/ | Nvidia 发布开源语音转写模型 |
-| FCC-TP-LINK-WiFi8-Denied | 2026-10-29 | https://www.ithome.com/1/019/229.htm | FCC 再度驳回 TP-LINK Wi-Fi 8 路由器在美销售申请 |
-| Upwind-400M-Rejected-Datadog | 2026-10-29 | https://techcrunch.com/2026/10/28/upwind-raises-400m-after-walking-away-from-datadog-acquisition-offer/ | Upwind 拒 Datadog 要约后融资 4 亿美元 |
-| Memory-Price-Used-iPhone-Rally | 2026-10-29 | https://www.ithome.com/1/019/231.htm | 存储涨价外溢：二手 iPhone 15 Pro Max 回涨 30%+ |
-| China-5Axis-MachineTool-Orders-2026Q2 | 2026-10-29 | https://www.ithome.com/1/019/228.htm | AI 服务器 PCB 拉动国产五轴机床订单排至明年 Q2 |
-| OpenAI-ServiceNow-Expansion | 2026-10-29 | https://openai.com/index/openai-servicenow-partnership-expansion | OpenAI×ServiceNow 扩大企业合作（仅官方口径） |
-| xAI-Buyout-Resident-Houses-Noise | 2026-10-29 | https://www.ithome.com/1/019/222.htm | xAI 被曝拟直接收购起诉数据中心噪声的居民房产 |
 
