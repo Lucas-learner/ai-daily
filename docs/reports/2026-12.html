@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📰 AI日报 | 2026-12</title>
+<script>
+(function () {
+  var t = localStorage.getItem('ai-daily-theme');
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+:root {
+  --bg: #f5f6f8; --card: #ffffff; --text: #24292f; --strong: #111318;
+  --muted: #6b7280; --border: #e3e6ea; --link: #2563eb;
+  --chip-bg: #eef1f4; --code-bg: #f1f3f5;
+  --topbar-bg: rgba(255, 255, 255, 0.85);
+  --shadow: 0 1px 2px rgba(16,24,40,0.05), 0 4px 16px rgba(16,24,40,0.06);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1115; --card: #171a20; --text: #d3d7dd; --strong: #f0f2f5;
+    --muted: #9aa1ab; --border: #2a2f38; --link: #6ea8fe;
+    --chip-bg: #23272f; --code-bg: #23262d;
+    --topbar-bg: rgba(23, 26, 32, 0.85);
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.35);
+    color-scheme: dark;
+
+  }
+}
+:root[data-theme="dark"] {
+    --bg: #0f1115; --card: #171a20; --text: #d3d7dd; --strong: #f0f2f5;
+    --muted: #9aa1ab; --border: #2a2f38; --link: #6ea8fe;
+    --chip-bg: #23272f; --code-bg: #23262d;
+    --topbar-bg: rgba(23, 26, 32, 0.85);
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.35);
+    color-scheme: dark;
+
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.8;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  transition: background 0.2s, color 0.2s;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* 顶栏 */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 20px; background: var(--topbar-bg);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.site-title { font-weight: 700; color: var(--strong); }
+.site-title:hover { text-decoration: none; }
+.theme-toggle {
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  border-radius: 999px; padding: 4px 14px; font-size: 13px; cursor: pointer;
+}
+
+/* 布局：移动端单列，桌面端带目录侧栏 */
+.layout { max-width: 860px; margin: 0 auto; padding: 20px 16px 64px; }
+@media (min-width: 1024px) {
+  .layout.with-toc {
+    max-width: 1180px; display: grid;
+    grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start;
+  }
+}
+.content {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; box-shadow: var(--shadow); padding: 24px 20px;
+}
+@media (min-width: 640px) { .content { padding: 36px 40px; } }
+
+/* 日期目录（TOC）：移动端折叠顶栏，桌面端 sticky 侧栏 */
+.toc { position: sticky; top: 54px; z-index: 40; margin-bottom: 16px; }
+.toc-toggle {
+  width: 100%; text-align: left; font-size: 15px; cursor: pointer;
+  color: var(--text); background: var(--card);
+  border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+  box-shadow: var(--shadow);
+}
+.toc-list {
+  display: none; list-style: none; margin: 8px 0 0; padding: 8px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: var(--shadow); max-height: 55vh; overflow-y: auto;
+}
+.toc.open .toc-list { display: block; }
+.toc-list a {
+  display: block; padding: 6px 10px; border-radius: 8px;
+  color: var(--muted); font-size: 14px;
+}
+.toc-list a:hover { background: var(--chip-bg); text-decoration: none; }
+.toc-list a.active { color: var(--link); background: var(--chip-bg); font-weight: 600; }
+@media (min-width: 1024px) {
+  .toc { top: 70px; margin-bottom: 0; }
+  .toc-toggle { display: none; }
+  .toc-list {
+    display: block; border: none; background: transparent; box-shadow: none;
+    padding: 0; max-height: calc(100vh - 100px);
+  }
+}
+
+/* 返回顶部 */
+.back-to-top {
+  position: fixed; right: 20px; bottom: 24px; z-index: 60;
+  width: 44px; height: 44px; border-radius: 50%; font-size: 18px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  box-shadow: var(--shadow); opacity: 0; visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+.back-to-top.show { opacity: 1; visibility: visible; }
+
+/* 中文排版：标题层级对比、段落间距 */
+h1 { font-size: 1.65rem; line-height: 1.35; margin: 0 0 0.4em; color: var(--strong); }
+h2 {
+  font-size: 1.35rem; margin: 1.8em 0 0.6em; padding-top: 0.5em;
+  border-top: 1px solid var(--border); color: var(--strong); scroll-margin-top: 70px;
+}
+h3 { font-size: 1.1rem; margin: 1.4em 0 0.4em; color: var(--strong); }
+p { margin: 0.9em 0; }
+ul, ol { padding-left: 1.5em; }
+li { margin: 0.35em 0; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.6em 0; }
+strong { color: var(--strong); }
+code {
+  background: var(--code-bg); padding: 2px 6px; border-radius: 6px; font-size: 0.88em;
+  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+pre { background: var(--code-bg); padding: 14px; border-radius: 10px; overflow-x: auto; }
+pre code { background: transparent; padding: 0; }
+blockquote { margin: 1em 0; padding: 0.2em 1em; border-left: 3px solid var(--border); color: var(--muted); }
+table { border-collapse: collapse; width: 100%; margin: 1.2em 0; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+th { background: var(--chip-bg); }
+.meta { color: var(--muted); font-size: 0.9em; }
+
+/* 索引页卡片 */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; box-shadow: var(--shadow); padding: 20px; margin: 16px 0;
+}
+.card h2 { border-top: none; padding-top: 0; margin-top: 0; font-size: 1.2rem; }
+.ongoing-highlights ul { margin: 0; padding-left: 1.35em; }
+.ongoing-highlights li { margin: 0.8em 0; }
+.ongoing-highlights li div { color: var(--muted); font-size: 0.92em; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="site-title" href="../index.html">📰 AI日报</a>
+  <button id="themeToggle" class="theme-toggle" type="button">🌗 自动</button>
+</header>
+<div class="layout">
+
+<main class="content">
+<h1 id="ai-2026-12">📰 AI日报 | 2026-12</h1>
+<p><em>本文件汇总 2026-12 月所有日报，按日期逆序排列。</em></p>
+<hr />
+<h2 id="2026-12-01">【2026-12-01】</h2>
+<p><em>本期覆盖 11月30日 08:00 至 12月1日 08:00（北京时间）。</em></p>
+<h3 id="_1">🔥 头条</h3>
+<p>🚨 <strong>中国对腿式机器人相关物项实施出口管制，12月29日起实施</strong></p>
+<ul>
+<li><strong>来源</strong>：<a href="https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_15dd5d4a7e144c8ebbe2ce80f446d05f.html">商务部官网公告</a> / <a href="https://www.cls.cn/detail/2548618">财联社·商务部答记者问</a> / <a href="https://www.ithome.com/1/034/714.htm">IT之家</a> / <a href="https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/">Ars Technica</a> | <strong>时间</strong>：11月30日</li>
+<li>商务部会同海关总署发布 2026 年第 63 号公告，对 2B905.a 类"腿式机器人"及其一体化关节、专用软件和技术实施出口管制，12 月 29 日起正式实施。商务部发言人称相关物项军民两用属性明显、可用于侦察排爆等军事领域，已向建立出口管制对话机制的国家和地区通报。Ars Technica 分析称新规可能阻断美国获取中国机器人硬件。同日我国还发布了智能机器人研发伦理指引（见核心动态），构成"一手管制出口、一手立伦理规范"的软硬两手组合。</li>
+</ul>
+<p>信号：此前是美国单方面考虑限制进口中国机器人补贴，如今机器人核心硬件进入中美双向管制清单——宇树、智元等的出海与 Figure/Tesla 的供应链采购都将直面新规，具身智能的全球分工开始被地缘政治重新切分。</p>
+<hr />
+<p>⚖️ <strong>听证前夜，英伟达宣布扩大出口管制合规体系并传董事会"全面改革"（更新）</strong></p>
+<ul>
+<li><strong>来源</strong>：<a href="https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs">NVIDIA Newsroom（官方）</a> / <a href="https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/">TechCrunch</a> / <a href="https://arstechnica.com/tech-policy/2026/11/nvidia-ceo-faces-congressional-grilling-on-china-spying-megaspeed-trump-ties/">Ars Technica</a> / <a href="https://www.ithome.com/1/034/761.htm">IT之家</a> | <strong>时间</strong>：11月30日</li>
+<li>12 月 3 日黄仁勋 Senate 听证前夕，英伟达官宣扩大国家安全与出口管制合规计划：新设首席合规官（直接向黄仁勋与董事会汇报）、对全球 AI 芯片出口部署追踪工具，配合 11 月 17 日董事会已设立的国安监督委员会。同日消息称英伟达正考虑对董事会进行"全面改革"（TechCrunch，未披露方案）；国会议员同时要求公司在作证前公开黄仁勋与特朗普的通话记录，焦点包括对华芯片销售与所谓"间谍活动"质疑。TechCrunch 指出 CCO 直接向 CEO 汇报的安排本身已引发治理争议。</li>
+</ul>
+<p>信号：合规从临时应对变成常设制度成本——"芯片流向追踪"被写进公司治理结构，意味着"算力流向管制"正在成为全球芯片巨头的标准配置；听证会当天的问答将检验这套姿态能否换取政治缓冲。</p>
+<h3 id="_2">📌 核心动态</h3>
+<p>🧭 <strong>Anthropic 推迟下一代模型预训练，OpenAI 同日呼应"人类必须掌控未来"</strong></p>
+<ul>
+<li><strong>来源</strong>：<a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/">TechCrunch</a> / <a href="https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/">Ars Technica</a> / <a href="https://openai.com/index/people-must-remain-in-control-of-the-future">OpenAI 官方博客</a> / <a href="https://www.ithome.com/1/034/727.htm">IT之家</a> | <strong>时间</strong>：11月30日</li>
+<li>Anthropic 于 11 月 30 日发布格密码（lattice-based）理论论文（称当前结果尚不对现实安全系统构成威胁），CEO 阿莫迪同日宣布已推迟下一代模型预训练以提升安全性，并公开呼吁立法放缓前沿 AI 发展。OpenAI 同日发布立场文章呼应，但 TechCrunch 指出其缺少 Anthropic 那样的具体承诺；OpenAI 首席研究官亦警告研究员远离可能攻破密码体系的数学难题。详情：这是前沿实验室首次因"自我改进/密码能力"安全担忧主动推迟预训练，恰逢 RSA 攻破恐慌舆情期。</li>
+</ul>
+<p>信号：两大实验室罕见同日转向"主动放缓"，监管叙事从政府侧（白宫工作组）升级为行业自我限速；但"放缓呼吁"能否落到可核查的暂停承诺，OpenAI 的"minus the details"已经给出了第一层答案。</p>
+<hr />
+<p>💰 <strong>前苹果工程师创办的 CPU 初创 Nuvacore 完成 2 亿美元+ A 轮，估值 22 亿美元</strong></p>
+<ul>
+<li><strong>来源</strong>：<a href="https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/">TechCrunch</a> / <a href="https://www.ithome.com/1/034/733.htm">IT之家</a> | <strong>时间</strong>：11月30日</li>
+<li>Nuvacore 由前苹果芯片工程师联合创立，本轮 Coatue 领投，融资超 2 亿美元，估值 22 亿美元，瞄准 AI 数据中心 CPU。A 轮即达 22 亿美元估值，在半导体初创中属顶格水平。</li>
+</ul>
+<p>信号：AI 算力叙事从 GPU 向"AI 原生 CPU"扩展——当 GPU 供给被出口管制和产能锁死，围绕数据中心 CPU 的新架构窗口正在被资本提前定价。</p>
+<hr />
+<p>🔍 <strong>技嘉回应"英伟达服务器现身中国"：涉事订单销往马来西亚（更新）</strong></p>
+<ul>
+<li><strong>来源</strong>：<a href="https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/">TechCrunch</a> | <strong>时间</strong>：11月30日</li>
+<li>针对"有英伟达服务器出现在中国"的报道，技嘉回应称涉事服务器系销往马来西亚的客户订单，并非直接发往中国。但芯片经东南亚第三国转运再流入中国的路径持续受到美国会质疑，也是 12 月 3 日听证的核心争议之一。</li>
+</ul>
+<p>信号：这是 12 月 3 日听证争议的关键事实核查点——"马来西亚订单"解释了单台设备，但无法解释整条转运路径，听证会上这将成为攻防焦点。</p>
+<hr />
+<p>📈 <strong>存储股集体反弹：美光涨约 8%，韩券商称"AI 内存供应过剩担忧被夸大"</strong></p>
+<ul>
+<li><strong>来源</strong>：<a href="https://invezz.com/news/2026/11/30/why-are-micron-sk-hynix-and-sandisk-stocks-rallying-on-monday/">Invezz</a> / <a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262328059-micron-stock-forecast-kb-securities-says-ai-memory-oversupply-fears-overblown-tradingkey">TradingKey</a> | <strong>时间</strong>：11月30日–12月1日</li>
+<li>11 月 30 日（周一）美光股价上涨约 8%，SK 海力士、闪迪同步走高。KB 证券报告称 AI 内存供应过剩担忧被夸大，HBM 生产正占用更多 DRAM 晶圆；美光 11 月曾因获利回吐大跌超 20%，12 月将迎来关键财报。</li>
+</ul>
+<p>信号："AI 内存是否过剩"的多空博弈进入财报验证期——HBM 挤占常规 DRAM 产能的逻辑与"远期过剩"的叙事正面相撞，12 月美光财报是第一个裁判。</p>
+<hr />
+<p>🤖 <strong>我国发布智能机器人研发伦理指引，明确以人为本等 5 项基本原则</strong></p>
+<ul>
+<li><strong>来源</strong>：<a href="https://www.ithome.com/1/034/712.htm">IT之家</a> | <strong>时间</strong>：11月30日</li>
+<li>我国发布智能机器人研发伦理指引，明确以人为本、公平公正、透明可控、安全可控、责任担当等 5 项基本原则，规范智能机器人（含人形/具身智能）研发活动。</li>
+</ul>
+<p>信号：与腿式机器人出口管制同日构成国家级具身智能治理框架——中国率先给出"伦理指引 + 出口管制"的双层答案，具身智能的监管基建竞速已经开始。</p>
+<h3 id="_3">📎 其他要闻</h3>
+<ul>
+<li><strong><a href="https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/">Anthropic/OpenAI 之外：OpenAI 称 ChatGPT 6.2 Astra 20 分钟破解 200 年历史素描本作者之谜</a></strong>（11月30日，官方口径）：TechCrunch 标题同时提示"这是对未来的警示"，能力展示与真伪鉴定行业的冲击被并置讨论。</li>
+<li><strong><a href="https://www.ithome.com/1/034/733.htm">马斯克 AI 版图整合：Cursor 更名 Grok Build，智能体响应提速 3 倍</a></strong>（11月30日）：Cursor 收购后正式并入 Grok 品牌矩阵，AI 编程工具市场头部整合持续。</li>
+<li><strong><a href="https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/">亚马逊 AWS 推出 AI 原生办公套件 Quick</a></strong>（11月30日）：由智能体驱动的 Docs/Sheets/Slides 直接对标 Microsoft 365 与 Google Workspace，生产力软件三强格局出现新变量。</li>
+<li><strong><a href="https://www.ithome.com/1/034/702.htm">大众集团与埃森哲组建 AI 驱动工程合资企业</a></strong>（11月30日）：切入约 698 亿美元规模的工程软件市场，AI 进入汽车核心研发环节。</li>
+<li><strong><a href="https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/">Google 撤回"阻止 AI 训练须关闭搜索历史"争议政策</a></strong>（11月30日）：同日扩大 SMS 验证解封账号，回应此前的 AI 编程账号封禁风波。</li>
+<li><strong><a href="https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/">英国确认养老金部门网络攻击由 AI 助力实施</a></strong>（11月30日）：政府官方定性，AI 被用于攻击关键政务基础设施成新趋势。</li>
+<li><strong><a href="https://www.qbitai.com/2026/11/513872.html">中国电信天翼云与无问芯穹合资公司揭牌</a></strong>（11月30日）：运营商国家队 + 国产推理引擎的"芯片—引擎—云"垂直整合样本。</li>
+<li><strong><a href="https://www.ithome.com/1/034/724.htm">宇树王兴兴：大规模提升芯片产能是产业发展的迫切需求</a></strong>（11月30日）：头部机器人公司从终端需求侧喊话芯片产能。</li>
+<li><strong><a href="https://www.guancha.cn/ZhengZhi/2026_12_01_910556.shtml?s=zwyxgtjbt">大摩：2026–2028 年中国国产 AI 芯片年供应约 200万/300万/500万颗</a></strong>（12月1日，大摩预测口径）：华尔街重估"出口管制倒逼国产替代"的规模化节奏。</li>
+<li><strong><a href="https://huggingface.co/blog/">Hugging Face 开源 Olmicro 小型混合模型并发布 AutoFA 研究</a></strong>（11月30日）：端侧/低成本部署与"定向改进 AI 模型"的开源探索（官方博客）。</li>
+</ul>
+<h3 id="_4">💡 今日洞察</h3>
+<p><strong>具身智能进入双向管制时代，全球 AI 产业链开始按地缘政治重新切分。</strong> 12 月的第一天，两条新闻同时落地：中国宣布对腿式机器人及关节、软件实施出口管制，美国国会议员则在听证前夜要求英伟达公开黄仁勋与特朗普的通话记录。此前三个月的行业叙事是"算力饥渴"——谁家抢到芯片和电力，谁就能训练更大的模型；而从今天起，叙事变成了"算力与硬件的流向管理"：芯片要装追踪工具，机器人关节要许可证。英伟达新设首席合规官、直接向 CEO 汇报，说明这已不是公关姿态而是组织重构。值得警惕的是对称性陷阱：管制清单越拉越长，每一方都以"国家安全"为由收紧出口，最终受伤最深的可能是依赖全球分工的创新效率——无论是宇树出海，还是 Figure 采购中国关节。接下来看 12 月 3 日黄仁勋作证的实际火力，以及机器人管制是否引发美国的对等反制清单。</p>
+<hr />
+</main>
+</div>
+<button id="backToTop" class="back-to-top" type="button" aria-label="返回顶部">↑</button>
+<script>
+(function () {
+  // 主题切换：自动 → 浅色 → 深色 循环，选择存 localStorage
+  var themeBtn = document.getElementById('themeToggle');
+  function applyTheme(t) {
+    if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    if (themeBtn) themeBtn.textContent = t === 'dark' ? '🌙 深色' : t === 'light' ? '☀️ 浅色' : '🌗 自动';
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var cur = localStorage.getItem('ai-daily-theme') || 'auto';
+      var next = cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto';
+      localStorage.setItem('ai-daily-theme', next);
+      applyTheme(next);
+    });
+    applyTheme(localStorage.getItem('ai-daily-theme') || 'auto');
+  }
+
+  // 返回顶部
+  var backToTop = document.getElementById('backToTop');
+  if (backToTop) {
+    window.addEventListener('scroll', function () {
+      backToTop.classList.toggle('show', window.scrollY > 600);
+    }, { passive: true });
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // 移动端目录折叠（桌面端由 CSS 强制展开）
+  var toc = document.getElementById('toc');
+  var tocToggle = document.getElementById('tocToggle');
+  if (toc && tocToggle) {
+    tocToggle.addEventListener('click', function () {
+      var open = toc.classList.toggle('open');
+      tocToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    toc.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A' && window.innerWidth < 1024) toc.classList.remove('open');
+    });
+  }
+
+  // 当前阅读位置在目录中高亮
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-list a[href^="#"]'));
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    var linkById = {};
+    var headings = [];
+    tocLinks.forEach(function (a) {
+      var h = document.getElementById(a.getAttribute('href').slice(1));
+      if (h) { linkById[h.id] = a; headings.push(h); }
+    });
+    var visible = {};
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting; });
+      for (var i = 0; i < headings.length; i++) {
+        if (visible[headings[i].id]) {
+          tocLinks.forEach(function (a) { a.classList.remove('active'); });
+          linkById[headings[i].id].classList.add('active');
+          break;
+        }
+      }
+    }, { rootMargin: '-70px 0px -65% 0px', threshold: 0 });
+    headings.forEach(function (h) { observer.observe(h); });
+  }
+})();
+</script>
+</body>
+</html>
