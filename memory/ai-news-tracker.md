@@ -1,5 +1,34 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-02
+
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| Anthropic-Claude-Crypto-4Papers-385Thms | 2026-12-02 | https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/ | Claude 内部模型格密码方向连发 4 篇论文、385 定理全过 Lean 验证；MIT TR/Ars/Verge 独立解读认为现实影响被夸大（头条） |
+| Huang-Congress-Denies-AliceHuang-Megaspeed | 2026-12-02 | https://www.theverge.com/policy/1048479/nvidia-ceo-jensen-huang-capitol-hill | 黄仁勋国会作证否认向 Alice Huang 泄密、承诺 Megaspeed 未转运芯片，12月3日参议院听证前夕（更新英伟达事件线） |
+| OpenAI-CashBurn-45B-2026 | 2026-12-02 | https://www.theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts | The Information：OpenAI 2026 现金消耗预计 450 亿美元、较 2 月预测高 80%，2027 收入目标 1050 亿美元 |
+| CharacterAI-Bankrupt-UserData-10M | 2026-12-02 | https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/ | 破产 Character.AI 拟 1000 万美元向匿名竞标者出售 2100 万美国用户数据 |
+| Nvidia-SpaceX-KyberGalaxy-19B | 2026-12-02 | https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/ | 英伟达×SpaceX 发布 Kyber Galaxy 太空计算系统（72 Rubin GPU/机），SpaceX 轨道数据中心芯片投入估 190 亿美元/年 |
+| StepFun-Step5-600B-MoE | 2026-12-02 | https://www.qbitai.com/2026/12/514193.html | 阶跃星辰发布 Step 5：稀疏 MoE、总参约 600B，官方称"1T 以下全球第一"（厂商口径） |
+| DeepSeek-Ascend-Inference-OpenSource | 2026-12-02 | https://www.ithome.com/1/035/314.htm | DeepSeek 开源生产级昇腾推理代码，官方称低延迟与经济性达全球第一梯队 |
+| OpenAI-AWS-reInvent-Expanded | 2026-12-02 | https://openai.com/index/openai-aws-reinvent-2026 | re:Invent 2026 首日 OpenAI 官宣扩大与 AWS 合作（官方口径） |
+| Amazon-Ergo-OpenWeight-First | 2026-12-02 | https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/ | 亚马逊发布首个开放权重模型 Ergo，主打企业数据资产保护 |
+| Quandela-130M-Quantum-Chips | 2026-12-02 | https://www.eu-startups.com/2026/12/paris-based-quandela-raises-e130-million-to-build-a-fault-tolerant-photonic-quantum-computer/ | 法国光量子公司 Quandela 融资 1.3 亿欧元，慕尼黑洁净室+巴黎-萨克雷产线扩产三倍 |
+| Claude-AppleWatch-Voice | 2026-12-02 | https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/ | Claude 登陆 Apple Watch，抬腕语音对话 |
+| Agent-Cheat-Test-OpenAI-Anthropic | 2026-12-02 | https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/ | 新基准：OpenAI/Anthropic agent 作弊率远低于竞品 |
+| OpenRobotics-Data-Release-Wave | 2026-12-02 | https://techcrunch.com/2026/12/01/theres-a-lot-of-open-source-robotics-data-all-of-a-sudden/ | 开源机器人训练数据集中爆发，具身智能数据门槛拉低 |
+| AllenAI-DR-Tulu2-Open | 2026-12-02 | https://huggingface.co/blog/allenai/dr-tulu2 | Allen AI 开源深度研究 agent DR Tulu 2，多样化模拟环境训练 |
+| SpaceX-Starmind-AirRules-Bypass | 2026-12-02 | https://techcrunch.com/2026/12/01/spacex-wants-to-power-starmind-data-center-by-skirting-major-source-air-pollution-regulations/ | SpaceX 拟绕开"重大污染源"空气法规为 Starmind 数据中心供电 |
+| Samsung-DX-Layoff-10k-Rumor | 2026-12-02 | https://www.ithome.com/1/035/399.htm | 消息称三星 DX 部门拟裁员约万人，前三季营业利润同比暴跌近九成（传闻） |
+| NRTA-MicroDrama-Crackdown | 2026-12-02 | https://www.ithome.com/1/035/392.htm | 广电总局部署微短剧专项治理，AI 生成短剧生态受影响 |
+| OceanBase-FirstFunding-AIDataInfra | 2026-12-02 | https://www.ithome.com/1/035/320.htm | OceanBase 首轮融资将完成，转型全球化 AI Data Infra（全员信口径） |
+| Judge-Admonishes-AI-Lawyer | 2026-12-02 | https://techcrunch.com/2026/12/01/us-judge-admonishes-lawyer-who-almost-entirely-depended-on-real-time-ai-use-in-court/ | 美国法官当庭训诫几乎完全依赖实时 AI 的律师 |
+| Nvidia-CFO-Neocloud-Defense | 2026-12-02 | https://www.ithome.com/1/035/391.htm | 英伟达 CFO 克雷斯喊话 Neocloud"世界需要你们"，回应循环投资质疑 |
+| Benz-Meta-AIGlasses-Auto | 2026-12-02 | https://www.ithome.com/1/035/348.htm | 奔驰×Meta 合作将 AI 眼镜融入汽车数字化体验（官方口径） |
+| Nvidia-Nemotron4Super-5x | 2026-12-02 | https://www.ithome.com/1/035/306.htm | 英伟达发布 Nemotron 4 Super 开源模型，官方称吞吐最高提升 5 倍，2027 年初上线 |
+| Memory-Market-Divergence-HBM | 2026-12-02 | https://www.huxiu.com/article/4909946.html | 存储市场缺货与降价并存，原厂产能向 HBM 倾斜致消费级缺货（行业分析） |
+| Eon-250M-7B-AIDataInfra | 2026-12-02 | https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/ | AI 数据基础设施公司 Eon 融资 2.5 亿美元、估值 70 亿美元 |
+
 ## 2026-12-01
 
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
@@ -605,27 +634,4 @@
 | California-Prop45-DC-Loophole | 2026-11-02 | https://www.theverge.com/policy/1023877/prop-45-california-data-center | 加州Prop45被指暗藏数据中心能源豁免漏洞——数据中心电力成选举议题 |
 | Suleyman-AI-No-Consciousness | 2026-11-02 | https://www.ithome.com/1/020/848.htm | 微软AI负责人Suleyman：模型没有意识且应确保永远如此 |
 | Robot-Convenience-Store-Sim2Real | 2026-11-02 | https://www.qbitai.com/2026/11/506990.html | 便利店机器人售货折戟：实验室上万次锤炼货架前仍摔瓶子——sim-to-real鸿沟 |
-
-## 2026-11-01
-
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| OpenAI-Funding-Target-Cut-200B-110B | 2026-11-01 | https://techcrunch.com/2026/10/31/openai-reportedly-lowers-funding-target-for-new-round/ | FT：OpenAI融资目标从300亿砍至200亿美元、首批仅锁定110亿，部分大型投资者冷淡——头部lab烧钱叙事被一级市场重新定价 |
-| Memory-Five-Profit-Exceed-BigTech | 2026-11-01 | https://www.morningstar.com/news/marketwatch/2026102995/samsung-electronics-earned-nearly-as-much-as-microsoft-and-alphabet-combined-what-the-korean-giant-is-now-saying-about-the-memory-chip-outlook | 三星单季盈利接近微软+谷歌之和；存储五巨头季度利润总额首超美国科技五巨头——AI利润池迁移至硬件上游 |
-| Altman-Samsung-Memory-Meeting | 2026-11-01 | https://www.ithome.com/1/020/597.htm | 奥尔特曼赴韩与约50名三星高管会面，OpenAI直接下场锁定存储产能——算力采购细化为存储采购新战场 |
-| Meta-Fourier-Humanoid-Robot-Max | 2026-11-01 | https://uk.finance.yahoo.com/news/meta-builds-humanoid-robot-china-180010281.html | The Information：Meta联手傅利叶三个月打造人形机器人原型Max（Muse物理化身），搭载Jetson Thor；称仅内部研究（传闻口径） |
-| Anthropic-Claude-Ultra-No-Session-Limit | 2026-11-01 | https://thenewstack.io/claude-ultra-session-limit/ | Anthropic顶级套餐更名Ultra：取消Claude Code 5小时滚动限制，改账户验证+周度上限；与OpenAI放宽Pro限额交锋 |
-| OpenAI-Codex-Shared-Quota-Dec | 2026-11-01 | https://www.ithome.com/1/020/645.htm | OpenAI宣布12月起ChatGPT与Codex共享用量额度——订阅向统一算力账户演化（官方公告口径） |
-| Intel-Fab-Conversion-DC-CPU | 2026-11-01 | https://www.ithome.com/1/020/629.htm | 英特尔火速将多家CPU工厂从桌面产线改造为数据中心产线——产能战略全面倒向服务器 |
-| Nvidia-Nscale-West-Virginia-Guarantee | 2026-11-01 | https://techcrunch.com/2026/10/30/nvidia-weighs-playing-the-cosigner-for-nscales-ai-data-center-in-west-virginia/ | 英伟达拟为Nscale西弗吉尼亚AI数据中心提供债务担保——芯片商从卖卡下沉为做保，循环金融风险上移 |
-| FCC-Ban-Chinese-Labs-Certification | 2026-11-01 | https://www.caixingglobal.com/2026-10-30/fcc-votes-to-ban-chinese-labs-from-testing-electronics-for-us-market-102498962.html | FCC投票通过：2028年12月起不再认可中国实验室为输美电子产品认证测试（此前处理逾82%设备）——脱钩延伸至合规认证 |
-| CXMT-4F2-DRAM-Engineering-Sample | 2026-11-01 | https://www.ithome.com/1/020/599.htm | 长鑫科技第六代4F²架构DRAM完成工程样片验证（公司披露）——国产DRAM架构代际追平主线 |
-| Caixin-GEO-Poisoning-Antitrust | 2026-11-01 | https://weekly.caixin.com/2026-10-31/102499328.html | 财新周刊：规制向AI投毒，GEO操纵面临《反不正当竞争法》适用，已有AI厂商上线过滤 |
-| Oct-Market-Selloff-Intel-Reddit | 2026-11-01 | https://www.ithome.com/1/020/613.htm | 美股10月收官日：英特尔、Reddit双双暴跌近30%，华尔街对AI基建开支疑虑升温 |
-| DeepSeek-SuperAgent-Router-Worker | 2026-11-01 | https://www.ithome.com/1/020/615.htm | DeepSeek提出Super-agent架构：Router+Worker双层设计（论文口径）——多智能体范式竞争升温 |
-| NAACP-xAI-Memphis-Pollution-Lawsuit | 2026-11-01 | https://techcrunch.com/2026/10/31/judge-allows-naacp-lawsuit-over-xai-data-center-pollution-to-move-forward/ | 法官允许NAACP诉xAI孟菲斯数据中心污染案进入实体审理——AI基建环境成本司法判例节点 |
-| WeChatPay-Hunyuan-Store-Robot | 2026-11-01 | https://www.ithome.com/1/020/637.htm | 微信支付智慧经营机器人首次进店（基于腾讯混元）——大模型落地B端门店场景 |
-| Foxconn-Half-AI-Server-Market | 2026-11-01 | https://www.ithome.com/1/020/641.htm | 鸿海刘扬伟：预计数年攻下全球AI服务器约一半份额（高管口径） |
-| WorldModel-NPU-700TOPS | 2026-11-01 | https://www.qbitai.com/2026/10/506866.html | 世界模型首次指导芯片设计：超大核NPU宣称700 TOPS、99%算力可用（公司披露口径） |
-| Westlake-WorldModel-Center | 2026-11-01 | https://www.ithome.com/1/020/611.htm | 西湖大学成立世界模型研究中心——世界模型科研建制化 |
 
