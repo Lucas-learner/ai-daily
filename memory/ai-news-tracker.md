@@ -1,5 +1,31 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-03
+
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| AWS-Trainium3SR-Trainium4-GPT6Cyber-Bedrock | 2026-12-03 | https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates | re:Invent 第二日：Trainium3SR（+SRAM 推理芯片）、Trainium4 提前达标、GPT-6 Cyber 登陆 Bedrock、OpenAI 2500 万美元 AWS 抵扣金；Ergo 细节 1.1T MoE（官方口径，头条） |
+| EU-AI-Deepfake-Ban-Effective-35M | 2026-12-03 | https://www.ithome.com/1/036/046.htm | 欧盟 AI 脱衣禁令生效，最高罚 3500 万欧元或全球年营业额 7%（政策头条） |
+| DiscoveryLoop-JeffDean-1.2B-Seed | 2026-12-03 | https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/ | Jeff Dean+Ghemawat+Quoc Le+Vinyals 创立 Discovery Loop 完成 12 亿美元种子轮，Hinton/LeCun/李飞飞等 200+ 天使跟投，43 人团队 |
+| Gemini4-Live-LiveTranslate-ProactiveVideo | 2026-12-03 | https://www.theverge.com/tech/1048977/google-gemini-4-live-launch | 谷歌发布 Gemini 4 Live/Translate：官方称响应快 3 倍、新增主动视频能力，为 12月10日眼镜发布铺路 |
+| Claude-OnPrem-AWS-AIFactories-ManagedAgents | 2026-12-03 | https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/ | Claude 首次通过 AWS AI Factories 本地化部署，同步推出 Claude Managed Agents，瞄准数据主权客户 |
+| OpenAI-Dots-Plus-Rollout | 2026-12-03 | https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/ | Dots agent 向全部 ChatGPT Plus 开放，移动端新增专属入口；同日宣布 Salesforce 工作流接入 |
+| Google-17B-Georgia-DataCenter | 2026-12-03 | https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/columbia-county-georgia/ | 谷歌 170 亿美元在佐治亚州 Columbia County 新建数据中心园区，含电价隔离 zoning 条款 |
+| China-HumanoidRobot-Ethics-Design-Standard | 2026-12-03 | https://www.ithome.com/1/036/037.htm | 我国拟制定人形机器人伦理设计标准：开机持续提示身份、限制过度情感陪伴 |
+| MOHURD-AI-CityGovernance-Action | 2026-12-03 | https://www.chinanews.com.cn/cj/2026/12-02/10741541.shtml | 住建部印发"人工智能+城市治理"行动意见，部委级 AI+ 落地 |
+| Waymo-Teens-SixCities-Tesla-10M-Miles | 2026-12-03 | https://techcrunch.com/2026/12/02/waymo-is-opening-its-robotaxi-services-to-teens-in-six-more-cities/ | Waymo Robotaxi 向青少年开放新增六城；同日特斯拉车队破 1000 万英里（官方口径）、Uber 拉斯维加斯接入 Robotaxi |
+| Motubrain2-OpenSource-FullStack | 2026-12-03 | https://www.infoq.cn/article/4vFAyqkyFFlgTZossQqF | 生数科技开源具身智能模型 Motubrain 2.0：权重+真机数据+训练经验全公开 |
+| Jio-Accenture-480M-EnterpriseAI-JV | 2026-12-03 | https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/ | Jio 与埃森哲各投 2.4 亿美元成立企业 AI 合资公司，进军美国市场 |
+| Ora-75M-AgentWeb-Sequoia | 2026-12-03 | https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/ | Ora 获 7500 万美元融资，红杉/Index/Bessemer 押注为 AI Agent 重建 Web |
+| Flock-Layoff-28pct | 2026-12-03 | https://techcrunch.com/2026/12/02/flock-to-lay-off-28-percent-of-its-staff/ | AI 安防公司 Flock（估值约 75 亿美元）裁员 28% |
+| Aliyun-CLI-PromptInjection-Response | 2026-12-03 | https://www.ithome.com/1/036/002.htm | 阿里云回应官方 CLI 疑现钓鱼提示词注入：优化风控、仅限恶意利用确凿场景 |
+| ByteDance-Volcano-IP-Copyright-Platform | 2026-12-03 | https://www.ithome.com/1/036/003.htm | 字节火山引擎 AI 版权商业化平台将上架近百个 IP（李连杰电影/英皇 MV/TVB） |
+| Sanders-AI-NationalEmergency | 2026-12-03 | https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/ | 桑德斯宣布 AI 为"国家紧急状态"，呼吁国会立法 |
+| AMD-OlympicRidge-6GHz-Intel-IronRapids | 2026-12-03 | https://www.ithome.com/1/036/063.htm | AMD Olympic Ridge 桌面主频将破 6.0GHz；英特尔 Iron Rapids 至强由陈立武新团队开发、2029 推出（均为爆料） |
+| MolmoWeb2-AllenAI-RL-WebAgent | 2026-12-03 | https://huggingface.co/blog/allenai/molmoweb2 | Allen AI 发布 MolmoWeb 2：RL 训练开放权重视觉网页 Agent（paper） |
+| Twitch-CEO-Clancy-StepDown | 2026-12-03 | https://www.theverge.com/tech/1048855/twitch-ceo-dan-clancy-stepping-down | Twitch CEO Dan Clancy 任职近 4 年后卸任 |
+| OmAI-Lianhui-Funding-PhysicalAI | 2026-12-03 | https://www.qbitai.com/2026/12/514400.html | 物理 AI 基础模型公司 OmAI 联汇完成新一轮融资（未披露金额） |
+
 ## 2026-12-02
 
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
