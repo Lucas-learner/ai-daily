@@ -1,5 +1,31 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-04
+
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| Nvidia-Huang-Senate-Hearing-Trump-Probe | 2026-12-04 | https://techcrunch.com/2026/12/03/trump-backs-congressional-investigation-into-nvidia-ceo-jensen-huang/ | 黄仁勋出席参议院银行委员会听证遭两党质询，特朗普表态支持国会调查英伟达（头条，延续 11-07 事件线） |
+| DeepSeek-Systemic-Risk-Policy-L1L3 | 2026-12-04 | https://www.ithome.com/1/036/622.htm | DeepSeek 发布《AI 系统性风险管理政策摘要》：L1–L3 能力分级+三道防线管控开源风险，国内头部开源厂商首次公开风险管理政策（官方文件） |
+| Cognition-3B-Raise-78B-Valuation | 2026-12-04 | https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/ | Devin 开发商 Cognition 融资超 30 亿美元 @ 780 亿估值，3 个月估值 +60%，公司称年化收入 run-rate 超 14 亿美元 |
+| Baseten-3B-Raise-30B-Valuation | 2026-12-04 | https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/ | 推理基础设施初创 Baseten 融资 30 亿美元 @ 300 亿估值，推理赛道最大单笔融资之一 |
+| Aikido-4B-Europe-Cybersecurity | 2026-12-04 | https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/ | 比利时 Aikido 估值翻两番至 40 亿美元，成欧洲最贵网络安全初创 |
+| EU-DSA-Meta-Scam-Ads-Charge | 2026-12-04 | https://www.ithome.com/1/036/648.htm | 欧盟正式指控 Meta 未有效打击诈骗广告违反 DSA，最高罚全球年营收 6% |
+| EU-DMA-Gatekeeper-AWS-Azure | 2026-12-04 | https://www.ithome.com/1/036/697.htm | 路透社：欧盟评估将 AWS/Azure 列为 DMA 守门人，云业务或面临最严行为监管 |
+| MiniMax-M4-Ascend950DT-ZhenwuM890 | 2026-12-04 | https://www.ithome.com/1/036/619.htm | MiniMax 发布旗舰 M4，官方称长程编码提升，适配华为昇腾 950DT、平头哥真武 M890（官方口径） |
+| Microsoft-Datacenter-Noise-Lawsuit | 2026-12-04 | https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/ | 微软因数据中心 24/7 噪音与高频啸叫被居民起诉，AI 基建外部性进入司法渠道 |
+| OpenAI-HumanRights-Complaint-Climate | 2026-12-04 | https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate | 人权组织投诉 OpenAI 数据中心气候污染侵犯人权 |
+| Counterpoint-Q3-Humanoid-16k | 2026-12-04 | https://www.ithome.com/1/036/682.htm | Counterpoint：Q3 全球人形机器人出货破 1.6 万台，服务场景成核心驱动力 |
+| OpenAI-How-We-Measure-Alignment | 2026-12-04 | https://openai.com/index/how-we-measure-alignment | OpenAI 公开对齐度量方法论（官方口径） |
+| Meta-Muse-Charm-299 | 2026-12-04 | https://www.ithome.com/1/036/635.htm | Meta 推出 299 美元 Muse Charm AI 随身设备 |
+| Google-Pillowfort-AI-GameBuilder | 2026-12-04 | https://techcrunch.com/2026/12/03/googles-newest-app-is-a-collaborative-game-builder-pillowfort/ | 谷歌 Labs 发布协作式 AI 游戏生成工具 Pillowfort |
+| Anthropic-IPO-California-Tax-1B | 2026-12-04 | https://www.ithome.com/1/036/699.htm | Anthropic IPO 为加州带来约 10 亿美元税收，约为州下一财年赤字一半（据 IT之家 援引外媒） |
+| Crunchbase-Nov-50B-11Companies | 2026-12-04 | https://news.crunchbase.com/venture/november-2026-global-startup-funding-anthropic-ipo-numbers/ | 11 月全球风投 500 亿美元，11 家公司拿走一半以上 |
+| AllenAI-Molmo3-3D-VLM | 2026-12-04 | https://huggingface.co/blog/allenai/molmo3 | Molmo 3 开源 VLM 新增 3D 理解与空间 grounding（paper） |
+| VisionPsy2-Sub1B-Edge-VLM | 2026-12-04 | https://huggingface.co/blog/qvac/visionpsy2-blog | VisionPsy2 sub-1B 端侧 VLM（paper） |
+| Intel-ArcPro-B65Super-32GB | 2026-12-04 | https://www.ithome.com/1/036/669.htm | 英特尔 Arc Pro B65 Super 工作站显卡 32GB 显存 |
+| Amazon-AI-Toy-Safety-Rules | 2026-12-04 | https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/ | 亚马逊收紧 AI 玩具安全规则 |
+| PonyAI-Changsha-L4-Permit | 2026-12-04 | https://www.ithome.com/1/036/611.htm | 小马智行获长沙测试号牌，第七代 Robotaxi 开展 L4 路测 |
+
 ## 2026-12-03
 
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
@@ -615,49 +641,4 @@
 | Baidu-Apollo-World-Model | 2026-11-04 | https://www.infoq.cn/article/tIt75FRqU2hwy4eWrOIu | 百度首次披露Apollo World世界模型，生成式世界模型教AI开车——世界模型进入头部Robotaxi量产技术栈 |
 | Datacenter-Jet-Engine-Power | 2026-11-04 | https://techcrunch.com/2026/11/03/data-centers-are-turning-to-old-jet-engines-as-the-wait-for-power-grows/ | 电网并网排队数年，数据中心采购退役航发改装发电——供电创新推向非电网路线 |
 | Supermicro-Q1-Profit-847pct | 2026-11-04 | https://www.ithome.com/1/021/873.htm | 超微电脑FY27Q1归母净利15.94亿美元同比+847%——AI服务器整机商利润率兑现（公司披露） |
-
-## 2026-11-03
-
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| Marvell-Lumentum-115B-Acquisition | 2026-11-03 | https://techcrunch.com/2026/11/02/in-one-of-the-largest-deals-in-tech-history-marvell-buys-lumentum-for-115b/ | Marvell 1150亿美元全股票收购Lumentum，科技史上最大并购之一；Lumentum FY27Q1营收+136.5%并获50亿美元级CPO订单——定制芯片+光互连垂直整合对抗英伟达体系 |
-| Anthropic-S1A-RSI-Threshold-Q3-170B | 2026-11-03 | https://techcrunch.com/2026/11/02/anthropic-warns-that-its-very-close-to-rsi-capability-aka-self-building-ai/ | Anthropic S-1A风险因素新增"可能即将触及RSI能力门槛"；同日披露Q3营收170亿美元同比+11倍、NRR 900%，IPO估值预期从2万亿下修至1.5万亿区间 |
-| NYT-Sue-Brave-Scraping-Distribution | 2026-11-03 | https://techcrunch.com/2026/11/02/new-york-times-and-other-outlets-sue-web-browser-brave-over-alleged-content-scraping/ | NYT等起诉Brave：300亿页索引无法被屏蔽、向Anthropic/xAI/Mistral等分发内容并绕过付费墙——版权战蔓延至浏览器/爬虫层 |
-| Qualcomm-HBC-Near-Memory-133TBs | 2026-11-03 | https://www.ithome.com/1/021/286.htm | 高通HBC近存计算完成硬件验证：AI250带宽133TB/s、较LPDDR5X提升18倍，每瓦带宽超HBM4五倍（公司披露）——绕开HBM的推理内存路线首次硬件级验证 |
-| LeCun-JEPA-Platonic-Paper | 2026-11-03 | https://www.infoq.cn/article/pWwkDpoFHIsfw9aCRkij | LeCun合著JEPA论文：1.09亿参数文本JEPA跨模态表征对齐超Qwen2.5-72B（660倍参数差），为世界模型路线提供数学框架（paper类） |
-| Apple-Inventory-154pct-Memory | 2026-11-03 | https://techcrunch.com/2026/11/02/apples-inventory-surges-154-as-memory-chip-cos | 苹果库存同比激增154%，归因存储芯片涨价提前备货——存储超级周期传导至终端巨头财报 |
-| 42AI-62-5M-World-Model-Behavior | 2026-11-03 | https://techcrunch.com/2026/11/02/42ai-comes-out-of-stealth-with-62-5m-and-a-world-model-that-can-predict-human-behavior/ | 42AI出隐身融资6250万美元，世界模型主打预测人类行为——世界模型第三条商业化路径（仿真/决策） |
-| SpaceX-Boost-Mobile-Acquisition | 2026-11-03 | https://techcrunch.com/2026/11/02/spacex-reportedly-wants-to-buy-boost-mobile-to-compete-with-att-t-mobile-and-verizon/ | SpaceX洽谈收购Boost Mobile获运营商资质，此前已购低频段频谱+400亿美元债务融资——星链对标电信三巨头进入执行层 |
-| Baidu-Search-API-4-9-DeepSeek | 2026-11-03 | https://www.infoq.cn/article/HJgTwfsPAugNBJ2jUefj | 百度搜索AI API增强版限时4.9元/千次（官方称低于DeepSeek），支持百万级并发——价格战蔓延至Agent搜索入口层 |
-| OpenAI-Pro-Quota-Double | 2026-11-03 | https://www.infoq.cn/article/WpTNht7guarWEyejJFV6 | ChatGPT Pro额度翻倍、Chat与Work标签页合并——旗舰订阅"加量不加价"消耗战 |
-| Grok-Bot-Throttle-Cost | 2026-11-03 | https://techcrunch.com/2026/11/02/elon-musk-throttles-grok-bot-limits-due-to-unsustainably-high-costs/ | 马斯克承认Grok Bot成本"不可持续"收紧额度——Agent推理成本压力首次头部公司公开承认 |
-| Apple-Home-Robot-2027-1000 | 2026-11-03 | https://arstechnica.com/apple/2026/11/apples-roaming-home-robot-may-do-facetime-switch-lights-on-and-yell-at-your-cat/ | 爆料：苹果2027年推约1000美元家庭机器人，支持FaceTime与智能家居（爆料口径）——消费巨头AI硬件赌注转向家庭机器人 |
-| CMG-Robot-TaiShan-Result-Unitree | 2026-11-03 | https://www.ithome.com/1/021/250.htm | 首届CMG世界机器人登泰山大赛收官，宇树获1金2银——赛事线更新（11-02开赛条目续报） |
-| OpenAI-Grid-Protectors-Program | 2026-11-03 | https://openai.com/index/grid-protectors-program | OpenAI推Grid Protectors：数据中心参与电网保护并推介自备电厂（官方口径）——电力从工程问题升级为公共事务博弈 |
-| Northwood-Space-375M-Series-C | 2026-11-03 | https://techcrunch.com/2026/11/02/northwood-space-raises-375m-series-c-at-a-2b-valuation-from-a16z-and-dfj-growth/ | 卫星地面站初创Northwood Space获3.75亿美元C轮、估值20亿——"太空数据管道"成资本新标的 |
-| Haiguang-14XX-Industrial-CPU | 2026-11-03 | https://www.ithome.com/1/021/239.htm | 海光发布14XX工控CPU：-40℃~105℃宽温，x86兼容路线向工控/边缘扩张 |
-| VOLTA-Trojan-AI-Targeting | 2026-11-03 | https://www.ithome.com/1/021/249.htm | 木马VOLTA用AI分析受害者资产后决定是否渗透——进攻方AI目标筛选，防御不对称加剧 |
-| CTV-AI-Girlfriend-Romance-Scam | 2026-11-03 | https://www.ithome.com/1/021/245.htm | 央视揭秘"AI生成女友"诈骗：剧本+AI物料+筛选漏斗，15人被骗180余万——深伪诈骗标准化流水线被放大 |
-| OpenAI-2028-Election-AI-Agenda | 2026-11-03 | https://www.ithome.com/1/021/295.htm | OpenAI喊话2028美大选候选人：AI政策将是必答题——提前两年布局选举周期 |
-| Alphabet-Euro-Bond-2nd-2026 | 2026-11-03 | https://www.ithome.com/1/021/230.htm | Alphabet年内第二次发行欧元债——AI资本开支资金来源转向债市，利率敏感度成新风险变量 |
-| RaspberryPi-5-16GB-Price-Hike | 2026-11-03 | https://www.ithome.com/1/021/240.htm | 16GB树莓派5涨价80美元至385美元——DRAM涨价外溢至入门级消费电子 |
-| Trajectory-45M-Expert-Training | 2026-11-03 | https://techcrunch.com/2026/11/02/trajectory-raises-45m-to-make-ai-model-training-accessible-to-nontechnical-experts/ | Trajectory融资4500万美元：让领域专家自助训练模型——训练工具链"业务专家自助化" |
-| GPT6-2-Astra-Mythos5-5-Rumor | 2026-11-03 | https://www.qbitai.com/2026/11/507082.html | 传闻：GPT-6.2 Astra灰度流出、Claude Mythos 5.5前端代码短暂现身——未经证实的灰度预热，待官方公告 |
-
-## 2026-11-02
-
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| Nvidia-Rubin-Spec-Downgrade-HBM4 | 2026-11-02 | https://www.servethehome.com/nvidia-updates-rubin-gpu-specs-as-first-production-hardware-arrives/ | NVIDIA量产爬坡期下调Rubin出货规格：HBM4带宽22→19.2TB/s（-11%）、NVLink -17%——HBM4良率爬坡不及预期，算力瓶颈上移存储 |
-| Kioxia-2027-Sold-Out-2028-Half-Locked | 2026-11-02 | https://www.ithome.com/1/020/849.htm | 铠侠披露2027年产能售罄、2028年配额锁定超50%（公司披露）——存储超级周期供给端最硬证据 |
-| Big4-AI-Optout-Standard | 2026-11-02 | https://www.ithome.com/1/020/837.htm | OpenAI/谷歌/微软/Anthropic联手推统一AI抓取退出标准——行业自律先于立法，抢占数据治理话语权 |
-| Anthropic-Claude-Harness-Reverse-Block | 2026-11-02 | https://www.qbitai.com/2026/11/507038.html | Anthropic官方确认Claude Code静默收紧Harness拦截游戏克隆/逆向——Harness层成为产品治理新抓手 |
-| OpenAI-DataCenter-Rebrand-Compute-Campus | 2026-11-02 | https://techcrunch.com/2026/11/01/openai-might-rebrand-its-data-centers-as-ai-compute-campuses/ | OpenAI拟将数据中心 rebranding 为AI算力园区并加大游说——数据中心民意摩擦显性化 |
-| Tsinghua-Algebraic-World-Model | 2026-11-02 | https://www.qbitai.com/2026/11/507031.html | 清华姚期智团队代数世界模型：以代数结构建模物理因果，AI for Science论文进展 |
-| CMG-Robot-Mount-Tai-Contest | 2026-11-02 | https://www.ithome.com/1/020/773.htm | 首届CMG世界机器人登泰山大赛开赛——复杂地形机器人实地赛事 |
-| CCID-Inference-Surpasses-Training | 2026-11-02 | https://www.ithome.com/1/020/809.htm | 赛迪研究院：日均词元调用超175万亿，推理数据量首超训练——应用进入推理驱动阶段 |
-| CXMT-LPDDR-782B-Revenue | 2026-11-02 | https://www.ithome.com/1/020/832.htm | 长鑫科技LPDDR系列2026收入781.91亿元、占比52.02%（公司披露）——国产DRAM走向主战场 |
-| California-Prop45-DC-Loophole | 2026-11-02 | https://www.theverge.com/policy/1023877/prop-45-california-data-center | 加州Prop45被指暗藏数据中心能源豁免漏洞——数据中心电力成选举议题 |
-| Suleyman-AI-No-Consciousness | 2026-11-02 | https://www.ithome.com/1/020/848.htm | 微软AI负责人Suleyman：模型没有意识且应确保永远如此 |
-| Robot-Convenience-Store-Sim2Real | 2026-11-02 | https://www.qbitai.com/2026/11/506990.html | 便利店机器人售货折戟：实验室上万次锤炼货架前仍摔瓶子——sim-to-real鸿沟 |
 
