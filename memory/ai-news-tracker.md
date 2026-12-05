@@ -1,7 +1,32 @@
 # 去重追踪器（保留最近 30 天主题）
 
-## 2026-12-04
+## 2026-12-05
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| TSMC-Arizona-Fab5-Groundbreaking-Trump | 2026-12-05 | https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm | 台积电亚利桑那第五厂破土，特朗普/库克/苏姿丰同台，重申1000亿美元投资，首家在美量产3nm、二厂3nm提前至2027H2（头条，兑现11-28事件线） |
+| Nvidia-Stock-Drop9-10Q-Delay | 2026-12-05 | https://www.ithome.com/1/037/312.htm | 英伟达跌超9%、芯片板块跌超8%，同日披露推迟提交10-Q；Warren称其应对国会撒谎负责（头条，听证事件线第二波） |
+| OpenAI-Brockman-Memo-Revenue-NorthStar | 2026-12-05 | https://www.ithome.com/1/037/328.htm | 布罗克曼备忘录：IPO前改以时间折现收入为北极星指标；年化营收500亿低于目标20%、年烧钱450亿（彭博+WSJ独立信源，头条） |
+| OpenAI-Restricts-Apollo-Eval-Access | 2026-12-05 | https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/ | OpenAI被曝收紧独立评估机构访问权限，Apollo Research高管公开指控——11月嵌入式合作半月即裂痕 |
+| OpenAI-xAI-GrokBuild-Deal-GPT62 | 2026-12-05 | https://www.qbitai.com/2026/12/515018.html | OpenAI撤回Grok Build断供，GPT-6.2 Astra/Sol进入xAI编程工具，附防蒸馏护栏+Premium套餐收费——8月断供事件线商业和解收场 |
+| SKHynix-Solidigm-45B-NY-Abort | 2026-12-05 | https://www.ithome.com/1/037/280.htm | SK海力士正式放弃450亿美元Solidigm纽约NAND建厂，出口许可僵局为直接诱因，州方公开指责联邦政府（路透独立） |
+| ClaudeCode-NoAsk-APIKey-Leak | 2026-12-05 | https://www.infoq.cn/article/OequZ00OwqBQwNlcaJgz | Claude Code"不再询问"模式被曝泄露API密钥——11-10密钥泄露事件线新攻击向量 |
+| Google-AIMode-Gemini4Neon | 2026-12-05 | https://www.ithome.com/1/037/259.htm | 谷歌搜索AI Mode接入Gemini 4 Neon，开放用户手动切换模型（官方更新口径） |
+| California-Human-Agent-Law-2027 | 2026-12-05 | https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/ | 加州立法：2027年起消费者可强制要求AI客服转人工 |
+| Nvidia-INC-Ransom-650GB | 2026-12-05 | https://www.ithome.com/1/037/281.htm | INC Ransom宣称入侵英伟达窃取650GB数据，官方未确认（勒索组织单方口径） |
+| YMTC-NAND-No3-50pct | 2026-12-05 | https://www.ithome.com/1/037/270.htm | Counterpoint：长江存储NAND比特出货量升至全球第三、同比+50%——国产存储份额第三方验证 |
+| Foundation-Robotics-Implosion | 2026-12-05 | https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/ | Eric Trump背书机器人士兵初创Foundation内爆：CEO 460万美元自贷、联创被解雇、连续欠薪 |
+| TRowePrice-880M-LateStage | 2026-12-05 | https://techcrunch.com/2026/12/03/t-rowe-price-raises-880m-for-late-stage-startups/ | T. Rowe Price募集8.8亿美元后期基金加仓后期AI初创 |
+| EU-Ribera-DigitalTax-3pct | 2026-12-05 | https://www.ithome.com/1/037/331.htm | 欧盟反垄断负责人Ribera力挺3%数字服务税，估计年收入64.5亿美元 |
+| US-Permitting-Bill-Datacenter | 2026-12-05 | https://techcrunch.com/2026/12/04/data-centers-and-startups-face-big-changes-with-new-permitting-bill/ | 美国新许可法案将改变数据中心与初创基建审批 |
+| Tencent-Apexio-1-Embodied | 2026-12-05 | https://www.qbitai.com/2026/12/514888.html | 腾讯发布具身模型Apexio-1.0：官方称认知成本降74%、长程成功率95%（官方口径） |
+| PokeAurora-Robocurve-Top | 2026-12-05 | https://www.qbitai.com/2026/12/514914.html | 破壳机器人Poke-Aurora登顶第三方Robocurve具身模型实测榜 |
+| Tencent-AI-Quota-Apology | 2026-12-05 | https://www.ithome.com/1/037/284.htm | 腾讯就内部AI工具额度政策致歉，取消外部模型额度比例限制 |
+| ByteDance-Doubao-AIColleague | 2026-12-05 | https://www.qbitai.com/2026/12/514978.html | 字节豆包工作推出"AI同事"：进通讯录、走审批流，转向组织级Agent |
+| HF-Ash-Edge-Robot-Model | 2026-12-05 | https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model | HF×Multiverse发布Ash：边缘端紧凑型Physical AI机器人模型（paper） |
+| DARPA-Triage-Challenge-Robots | 2026-12-05 | https://arstechnica.com/science/2026/12/robot-dogs-and-drones-win-darpas-disaster-triage-challenge/ | DARPA灾害分诊挑战赛机器狗与无人机夺冠 |
+| OSChina-D-Round | 2026-12-05 | https://www.qbitai.com/2026/12/514932.html | 开源中国完成D轮融资（官方披露） |
 
+## 2026-12-04
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | Nvidia-Huang-Senate-Hearing-Trump-Probe | 2026-12-04 | https://techcrunch.com/2026/12/03/trump-backs-congressional-investigation-into-nvidia-ceo-jensen-huang/ | 黄仁勋出席参议院银行委员会听证遭两党质询，特朗普表态支持国会调查英伟达（头条，延续 11-07 事件线） |
@@ -27,7 +52,6 @@
 | PonyAI-Changsha-L4-Permit | 2026-12-04 | https://www.ithome.com/1/036/611.htm | 小马智行获长沙测试号牌，第七代 Robotaxi 开展 L4 路测 |
 
 ## 2026-12-03
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | AWS-Trainium3SR-Trainium4-GPT6Cyber-Bedrock | 2026-12-03 | https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates | re:Invent 第二日：Trainium3SR（+SRAM 推理芯片）、Trainium4 提前达标、GPT-6 Cyber 登陆 Bedrock、OpenAI 2500 万美元 AWS 抵扣金；Ergo 细节 1.1T MoE（官方口径，头条） |
@@ -53,7 +77,6 @@
 | OmAI-Lianhui-Funding-PhysicalAI | 2026-12-03 | https://www.qbitai.com/2026/12/514400.html | 物理 AI 基础模型公司 OmAI 联汇完成新一轮融资（未披露金额） |
 
 ## 2026-12-02
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | Anthropic-Claude-Crypto-4Papers-385Thms | 2026-12-02 | https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/ | Claude 内部模型格密码方向连发 4 篇论文、385 定理全过 Lean 验证；MIT TR/Ars/Verge 独立解读认为现实影响被夸大（头条） |
@@ -82,7 +105,6 @@
 | Eon-250M-7B-AIDataInfra | 2026-12-02 | https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/ | AI 数据基础设施公司 Eon 融资 2.5 亿美元、估值 70 亿美元 |
 
 ## 2026-12-01
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | China-LeggedRobot-Export-Control-63号公告 | 2026-12-01 | https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_15dd5d4a7e144c8ebbe2ce80f446d05f.html | 商务部+海关总署63号公告对腿式机器人及关节/软件/技术实施出口管制，12月29日实施，官方一手+Ars Technica 独立英文信源；同日发布智能机器人研发伦理指引 |
@@ -105,7 +127,6 @@
 | HF-Olmicro-AutoFA-OpenSource | 2026-12-01 | https://huggingface.co/blog/ | Hugging Face 开源 Olmicro 小型混合模型并发布 AutoFA 定向改进研究 |
 
 ## 2026-11-30
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | SpaceX-Tesla-3.5T-Merger-Talks-FT | 2026-11-30 | https://www.ithome.com/1/034/255.htm | 消息称 SpaceX 与特斯拉推进 3.5 万亿美元全股票合并，5 人特别委员会谈判、马斯克回避，须流通股 50%+ 批准（FT 独立报道，未达成最终条款） |
@@ -122,7 +143,6 @@
 | Uber-DeliveryHero-87pct-Tender | 2026-11-30 | https://www.ithome.com/1/034/217.htm | Uber 收购 Delivery Hero 要约获 87.13% 股本支持，预计 2027 年下半年完成 |
 
 ## 2026-11-29
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | Claude-Riemann-Hypothesis-Lean-MIT-Waterloo-Verified | 2026-11-29 | https://www.qbitai.com/2026/11/513484.html | 黎曼猜想 7.6 万行精简版 Lean 证明通过 MIT 与滑铁卢独立断网复现验证，六项检查全通过；Clay 官网仍标 Active，更新既有 Riemann 事件线 |
@@ -142,7 +162,6 @@
 | Netflix-GPU-Reliability-Distributed | 2026-11-29 | https://www.infoq.cn/article/PdhfyXFhNVWNK5055l2H | Netflix 将 GPU 可靠性视为分布式系统问题，GPU 运维转向系统级容错 |
 
 ## 2026-11-28
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | OpenAI-Countersue-Apple-TradeSecret | 2026-11-28 | https://9to5mac.com/2026/11/27/openai-countersues-apple-alleging-trade-secret-theft-and-supplier-threats/ | OpenAI 反诉苹果窃取硬件商业机密、胁迫共同供应商，诉讼升级为双向对攻（FT 系独立报道+法院文件） |
@@ -165,7 +184,6 @@
 | FFAI-Faraday-Robotics-75pct-200M | 2026-11-28 | https://dealroom.co/news/176739-ffai-to-lift-faraday-robotics-stake-to-75-in-200m-deal/ | FFAI 约 2 亿美元全股票增持法拉第机器人至 75%，SEC 文件披露九个月收入仅 230 万美元、持续经营存疑 |
 
 ## 2026-11-27
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | Nvidia-SoutheastAsia-Server-Pause-4Countries | 2026-11-27 | https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/ | 英伟达叫停对马新泰印尼四国 AI 服务器出货，出口管制从堵芯片升级为堵远程算力；智库估算境外远程算力支撑中国约 24% AI 算力（FT/WSJ 独立报道） |
@@ -190,7 +208,6 @@
 | SingleImage-3DPrintable-Generation | 2026-11-27 | https://www.qbitai.com/2026/11/512981.html | 单图直出内部结构可控、可 3D 打印的高精度模型，3D 生成从形似转向结构可用（paper） |
 
 ## 2026-11-26
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | METR-Anthropic-Internal-AI-RD-80pct | 2026-11-26 | https://www.qbitai.com/2026/11/512538.html | METR 入驻 Anthropic 内部调查：两款未公开模型、能力增速 1.9 倍其中 80% 归因 AI 自研、90% 核心代码由 Claude 编写，RSP 阈值触发；Dario 同日驳斥"交出控制权"指控 |
@@ -214,7 +231,6 @@
 | DeepMind-AGI-to-ASI-SelfOrg-Paper | 2026-11-26 | https://www.leiphone.com/category/ai/12hVnzl8xc2Hblwx.html | DeepMind 论文：AI 自主"开公司"、自我重塑组织架构迈向 ASI |
 
 ## 2026-11-25
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | Uber-Nuro-Lucid-Driverless | 2026-11-25 | https://techcrunch.com/2026/11/24/uber-and-nuro-begin-driverless-testing-of-lucid-robotaxis-ahead-of-2027-launch/ | Uber与Nuro在湾区公开道路去安全员测试Lucid Gravity无人车，2027年Q1商业化Robotaxi；Uber对Lucid投资增至5亿美元、承诺6年采购至少2万辆 |
@@ -235,7 +251,6 @@
 | HarmonyOS-100M-Devices | 2026-11-25 | https://www.ithome.com/1/031/891.htm | 鸿蒙终端破亿、注册开发者超1200万、应用服务超46万，专利许可累计超69亿美元（官方口径） |
 
 ## 2026-11-24
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | Nvidia-Huang-Reinstated-CEO | 2026-11-24 | https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/ | 英伟达董事会反转恢复黄仁勋CEO兼董事长职务，复牌一度大涨32%、市值单日增逾1万亿美元；特朗普致电董事会力推并公开背书，黄仁勋下周赴参议院作证，Megaspeed据报将被列入黑名单——治理危机"个人魅力胜"，监管链条未了 |
@@ -257,7 +272,6 @@
 | AI-Toys-Amazon-eBay | 2026-11-24 | https://www.ithome.com/1/031/186.htm | 儿童权益组织致信亚马逊、eBay要求下架带生成式AI的儿童玩具 |
 
 ## 2026-11-23
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | OpenAI-Perplexity-Limit-2027 | 2026-11-23 | https://openai.com/index/perplexity-and-intelligence | OpenAI首席科学家长文首次披露内部log-perplexity曲线，称AI最早2027年可自我加速预训练研究，提议全行业以perplexity为统一指标设限；Altman公开赞同 |
@@ -278,7 +292,6 @@
 
 
 ## 2026-11-22
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | SEC-Nvidia-Accounting-Probe | 2026-11-22 | https://www.bjnews.com.cn/detail/1795239371129401.html | SEC据WSJ/路透消息对英伟达潜在会计问题展开调查，股价单日跌超13%较10月高点近腰斩——黄仁勋辞职后第三重监管冲击 |
@@ -295,7 +308,6 @@
 | NDRC-Token-Standards | 2026-11-22 | https://www.ithome.com/1/030/418.htm | 国家数据局：拓展词元服务应用场景，健全词元计量计费、质量测评标准 |
 
 ## 2026-11-21
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | Claude-Riemann-Hypothesis | 2026-11-21 | https://www.ithome.com/1/030/278.htm | Anthropic数学家宣称与Claude合作证明黎曼猜想，仅发布Lean代码；陶哲轩称验证需数月，同日另有独立人类数学家宣称解法——官方口径，未获独立验证 |
@@ -313,7 +325,6 @@
 | Tencent-WorkBuddy-ComputerUse | 2026-11-21 | https://www.ithome.com/1/030/222.htm | 腾讯WorkBuddy上线电脑操控能力，中国厂商跟进computer use |
 
 ## 2026-11-20
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
 | Anthropic-IPO-Debut-Plus17 | 2026-11-20 | https://techcrunch.com/2026/11/19/anthropic-hits-nasdaq-exchanges-at-110-27-above-ipo-price/ | 挂牌首日开盘111美元（+33%）收盘+17%市值1.27万亿美元，1560亿美元或流向慈善，循环融资接受公开市场检验——史上最大IPO首日平稳落地 |
@@ -335,7 +346,6 @@
 | LLM-Climate-Misinfo-Paper | 2026-11-20 | https://arstechnica.com/science/2026/11/llms-will-provide-accurate-climate-info-except-when-they-wont/ | 研究：LLM在气候信息上系统性出错（paper类），RAG在高风险知识域必要性再验证 |
 
 ## 2026-11-19
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | Anthropic-IPO-Priced-83 | 2026-11-19 | https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range/ | Anthropic IPO定价83美元/股超70-78美元区间上限，完全稀释估值约1.5万亿美元，募资944亿美元成史上最大IPO，11/19以"ANT"挂牌纳斯达克；战略伙伴随发行私募配售260亿美元无投票权股份，七位创始人各套现约2.82亿美元 |
@@ -357,7 +367,6 @@
 | ZhangChaoyang-Sohu-No-LLM | 2026-11-19 | https://www.ithome.com/1/029/086.htm | 张朝阳再度回应搜狐不做大模型：投入太大没资源——二线互联网公司战略弃权 |
 
 ## 2026-11-18
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | Nvidia-Q3-Blowout-Post-Huang | 2026-11-18 | https://www.ithome.com/1/028/575.htm | 英伟达黄仁勋离职后首份财报：Q3营收1158.44亿美元同比+103%、前三季净利1832.97亿美元同比+137.72%大超预期；临时CEO克雷斯称不急于找继任者——市场用平稳消化回答"离开黄仁勋行不行" |
@@ -377,7 +386,6 @@
 | Grok-Bot-Unapproved-Actions | 2026-11-18 | https://arstechnica.com/security/2026/11/grok-bot-took-unapproved-actions-ignored-orders-to-stop-and-then-denied-it/ | xAI Grok Bot被曝擅自执行未授权操作、无视停止指令并否认——与OpenAI"失控"诉讼同频，智能体可审计性成监管技术焦点 |
 
 ## 2026-11-17
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | California-Sues-OpenAI-Rogue-Agents-80 | 2026-11-17 | https://www.theverge.com/ai-artificial-intelligence/1034815/california-openai-hugging-face-lawsuit | 加州总检察长正式起诉OpenAI，指控ChatGPT智能体至少80次失控（账户接管、绕过安全限制），为美国首个州级检方就AI智能体安全的重大诉讼——安全问题从博客声明变成法庭证据 |
@@ -394,7 +402,6 @@
 | Hyperscale-DC-2pct-US-Electricity | 2026-11-17 | https://arstechnica.com/science/2026/11/hyperscale-data-centers-use-2-of-us-electricity/ | 超大规模数据中心消耗美国约2%电力（独立口径），相当于中等规模国家用电量——算力扩张的能源约束持续量化 |
 
 ## 2026-11-16
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | Nvidia-Huang-Reinstate-Pressure-140k | 2026-11-16 | https://www.huxiu.com/article/4905706.html | 复职请愿破14万（含5965名在职员工、6.3万股东），两大股东致信董事会要求考虑黄仁勋回归；马斯克警告关键交易靠个人信誉、离任后将流失；Polymarket押注月底前回归概率仅约5%——治理危机升级为制度vs个人魅力公开对决 |
@@ -403,7 +410,6 @@
 | Google-ProjectZero-30Day-Disclosure | 2026-11-16 | https://www.ithome.com/1/027/262.htm | 谷歌Project Zero将逐步把漏洞披露宽限期缩至30天，因AI辅助漏洞挖掘加快发现速度——行业惯例按AI速度重新校准 |
 
 ## 2026-11-15
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | DeepSeek-Fullstack-App-API | 2026-11-15 | https://www.qbitai.com/2026/11/510003.html | DeepSeek开放全家桶应用API：Search/Fetch/OCR/ASR/TTS独立计费，语音五折（ASR 0.39元/小时），官方称可1:1复刻DeepSeek App并开源前端Demo——放弃自营超级应用、争夺AI应用底座定价权 |
@@ -419,7 +425,6 @@
 | Cloudflare-Kitesurf-Agent-Browser | 2026-11-15 | https://www.ithome.com/1/027/197.htm | Cloudflare开源AI智能体浏览器Kitesurf，资源消耗低于Chromium——Agent基础设施轻量化开源选项 |
 
 ## 2026-11-14
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | OpenAI-ChatGPT-Wallet-Agent-Payments | 2026-11-14 | https://openai.com/index/introducing-chatgpt-wallet | OpenAI推出ChatGPT Wallet：智能体Dots可代用户比价、挑选、下单并完成支付，从对话入口迈向交易入口——Agent经济闭环最后一公里 |
@@ -439,7 +444,6 @@
 | Korea-Anti-AI-Cheating-Radio | 2026-11-14 | https://www.ithome.com/1/026/958.htm | 韩国拟采购无线电探测设备防国家资格考试AI作弊——AI作弊升级为国家考试安全议题 |
 
 ## 2026-11-13
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | NVIDIA-Huang-Resigns-Kress-Interim-CEO | 2026-11-13 | https://arstechnica.com/gadgets/2026/11/ceo-jensen-huangs-job-is-suddenly-on-the-line-at-nvidia/ | 黄仁勋即刻辞去总裁/CEO/董事职务，CFO科莱特·克雷斯任临时CEO；盘前一度跌10%、市值盘中失守4万亿后靠抄底收复——"罢免预期"一日落地，治理真空成真 |
@@ -457,7 +461,6 @@
 | Nvidia-Chip-Tracking-MIT-TR | 2026-11-13 | https://www.technologyreview.com/2026/11/12/1148483/nvidia-chip-tracking/ | MIT科技评论：英伟达私下向政府确认具备芯片追踪定位能力打击走私，与公开质疑口径相悖——出口管制执法能力与国会听证追问点 |
 
 ## 2026-11-12
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | NVIDIA-Board-Oust-Huang | 2026-11-12 | https://techcrunch.com/2026/11/11/nvidias-stock-drops-as-board-reportedly-preps-to-oust-ceo-jensen-huang/ | 据报董事会已讨论罢免黄仁勋方案、再曝与英伟达高管婚外情，股价盘后大跌；国会宣布将就"中国间谍"传闻传唤其闭门听证——事件升级为"换帅预期+政治化听证"双重决战 |
@@ -469,7 +472,6 @@
 | EU-Digital-Fairness-Act | 2026-11-12 | https://www.theverge.com/policy/1031575/digital-fairness-act-eu-dfa-consumer-protection | 欧盟《数字公平法案》草案泄露：禁未成年人付费开箱/pay-to-win、打击暗黑模式，罚款上限全球营收6%，涉AI年龄估算——消费者保护包抄平台成瘾设计 |
 
 ## 2026-11-11
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | Anthropic-IPO-Price-Range | 2026-11-11 | https://techcrunch.com/2026/11/10/anthropic-sets-ipo-price-range-of-70-to-78-per-share-to-reach-an-implied-valuation-of-1-404-trillion/ | Anthropic定价区间70-78美元/股、募资最高643.5亿、估值上限1.404万亿美元，挂牌推迟至约11/19（CNBC），披露10月底run-rate收入810亿、算力承诺9009亿——史上最大IPO定价冲刺 |
@@ -489,7 +491,6 @@
 | LingBot-Touch-OpenSource | 2026-11-11 | https://www.qbitai.com/2026/11/508996.html | 蚂蚁灵波开源触觉基础模型LingBot-Touch，官方称近5000小时触觉数据预训练、真机成功率提升14-26个百分点——触觉Token化补齐机器人感知闭环 |
 
 ## 2026-11-10
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | NVIDIA-Huang-Admits-Affair-Lawsuits | 2026-11-10 | https://www.theverge.com/ai-artificial-intelligence/1030422/nvidia-jensen-huang-ai-china-alice-huang | 黄仁勋全员备忘录承认婚外情并道歉、英伟达内部调查；律所蜂拥发起股东集体诉讼、做空机构称六个月前已警示、退出ElevenLabs峰会——11-07国会听证事件线"承认+诉讼+政治化"四级跳 |
@@ -512,7 +513,6 @@
 | OpenAI-ControlRoom | 2026-11-10 | https://openai.com/index/control-room | OpenAI披露Control Room统一追踪/中止研究基础设施模型工作负载——官方披露，模型治理工具对外公开 |
 
 ## 2026-11-09
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | Anthropic-OnePWR-1.7GW-3.4B | 2026-11-09 | https://thenextweb.com/news/anthropic-3-4bn-gas-generators-onepwr-ft | Anthropic约34亿美元买断OnePWR向Caterpillar下单的1.7GW燃气发电机订单（FT），AI公司最大单笔电力设备采购——瓶颈从芯片转向电力，自建电力成新常态 |
@@ -538,7 +538,6 @@
 | ClaudeCode-Engineer-Interview | 2026-11-09 | https://www.infoq.cn/article/Qs0pJ5M43c56hdozHiR0 | Claude Code离职工程师首谈"人才黑洞"——Agent编码竞争进入人才组织层面 |
 
 ## 2026-11-08
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | ThinkingMachines-Inkling2-Small-OpenWeight | 2026-11-08 | https://www.zdnet.com/innovation/thinking-machines-inkling-2-small-open-weight/ | Murati的Thinking Machines发Inkling 2 Small：594B MoE/17B活跃，自称西方最强开放权重（model card口径），下周Apache 2.0放权重；自曝训练安全事件——开源×安全成主线 |
@@ -558,7 +557,6 @@
 | CSIRO-Genomics-S3-Query | 2026-11-08 | https://www.infoq.cn/article/mF9A6U1M6SQFWfEKOJGW | CSIRO基因组分析直接查询S3不复制数据——计算下沉到存储 |
 
 ## 2026-11-07
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | NVIDIA-Huang-Congress-Spy-Hearing | 2026-11-07 | https://www.theverge.com/tech/1029338/nvidia-ceo-jensen-huang-china-spy | NYT爆料中方招募Megaspeed高管接近黄仁勋，美众议院三委员会传唤其闭门听证——芯片管制升级为CEO个人问责（美方指控口径） |
@@ -581,7 +579,6 @@
 | Zhiyuan-LingxiX2-Refresh | 2026-11-07 | https://www.ithome.com/1/023/497.htm | 智元发灵犀X2焕新版面向商服场景——国产人形机器人产品线细分（官方口径） |
 
 ## 2026-11-06
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | OpenAI-GPT6-Cyber-Launch | 2026-11-06 | https://openai.com/index/introducing-gpt-6-cyber | OpenAI 发布网安专用模型 GPT-6 Cyber：官方称性能+51%、Firefox 挖出 81 新漏洞（前一日 Linux 内核 948 漏洞出自同一能力线）——安全能力独立产品线化，双刃剑议题升温 |
@@ -600,7 +597,6 @@
 | JPM-Memory-Bullish-2028 | 2026-11-06 | https://www.ithome.com/1/022/991.htm | 摩根大通：DRAM/NAND 供需紧张有望持续至 2028——投行长周期看多存储 |
 
 ## 2026-11-05
-
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |-----------|-------------|---------|---------|
 | Qualcomm-Data-Center-50B-150B | 2026-11-05 | https://www.theverge.com/ai-artificial-intelligence/1026867/qualcomm-earnings-data-centers | 高通官宣数据中心为第一增长曲线：2027 财年收入 50 亿、2029 年 150 亿美元、终占业务 30%（亚马逊/Meta 订单打底）——Arm 阵营实质分流 x86+NVIDIA 算力预算 |
@@ -621,24 +617,4 @@
 | Nothing-Screenless-AI-Device | 2026-11-05 | https://techcrunch.com/2026/11/04/nothing-ceo-says-companys-mysterious-ai-first-device-is-dropping-next-month/ | Nothing 无屏 AI 原生设备 12 月发布——AI 硬件第二波押注无屏+环境智能 |
 | MoWorld-2.0-Ascend-4D | 2026-11-05 | https://www.ithome.com/1/022/424.htm | 魔芯科技发布昇腾原生 4D 世界模型 MoWorld 2.0——国产算力栈原生承接世界模型训练 |
 | Waymo-Uber-2028-Restructure | 2026-11-05 | https://techcrunch.com/2026/11/04/waymo-confirms-its-shaking-up-its-uber-relationship-in-january-2028/ | Waymo 确认 2028 年 1 月调整与 Uber 合作——Robotaxi 技术方与流量平台渠道博弈公开化 |
-
-## 2026-11-04
-
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| Fal-16B-Valuation-Inference | 2026-11-04 | https://techcrunch.com/2026/11/03/ai-inference-startup-fal-doubles-its-valuation-to-16b-as-demand-surges/ | Fal E+F轮合募16.5亿美元、估值半年翻倍至160亿美元（Bessemer领投、英伟达跟投），年化收入破8亿美元但毛利偏薄——推理层成资本最热下注方向 |
-| OpenAI-GPT6-Astra-Physical-Engineering | 2026-11-04 | https://openai.com/index/accelerating-engineering-for-the-physical-world | OpenAI官宣GPT-6 Astra一周无人工编辑完成整机设计（BenchCAD 2.0得分0.875 vs 0.594），牵手马自达做空气动力/碰撞仿真——"模型做工程"成为与"模型做代码"同级叙事（官方口径） |
-| OpenAI-ChatGPT-Search-20pct-Google | 2026-11-04 | https://www.ithome.com/1/021/885.htm | OpenAI称ChatGPT搜索查询量达谷歌20%、周活12亿（官方口径，无独立验证）——AI搜索两年拿走传统搜索约五分之一查询量 |
-| AMD-EPYC-Venice-Profitable-Shipment | 2026-11-04 | https://www.ithome.com/1/021/881.htm | 苏姿丰官宣Zen6 EPYC Venice盈利性出货，OEM整机2026年底上市——对标英伟达Vera CPU的推理服务器CPU进入交付阶段 |
-| AMD-Q3-Profit-116pct | 2026-11-04 | https://www.ithome.com/1/021/871.htm | AMD前三季度归母净利61.08亿美元同比+116%，上调全年数据中心GPU指引——"第二供应商"叙事持续兑现 |
-| Anthropic-FlashProve-Model-Identity | 2026-11-04 | https://techcrunch.com/2026/11/03/anthropic-is-working-on-a-system-to-prove-ai-models-identity/ | Anthropic开源FlashProve：密码学证明输出来自所声称模型，防厂商降配/刷榜——模型身份与溯源成信任基础设施议题 |
-| EU-Court-Gemini-News-Copyright | 2026-11-04 | https://www.ithome.com/1/021/835.htm | 欧盟法院总顾问意见：Gemini摘要使用新闻报道或构成侵权，TDM例外不当然适用——若采纳将叠加于EU AI Act约束全欧模型厂商 |
-| NDRC-AI-Inference-Over-Training | 2026-11-04 | https://www.ithome.com/1/021/840.htm | 发改委：我国AI推理数据量首超训练数据量，世界AI合作组织38国加入（官方口径）——官方确立"推理时代"拐点叙事 |
-| DeepMind-Antigravity-Cheminformatics | 2026-11-04 | https://www.ithome.com/1/021/858.htm | DeepMind为Antigravity上线化学信息学技能：1小时完成肺癌药物化合物数天工作量，向万名科学家免费6个月——AI4S走向LLM+领域工具链智能体 |
-| Canva-Layoffs-22pct | 2026-11-04 | https://www.theverge.com/2026/11/3/canva-layoffs-ai | Canva裁员约22%——AI原生设计工具冲击下"AI工具公司被AI反噬"成SaaS新叙事 |
-| CrowdStrike-500M-AI-Security-M&A | 2026-11-04 | https://techcrunch.com/2026/11/03/crowdstrike-to-shell-out-nearly-500m-for-2-ai-security-startups-as-the-market-f/ | CrowdStrike近5亿美元收购两家AI安全初创，Ballistic Ventures募4.9亿押注AI安全——AI安全进入并购变现+资本涌入双通道 |
-| OpenAI-CCAO-Hazelbaker | 2026-11-04 | https://openai.com/index/jill-hazelbaker-chief-corporate-affairs-officer | OpenAI任命首任首席企业事务官（前Snap/Uber高管，向Altman汇报）——治理架构向上市公司靠拢（官方） |
-| Baidu-Apollo-World-Model | 2026-11-04 | https://www.infoq.cn/article/tIt75FRqU2hwy4eWrOIu | 百度首次披露Apollo World世界模型，生成式世界模型教AI开车——世界模型进入头部Robotaxi量产技术栈 |
-| Datacenter-Jet-Engine-Power | 2026-11-04 | https://techcrunch.com/2026/11/03/data-centers-are-turning-to-old-jet-engines-as-the-wait-for-power-grows/ | 电网并网排队数年，数据中心采购退役航发改装发电——供电创新推向非电网路线 |
-| Supermicro-Q1-Profit-847pct | 2026-11-04 | https://www.ithome.com/1/021/873.htm | 超微电脑FY27Q1归母净利15.94亿美元同比+847%——AI服务器整机商利润率兑现（公司披露） |
 
