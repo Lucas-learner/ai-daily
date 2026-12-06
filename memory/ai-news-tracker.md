@@ -1,5 +1,27 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-06
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| OpenAI-Anthropic-JointStatement-PQC-Crypto | 2026-12-06 | https://openai.com/index/joint-statement-recent-advances-cryptography | 两大实验室罕见联合声明：未发布模型发现互联网加密（含PQC候选）弱点，称非即时威胁但呼吁加速后量子迁移，NIST回应仍对PQC有信心（头条，Verge/TechCrunch独立信源） |
+| OpenAI-4D-Poincare-Disproof-465pages | 2026-12-06 | https://www.nature.com/articles/d41586-026-03994-0 | OpenAI称内部模型借exotic four-spheres证伪四维光滑庞加莱猜想，6篇论文465页待学界验证（头条，官方口径+Nature独立报道） |
+| Huang-Testimony-138-IDoNotRecall-SEC | 2026-12-06 | https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/ | 黄仁勋众议院闭门作证138次"我不记得"，英伟达新SEC文件将责任指向内部高管，将再赴国会作证（听证事件线第三波） |
+| Anthropic-Claude-Pretrain-LossCurve | 2026-12-06 | https://www.qbitai.com/2026/12/515539.html | Anthropic公开Claude预训练loss曲线，训练算力消耗远低于外界预期，挑战规模叙事 |
+| Intel-9xReticle-Package-120x120-MassProduction | 2026-12-06 | https://wccftech.com/intel-becomes-the-only-foundry-able-to-mass-produce-9x-reticle-packages-spanning-120-x-120-mm-with-240-x-240-mm-quarter-panel-designs-in-development/ | 英特尔宣布120×120mm（9倍光罩）超大封装量产、自称业界唯一，通过三星/SK海力士/美光HBM认证（官方口径+独立报道） |
+| ByteDance-Seed-ZhuWenjia-DomesticChips | 2026-12-06 | https://www.cls.cn/detail/2553890 | 字节Seed管理层朱文佳首次系统表态：国产卡将为大规模训练提供关键支撑（官方口径） |
+| ChinaTelecom-Xing41-285B-FullDomestic | 2026-12-06 | http://www.cb.com.cn/index/show/gs1/cv/cv12550387137 | 中国电信发布Xing4.1-Preview：285B参数全流程国产化训练（官方口径） |
+| Douyin-AIGC-Rules-NoFakeQueue | 2026-12-06 | https://www.ithome.com/1/037/527.htm | 抖音生活服务AIGC新规：严禁AI虚构门店排队/抢购假象，平台治理进入场景化禁止阶段 |
+| Musk-AI5-Optimus-Terafab | 2026-12-06 | https://www.ithome.com/1/037/567.htm | 马斯克：AI5优先供Optimus、AI4潜力未榨干，Terafab有望成"地球最大建筑"，曾接触英特尔代工（官方口径） |
+| DeepSeek-Loop-Transformer-4GPU | 2026-12-06 | https://www.qbitai.com/2026/12/515552.html | 研究将DeepSeek改造为循环Transformer，4张GPU循环8轮（paper） |
+| OpenSource-15B-MathGold-Phone | 2026-12-06 | https://www.qbitai.com/2026/12/515458.html | 国产开源15B模型达奥数金牌级推理、手机可跑（paper，官方/论文口径） |
+| EwokOS-CUDA-Compatible-OpenSource | 2026-12-06 | https://m.36kr.com/p/4098800733078793 | GitHub项目EwokOS宣称CUDA兼容层，支持英伟达/高通/博通GPU，未经独立验证 |
+| Intel-HyperThreading-HW-Defect | 2026-12-06 | https://www.ithome.com/1/037/572.htm | 英特尔确认多代CPU存在超线程硬件缺陷 |
+| Korea-Exports-1T-Samsung-SKHynix-Medal | 2026-12-06 | https://www.ithome.com/1/037/548.htm | 韩国年度出口首破1万亿美元，半导体为核心驱动，三星/SK海力士高管获最高产业勋章 |
+| YouTube-Cuts-FullyAITracks-RevShare | 2026-12-06 | https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-f | YouTube将完全AI生成曲目排除出订阅收入分成，平台治理走向经济惩戒 |
+| StepFun-ExEmployee-Option-Lawsuits | 2026-12-06 | https://www.ithome.com/1/037/537.htm | 阶跃星辰被曝与多名前员工期权回购诉讼（消息称级别） |
+| Chamberlain-ToS-Data-AI-Training | 2026-12-06 | https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-tr | Chamberlain改条款永久授权用户数据用于AI训练，智能家居数据边界争议 |
+| LimX-Robot-HourlyWage-SkillFactory | 2026-12-06 | https://www.qbitai.com/2026/12/515122.html | 逐际动力以机器人时薪核算商业模式、建技能工厂量产动作技能 |
+
 ## 2026-12-05
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
