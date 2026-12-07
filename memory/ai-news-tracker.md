@@ -1,5 +1,20 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-07
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| NSA-Pause-OpenAI-Anthropic-Crypto-Research | 2026-12-07 | https://www.ithome.com/1/037/798.htm | NYT：NSA要求OpenAI/Anthropic暂停公开密码学研究，后续须与情报机构协调（头条，加密事件线第四波） |
+| MooreThreads-20K-MTT-S5000-Cluster-Lit | 2026-12-07 | https://www.cnr.cn/jingji/ycbd/20261206/t20261206_527894850.shtml | 摩尔线程2万张MTT S5000全部交付并点亮单体智算集群用于大模型训练，国产GPU最大批量交付（官方公告+央广网独立报道） |
+| Trump-TSMC-A14-1.4nm-US-Fab5 | 2026-12-07 | https://pr.tsmc.com/english/news/3358 | 特朗普宣布台积电1.4nm将落地美国，Fab 5动工、在美投资升至2650亿美元（12-05破土事件线延续，官方口径） |
+| Musk-Colossus2-2492MW-Double | 2026-12-07 | https://cryptobriefing.com/colossus-2-double-it-power-30-days/ | 马斯克：Colossus 2 IT电力约30天内从1246MW翻倍至约2492MW（当事人口径+Epoch AI数据佐证） |
+| SKHynix-Halt-24GB-LPDDR5X-2027 | 2026-12-07 | https://wccftech.com/qualcomm-ceo-cristiano-amon-100b-llm-phones-2028-sk-hynix-halts-24gb-lpddr5x/ | 供应链爆料：SK海力士2027年停产24GB LPDDR5X，DRAM产能向HBM/服务器倾斜反噬手机配置 |
+| Anything-Shutdown-VibeCoding-100M | 2026-12-07 | https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/ | vibe-coding创企Anything关停AI应用构建器，距1亿美元估值仅一年，一周内第二起同类关停（TechCrunch独立） |
+| Blanche-NoEvidence-Nvidia-Crime | 2026-12-07 | https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/ | 司法部长Blanche称无证据显示黄仁勋/英伟达犯罪，听证事件线司法部首次降温（拐点信号） |
+| MSRA-Freehand-Bash-Agent-Harness | 2026-12-07 | https://www.qbitai.com/2026/12/515599.html | 微软亚研院开源Freehand：约200词提示词+单bash工具，5大基准平均超官方Harness 5.1%、成本降49.2%（paper） |
+| MiniMax-YanJunjie-MSA-M4-50points | 2026-12-07 | https://www.ithome.com/1/037/750.htm | 闫俊杰：MSA稀疏注意力为MiniMax原创，坦言M4内部只做到50分（官方口径，M4事件线后续） |
+| Korea-Free-GenAI-University-Students | 2026-12-07 | https://www.ithome.com/1/037/778.htm | 韩国将向大学生免费提供生成式AI付费服务使用权（国家级AI普及政策） |
+| Motional-CEO-Zoox-Hyundai-Robotaxi | 2026-12-07 | https://techcrunch.com/2026/12/06/techcrunch-mobility-motional-ceo-on-zoox-ai-and-hyundais-role-in-scaling-robotaxis/ | Motional CEO谈与Zoox竞争及现代Robotaxi规模化路径（TechCrunch独家访谈） |
+
 ## 2026-12-06
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
