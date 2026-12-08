@@ -1,5 +1,29 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-08
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| Nvidia-Mellanox-Beijing-Secret-Deal | 2026-12-08 | https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/ | TechCrunch调查：2019年收购Mellanox时与北京的非公开条款助中国实验室以InfiniBand网络层自由对冲芯片限制（头条，英伟达事件线新一波） |
+| BlueOrigin-10B-Raise-140B-Valuation | 2026-12-08 | https://techcrunch.com/2026/12/07/bezos-blue-origin-raises-10b-from-a-whos-who-of-silicon-valley-and-wall-street/ | 蓝色起源首轮融资超100亿美元、估值超1400亿美元，英伟达/OpenAI/亚马逊在列，AI资本进轨太空算力基建 |
+| Tesla-SpaceX-Merger-Called-Off | 2026-12-08 | https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/ | 特斯拉与SpaceX终止约3.5万亿美元合并谈判，估值分歧致破裂，特斯拉盘前跌超10%（11-30事件线终结） |
+| OpenAI-ChiefScientist-StoppingPoint | 2026-12-08 | https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/ | OpenAI首席科学家MIT TR专访主张为AI确立能力「停止点」并给出放缓路线图（个人主张，非公司政策） |
+| Agent-Interop-Context-Alliance | 2026-12-08 | https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect | OpenAI/英伟达/微软/Notion承诺采用扩展Interoperable Context标准，Agent互操作从社区标准升级为巨头联盟 |
+| Agent-ROI-Reframing-Anthropic-MS | 2026-12-08 | https://www.ithome.com/1/037/865.htm | Anthropic报告称Agent增产出未必提生产力，纳德拉同日称动态调度比最好模型更重要，头部供应商集体降温 |
+| Chengdu-Honghu-2-Humanoid-2m05 | 2026-12-08 | https://www.ithome.com/1/037/853.htm | 成都人形机器人中心发布鸿鹄贰号：身高2.05米、负载超50kg、0.005N电子皮肤精度（官方口径，缺第三方复测） |
+| Samsung-DRAM-Q4-Plus20 | 2026-12-08 | https://www.ithome.com/1/038/247.htm | 消息称三星DRAM 2026Q4再涨约20%，年内累计涨幅约275%；TrendForce：五大企业级SSD厂Q3营收环比+48.2% |
+| CoreWeave-60D-Stock-Warrant-3B | 2026-12-08 | https://www.ithome.com/1/038/291.htm | CoreWeave拟以每股60美元股票+认股权证募资约30亿美元，前三季净亏20.75亿美元同比扩大178.9% |
+| Nvidia-NeurIPS-150-Papers-Best | 2026-12-08 | https://www.ithome.com/1/037/873.htm | 英伟达携150+项成果亮相NeurIPS并获最佳论文，覆盖医疗/气候/机器人（paper类） |
+| MiniMax-MFlashKV-SSD-99pct | 2026-12-08 | https://www.ithome.com/1/038/307.htm | MiniMax开源MFlashKV，国产SSD将KV Cache成本降约99%，适配华为昇腾950DT（官方口径） |
+| Google-MaxText-14M-Context | 2026-12-08 | https://www.infoq.cn/article/YMwVAaCbZMqtCQU1Qfez | 谷歌MaxText新增四种并行策略，公开1400万token上下文训练工程方法（paper/工程类） |
+| DoorDash-273M-DataBreach | 2026-12-08 | https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/ | DoorDash确认超2.73亿用户姓名地址电话外泄，近年美国最严重消费者数据事件之一 |
+| AntChain-OpenSource-ZK-VM | 2026-12-08 | https://www.qbitai.com/2026/12/515845.html | 蚂蚁链开源零知识证明虚拟机，单消费级显卡实现实时ZK证明，面向后量子迁移（官方口径） |
+| Goodix-GSE30-PQC-Security-Chip | 2026-12-08 | https://www.ithome.com/1/038/279.htm | 汇顶科技发布GSE30安全芯片，兼具经典与后量子密码能力，卡位PQC硬件入口 |
+| ChinaTelecom-HK-AI-DC-100MW | 2026-12-08 | https://www.ithome.com/1/038/246.htm | 中国电信香港AI智算中心揭幕，规划总容量超100MW，运营商算力出海节点 |
+| Alibaba-HappyWan-Video-45s | 2026-12-08 | https://www.ithome.com/1/038/316.htm | 阿里发布视频生成模型HappyWan：45秒直出、API最低每秒0.3元（官方口径） |
+| Altman-Personal-Agent-Math-Record | 2026-12-08 | https://www.qbitai.com/2026/12/515687.html | 奥特曼个人Agent持续自主刷新数学世界纪录，AI辅助数学发现成连续事件线 |
+| Cohere-Transcription-Nano | 2026-12-08 | https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/ | Cohere更新开源转写模型并推端侧nano版本，开源+端侧挤压Whisper系空间 |
+| QIZ-Security-19M-SeriesA | 2026-12-08 | https://techcrunch.com/2026/12/07/qiz-security-raises-19-million-series-a-promising-better-encryption-in-a-time-of-cyber-anxiety/ | 量子加密初创QIZ Security获1900万美元A轮，抗量子加密成VC可投标的 |
+
 ## 2026-12-07
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
