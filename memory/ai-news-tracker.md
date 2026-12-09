@@ -1,5 +1,29 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-09
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| Samsung-Modine-Modexus-145B-Cooling | 2026-12-09 | https://www.investors.com/news/samsung-modexus-modine-manufacturing-ai-data-center/ | 三星145亿美元收购美国热管理厂商Modine/Modexus，AI基建竞赛蔓延至制冷环节（头条，IBD/Yahoo独立信源） |
+| GPT63-Astra-Sonnet56-GrayLeak-3D | 2026-12-09 | https://www.qbitai.com/2026/12/515954.html | GPT-6.3 Astra与Sonnet 5.6灰度偷跑，3D/前端生成对撞，均未经官方确认（社区爆料口径） |
+| Anthropic-Ban-Claude-Crypto-Vuln-Research | 2026-12-09 | https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/ | Anthropic禁止用Claude研究通用加密标准漏洞，加密事件线第五波：从联合声明到使用条款落地 |
+| DOJ-Charges-3-Megaspeed-GPU-Diversion | 2026-12-09 | https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/ | 司法部刑事起诉3人转运英伟达GPU给Megaspeed，Megaspeed事件线从听证升级为个人刑责 |
+| BradSmith-AI-Language-Control-Laws | 2026-12-09 | https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety | 微软总裁Brad Smith称AI以人类不懂的语言交流、人类正失去控制，呼吁立法（三英文媒体独立报道） |
+| NYT-Sues-SpaceXAI-Grok-News-Reconstruct | 2026-12-09 | https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/ | NYT起诉SpaceXAI：Grok实时抓取并重构其报道，xAI一月内第二起重大诉讼、首个内容方版权案 |
+| OpenAI-AI-Vuln-Response-DotNet-MSFT | 2026-12-09 | https://openai.com/index/vulnerability-response-with-ai | OpenAI官方：AI规模化协同响应关键漏洞，联手微软化解.NET严重安全危机（官方口径，GPT-6 Cyber线） |
+| Google-NanoBanana3-Layers-Transparency | 2026-12-09 | https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers/ | 谷歌发布Nano Banana 3：透明背景+图层化非破坏性编辑，进军专业图像工作流 |
+| Overland-AI-360M-B-Military-Autonomy | 2026-12-09 | https://www.geekwire.com/2026/overland-ai-raises-360m-to-hit-1-5b-valuation-as-it-plans-new-factory-for-autonomous-military-vehicles/ | Overland AI获3.6亿美元B轮估值15亿美元，建军用越野自动驾驶量产工厂 |
+| Mecka-126M-C-14B-Robotics-Data | 2026-12-09 | https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/ | 机器人数据公司Mecka完成1.26亿美元C轮估值14亿美元，距上轮仅2个月 |
+| TSMC-Wei-No-Spare-Wafers-Equipment-Lag | 2026-12-09 | https://www.ithome.com/1/038/967.htm | 台积电魏哲家：已无富余晶圆可分配、设备商交付滞后制约AI芯片供给（单一中文信源） |
+| Amazon-400t-Transformer-128-Weeks | 2026-12-09 | https://www.ithome.com/1/038/944.htm | 亚马逊数据中心被400吨变压器卡桥，美国电力变压器平均交期约128周 |
+| Japan-20GW-AI-DC-2035 | 2026-12-09 | https://www.ithome.com/1/038/936.htm | 日本目标2035财年建成20GW AI数据中心并保障电力（远期规划） |
+| DeepSeek-3rd-Embodied-Investment-Wenyu | 2026-12-09 | http://www.36kr.com/p/4103495124961030 | DeepSeek三个月内第三次投资具身智能，入股上海温宇瓦力1.2512%并签战略合作 |
+| AMD-Local-AI-40pct-Tokens | 2026-12-09 | https://www.ithome.com/1/038/899.htm | AMD高管：本地AI可分担约四成Token，端侧推理路线官方口径 |
+| Niantic-Mirror-World-Model | 2026-12-09 | https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/ | MIT TR：Niantic创始人Hanke构建镜像真实世界的地理空间AI模型 |
+| AllenAI-SPECTER3-Embedding | 2026-12-09 | https://huggingface.co/blog/allenai/specter3 | Allen AI发布SPECTER3科学文献嵌入模型，面向科学/专利检索（paper） |
+| BrainCo-150M-B-1B-Agents | 2026-12-09 | https://dealroom.co/news/180078-brain-co-lands-150m-series-b-at-1b-valuation-to-scale-ai-agents/ | 企业级AI agents公司Brain Co.获1.5亿美元B轮、估值10亿美元，Kleiner Perkins领投 |
+| Canva-Cora-AI-Assistant-Layoffs | 2026-12-09 | https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/ | Canva裁员与增长放缓后发布AI助手Cora，应用层SaaS的AI转型求生 |
+| UK-Teen-SocialBan-200-Platforms | 2026-12-09 | https://www.ithome.com/1/038/960.htm | 英国青少年社媒禁令拟覆盖约200个平台，豁免须移除算法推荐等成瘾性功能 |
+
 ## 2026-12-08
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
