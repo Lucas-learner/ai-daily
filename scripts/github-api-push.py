@@ -17,11 +17,13 @@ BRANCH = "main"
 
 
 def get_token():
+    if token := os.environ.get("GITHUB_API_KEY"):
+        return token
     with open(os.path.expanduser("~/.zshrc")) as f:
         for line in f:
-            m = re.match(r'^\s*GITHUB_API_KEY\s*=\s*["\']?(.*?)["\']?\s*$', line)
+            m = re.match(r'^\s*(?:export\s+)?GITHUB_API_KEY\s*=\s*["\']?([a-zA-Z0-9_]+)', line)
             if m:
-                return m.group(1).strip().strip('"').strip("'")
+                return m.group(1)
     raise RuntimeError("GITHUB_API_KEY not found in ~/.zshrc")
 
 
