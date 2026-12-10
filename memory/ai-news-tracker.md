@@ -1,5 +1,25 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-10
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| Broadcom-FY2026-AI-236pct-XPU | 2026-12-10 | https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026 | 博通FY2026财报：Q4 AI半导体收入217亿美元+236%，全年AI约580亿美元；官方称与5家前沿模型厂商共建XPU路线图（头条，IR/IT之家） |
+| OpenAI-Moonshot-Violence-Intervention | 2026-12-10 | https://openai.com/index/violence-interventions-in-chatgpt | OpenAI联手月之暗面为ChatGPT上线暴力风险对话主动干预机制，中美头部实验室安全治理罕见合流（头条，OpenAI/The Verge） |
+| Nvidia-Jensen-1Dollar-Salary | 2026-12-10 | https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/ | 英伟达将黄仁勋年薪降至1美元、2028财年前无奖金，国会听证事件线向公司治理传导（TechCrunch/IT之家） |
+| Hawley-DataCenter-Moratorium-Bill | 2026-12-10 | https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/ | 共和党参议员Hawley提出联邦数据中心暂停法案，AI基建政治反弹跨党派化 |
+| Exa-500M-7B-Valuation | 2026-12-10 | https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/ | AI搜索初创Exa融资5亿美元估值70亿美元，7个月翻三倍，Agent数据基础设施赛道升温 |
+| Micron-CHIPS-Buyback-Expiry | 2026-12-10 | https://www.nasdaq.com/articles/stock-market-today-dec-9-micron-jumps-chips-act-buyback-restriction-expires | 美光因CHIPS法案回购限制到期大涨约10%，存储超级周期进入股东回报兑现阶段 |
+| Guangzhou-AI-Regulation-2027 | 2026-12-10 | https://news.dayoo.com/guangzhou/202612/09/139995_55031953.htm | 《广州市人工智能发展促进条例》公布：AIGC标识义务、禁止算法歧视，2027年1月1日施行 |
+| NeurIPS2026-BestPaper-Nvidia-OpenSource | 2026-12-10 | https://www.qbitai.com/2026/12/516163.html | NeurIPS 2026最佳论文授予英伟达开源模型项目，浙大校友作者三年内两度获奖（paper） |
+| Google-Gemini-Minis-PersonalAI | 2026-12-10 | https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/ | 谷歌发布个人AI助手Gemini Minis（Dots/Muse），巨头正面对撞Character.ai模式 |
+| Xiaomi-MiMiMo-074pct-700B | 2026-12-10 | https://www.ithome.com/1/039/535.htm | 小米罗福莉披露MiMiMo：7000亿参数模型增量仅0.74%参数，MiMo-V3开源预热（官方口径） |
+| Horizon-HWM0-Embodied-WorldModel | 2026-12-10 | https://www.ithome.com/1/039/545.htm | 地平线发布HWM-0具身基座世界模型，官方称八项仿真评测领先，跨界具身智能（官方口径） |
+| Valkai-Sequoia-1.5B-AIDrug | 2026-12-10 | https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/ | AI制药Valkai获红杉/Index/a16z投资估值15亿美元，AI+医药估值修复 |
+| Rivian-Uber-250M-AV | 2026-12-10 | https://techcrunch.com/2026/12/09/rivians-answer-to-tesla-fsd-unlocks-an-investment-from-uber/ | Rivian发布FSD竞品自动驾驶方案，Uber追加2.5亿美元投资，Robotaxi平台多头下注 |
+| CAICT-Global-LLM-Benchmark-MiniMax | 2026-12-10 | https://www.qbitai.com/2026/12/516144.html | 信通院全球大模型评测：前十仅MiniMax M4一席国内，准官方横评口径 |
+| OpenAI-ChatGPT-033Wh-PerQuery | 2026-12-10 | https://openai.com/index/how-much-water-and-electricity-does-ai-use | OpenAI首次披露单次查询耗电中位数约0.33瓦时，为AI能耗争议提供定量口径（官方口径） |
+| Mazda-OpenAI-Astra-Design | 2026-12-10 | https://openai.com/index/mazda-openai-automotive-design-astra | 马自达引入OpenAI Astra辅助汽车工业设计，前沿模型渗透重工业（官方口径） |
+
 ## 2026-12-09
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
