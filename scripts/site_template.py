@@ -206,6 +206,7 @@ button:disabled { opacity: 0.38; cursor: not-allowed; }
   gap: 44px;
   align-items: start;
 }
+.editorial-grid.no-rail { grid-template-columns: minmax(0, 820px); justify-content: center; }
 .editorial-main { min-width: 0; }
 .editorial-rail {
   position: sticky; top: 76px;
@@ -863,81 +864,41 @@ SITE_JS = r"""
     document.getElementById('seg-signal').setAttribute('aria-pressed', state.skimMode ? 'true' : 'false');
   }
 
-  function renderDailyRail(day) {
+  function renderDailyRail() {
     const rail = document.getElementById('daily-rail');
+    const grid = document.getElementById('editorial-grid');
     const activeHl = state.manifest.highlights.active || [];
-    const recentDates = state.manifest.dates.slice(0, 7);
 
-    let html = '';
-
-    // 1. Ongoing Storylines
-    if (activeHl.length) {
-      html += `
-        <div class="rail-block">
-          <div class="rail-head">
-            <h2 class="rail-title">近 7 天持续关注</h2>
-            <button type="button" class="rail-more" data-goto-review>全部与复盘</button>
-          </div>
-          <div>
-            ${activeHl.map(h => `
-              <button type="button" class="rail-storyline" data-jump-date="${esc(h.report_date)}">
-                <div class="rail-sl-meta">
-                  <span class="rail-sl-span">追踪 ${h.span_days} 天</span>
-                  <span>更新 ${esc(h.updated_date.slice(5))}</span>
-                </div>
-                <div class="rail-sl-title">${esc(h.title)}</div>
-                <div class="rail-sl-reason">${esc(h.reason)}</div>
-              </button>
-            `).join('')}
-          </div>
-        </div>
-      `;
+    if (!activeHl.length) {
+      rail.hidden = true;
+      if (grid) grid.classList.add('no-rail');
+      return;
     }
 
-    // 2. Section TOC for current issue
-    if (day && day.structured) {
-      const anchors = [];
-      if (day.insight.tldr || day.insight.body_html) anchors.push(['#sec-insight', '今日洞察', '']);
-      if (day.headlines.length) anchors.push(['#sec-headlines', '头条', String(day.headlines.length)]);
-      if (day.core.length) anchors.push(['#sec-core', '核心动态', String(day.core.length)]);
-      if (day.briefs.length) anchors.push(['#sec-briefs', '其他要闻', String(day.briefs.length)]);
-      if (anchors.length) {
-        html += `
-          <div class="rail-block">
-            <div class="rail-head"><h2 class="rail-title">本期目录</h2></div>
-            <nav class="rail-toc">
-              ${anchors.map(([href, label, cnt]) => `<a href="${href}"><span>${label}</span><span>${cnt}</span></a>`).join('')}
-            </nav>
-          </div>
-        `;
-      }
-    }
-
-    // 3. Recent Editions
-    html += `
+    rail.hidden = false;
+    if (grid) grid.classList.remove('no-rail');
+    rail.innerHTML = `
       <div class="rail-block">
-        <div class="rail-head"><h2 class="rail-title">近期期数</h2></div>
-        <div class="rail-recent">
-          ${recentDates.map(d => {
-            const info = state.manifest.date_meta[d] || {};
-            const active = d === state.currentDate ? 'active' : '';
-            return `
-              <button type="button" class="rail-recent-btn ${active}" data-jump-date="${esc(d)}">
-                <span class="rail-recent-date">${esc(d)}</span>
-                ${info.tldr ? `<span class="rail-recent-tldr">${esc(info.tldr)}</span>` : ''}
-              </button>
-            `;
-          }).join('')}
+        <div class="rail-head">
+          <h2 class="rail-title">近 7 天持续关注</h2>
+        </div>
+        <div>
+          ${activeHl.map(h => `
+            <button type="button" class="rail-storyline" data-jump-date="${esc(h.report_date)}">
+              <div class="rail-sl-meta">
+                <span class="rail-sl-span">追踪 ${h.span_days} 天</span>
+                <span>更新 ${esc(h.updated_date.slice(5))}</span>
+              </div>
+              <div class="rail-sl-title">${esc(h.title)}</div>
+              <div class="rail-sl-reason">${esc(h.reason)}</div>
+            </button>
+          `).join('')}
         </div>
       </div>
     `;
-
-    rail.innerHTML = html;
     rail.querySelectorAll('[data-jump-date]').forEach(el => {
       el.addEventListener('click', () => navigate('daily', { date: el.dataset.jumpDate }));
     });
-    const moreBtn = rail.querySelector('[data-goto-review]');
-    if (moreBtn) moreBtn.addEventListener('click', () => navigate('review'));
   }
 
   async function renderDailyView(dayDate) {
@@ -965,7 +926,7 @@ SITE_JS = r"""
     }
 
     document.getElementById('edition-coverage').textContent = day.coverage || `归档期数 · ${dayDate}`;
-    renderDailyRail(day);
+    renderDailyRail();
 
     let html = '';
 
@@ -1485,7 +1446,7 @@ def render_index_html(manifest: dict[str, Any]) -> str:
 <main class="page-wrap">
   <!-- 视图 1：今日简报（非对称双栏） -->
   <section id="view-daily">
-    <div class="editorial-grid">
+    <div class="editorial-grid" id="editorial-grid">
       <div class="editorial-main">
         <div class="edition-head">
           <div class="edition-top">
@@ -1527,7 +1488,7 @@ def render_index_html(manifest: dict[str, Any]) -> str:
         </div>
       </div>
 
-      <aside class="editorial-rail" id="daily-rail" aria-label="持续关注与期数导航"></aside>
+      <aside class="editorial-rail" id="daily-rail" aria-label="近 7 天持续关注"></aside>
     </div>
   </section>
 

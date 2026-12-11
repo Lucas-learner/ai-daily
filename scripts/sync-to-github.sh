@@ -41,7 +41,7 @@ fi
 
 # 2. 提交 docs/ 及脚本变更（如果有）
 if [ -n "$(git status --porcelain -- docs/ README.md AGENTS.md .gitignore scripts/)" ]; then
-  git add docs/ README.md AGENTS.md .gitignore scripts/sync-to-github.sh scripts/sync-to-server.sh scripts/build-site.py scripts/site_template.py scripts/update-github-pages.py scripts/update-icloud-index.py scripts/ongoing_highlights.py scripts/page_style.py scripts/generate-daily-summary.sh scripts/cron-run.sh 2>/dev/null || git add docs/
+  git add docs/ README.md AGENTS.md .gitignore scripts/sync-to-github.sh scripts/sync-to-server.sh scripts/build-site.py scripts/site_template.py scripts/fetch-rss.py scripts/rss-feeds.txt scripts/update-github-pages.py scripts/update-icloud-index.py scripts/ongoing_highlights.py scripts/page_style.py scripts/generate-daily-summary.sh scripts/cron-run.sh 2>/dev/null || git add docs/
   if ! git diff --cached --quiet; then
     git commit -m "chore: sync daily reports and site scripts ($YEAR_MONTH)"
   fi

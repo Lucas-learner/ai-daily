@@ -1,19 +1,29 @@
 # AI日报 RSS 固定源清单（fetch-rss.py 读取）
-# 格式：来源名 | Feed URL（# 开头为注释，空行忽略）
+# 格式：来源名 | Feed URL | 模式（ai=纯AI源全量放行；general=泛科技源走AI关键词过滤+单源上限）
 # 增删来源只改本文件，无需改代码。
 
-# 国内
-# 机器之心 RSS 已于 2026-09 失效（所有路径返回 HTML 数据服务页），如有新地址再加回
-雷峰网 | https://www.leiphone.com/feed
-InfoQ中文 | https://www.infoq.cn/feed
-36氪 | https://36kr.com/feed
-量子位 | https://www.qbitai.com/feed
-IT之家 | https://www.ithome.com/rss/
+# 国内垂直与泛科技（general 自动走零 Token AI 关键词过滤）
+量子位 | https://www.qbitai.com/feed | ai
+InfoQ中文 | https://www.infoq.cn/feed | general
+雷峰网 | https://www.leiphone.com/feed | general
+36氪 | https://36kr.com/feed | general
+IT之家 | https://www.ithome.com/rss/ | general
 
-# 海外
-TechCrunch | https://techcrunch.com/feed/
-The Verge | https://www.theverge.com/rss/index.xml
-Ars Technica | https://feeds.arstechnica.com/arstechnica/index
-OpenAI Blog | https://openai.com/news/rss.xml
-MIT Technology Review | https://www.technologyreview.com/feed/
-Hugging Face Blog | https://huggingface.co/blog/feed.xml
+# 一线实验室与芯片/云官方（一手源）
+OpenAI Blog | https://openai.com/news/rss.xml | ai
+Anthropic | https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml | ai
+Google DeepMind | https://deepmind.google/blog/rss.xml | ai
+Google AI Blog | https://blog.google/technology/ai/rss/ | ai
+NVIDIA Blog | https://blogs.nvidia.com/feed/ | ai
+Hugging Face Blog | https://huggingface.co/blog/feed.xml | ai
+AWS ML Blog | https://aws.amazon.com/blogs/machine-learning/feed/ | ai
+
+# 海外核心科技媒体与深度分析
+TechCrunch | https://techcrunch.com/category/artificial-intelligence/feed/ | ai
+The Verge | https://www.theverge.com/rss/ai-artificial-intelligence/index.xml | ai
+SemiAnalysis | https://www.semianalysis.com/feed | ai
+InfoQ | https://feed.infoq.com/ai-ml-data-eng/ | ai
+Simon Willison | https://simonwillison.net/atom/everything/ | ai
+MarkTechPost | https://www.marktechpost.com/feed/ | ai
+Ars Technica | https://feeds.arstechnica.com/arstechnica/index | general
+MIT Technology Review | https://www.technologyreview.com/feed/ | general
