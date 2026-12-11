@@ -60,6 +60,12 @@ def md_to_html(text: str) -> str:
             r'<a href="\1"\2 target="_blank" rel="noopener noreferrer">',
             rendered,
         )
+        # Strip leading emojis inside headings so web typography stays clean
+        rendered = re.sub(
+            r'(<h[1-4][^>]*>)\s*[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f\u200d]+\s*',
+            r'\1',
+            rendered,
+        )
         return rendered
     escaped = html.escape(text)
     return f"<p>{escaped.replace(chr(10), '<br>')}</p>"
@@ -537,17 +543,46 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
     # 3. Ongoing highlights
     active_highlights, past_highlights = load_highlights(latest_date, set(all_dates))
 
-    # 4. Compute trend stats from items
+    # 4. Compute reader-focused trend stats from items
     cat_counter = collections.Counter()
     grade_counter = collections.Counter()
-    source_counter = collections.Counter()
     selected_count = 0
     for it in all_items:
         cat_counter[it["c"]] += 1
         grade_counter[it["g"]] += 1
-        source_counter[it["s"]] += 1
         if it["sel"]:
             selected_count += 1
+
+    # Hot entities / topics in the last 30 days (selected items)
+    entity_patterns = [
+        ("OpenAI", "OpenAI", r"openai|chatgpt|gpt-\d|sora|codex|奥特曼|altman"),
+        ("英伟达", "英伟达", r"英伟达|nvidia|黄仁勋|blackwell|rubin|cuda"),
+        ("Anthropic", "Anthropic", r"anthropic|claude"),
+        ("Google", "Google", r"google|谷歌|gemini|deepmind|alphabet"),
+        ("Meta", "Meta", r"\bmeta\b|llama|扎克伯格"),
+        ("微软", "微软", r"微软|microsoft|copilot|azure"),
+        ("亚马逊", "亚马逊", r"亚马逊|amazon|\baws\b|alexa"),
+        ("苹果", "苹果", r"苹果|apple|siri"),
+        ("华为 / 昇腾", "华为", r"华为|昇腾|huawei|ascend|鸿蒙"),
+        ("DeepSeek", "DeepSeek", r"deepseek|深度求索"),
+        ("xAI / SpaceX", "xAI", r"\bxai\b|grok|spacex|马斯克|musk|特斯拉|tesla"),
+        ("字节 / 豆包", "字节", r"字节|豆包|bytedance|seedance"),
+        ("阿里 / 通义", "阿里", r"阿里|通义|qwen|千问|alibaba"),
+        ("博通 / 芯片链", "博通", r"博通|broadcom|台积电|tsmc|\bamd\b|intel|英特尔|asml"),
+        ("月之暗面 / Kimi", "Kimi", r"月之暗面|moonshot|kimi"),
+        ("Mistral", "Mistral", r"mistral"),
+    ]
+    cutoff_30 = (date.fromisoformat(latest_date) - timedelta(days=30)).isoformat() if latest_date else ""
+    entity_counts = []
+    for label, query_kw, pat in entity_patterns:
+        rx = re.compile(pat, re.IGNORECASE)
+        cnt = sum(
+            1 for it in all_items
+            if it["sel"] and it["d"] >= cutoff_30 and rx.search(it["t"])
+        )
+        if cnt > 0:
+            entity_counts.append({"name": label, "query": query_kw, "count": cnt})
+    entity_counts.sort(key=lambda x: x["count"], reverse=True)
 
     # Daily pulse for last 45 days that have items
     pulse_dates = sorted(per_day_items.keys())[-45:]
@@ -587,13 +622,11 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
             "s_items": grade_counter.get("S", 0),
             "a_items": grade_counter.get("A", 0),
             "b_items": grade_counter.get("B", 0),
-            "unique_sources": len(source_counter),
             "categories": dict(cat_counter.most_common()),
             "grades": dict(grade_counter.most_common()),
-            "top_sources": [{"name": k, "count": v} for k, v in source_counter.most_common(15)],
+            "hot_entities": entity_counts[:10],
             "daily_pulse": daily_pulse,
         },
-        "rss_feeds": load_rss_feeds(),
     }
 
     (data_dir / "manifest.json").write_text(

@@ -1,7 +1,10 @@
 """
-AI日报新版前端页面模板（aidaily.zhang.sarl）。
-设计语言对齐 VentureAtlas / GoalCal（温暖极简编辑风 + 精致暗色模式），
-信息架构融合 AIHOT 的高效速览与结构化检索体验。
+AI日报前端模板（aidaily.zhang.sarl）。
+自上而下的数字情报早报设计：
+- 桌面端：极简吸顶顶栏（Masthead）+ 非对称双栏编辑部版式（左主读区 + 右侧持续关注与目录）
+- 移动端：精简顶栏 + 底部固定 Tab 栏
+- 全站零 Emoji（单色线框 SVG 图标 + 克制排版）
+- 清晰字号阶梯：刊头 28px → 分区副标题 22px → 头条 19px / 核心 17.5px → 正文 15px
 """
 
 from __future__ import annotations
@@ -15,22 +18,19 @@ SITE_CSS = r"""
   color-scheme: light;
   --bg: #fafaf8;
   --surface: #fffefd;
-  --surface-soft: #f4f4f1;
-  --sidebar: rgba(244, 244, 241, 0.88);
-  --mobile-nav: rgba(255, 254, 253, 0.94);
-  --ink: #1d1d1f;
+  --surface-soft: #f4f3ef;
+  --masthead: rgba(250, 250, 248, 0.88);
+  --mobile-nav: rgba(255, 254, 253, 0.95);
+  --ink: #1a1a1c;
   --ink-body: #343438;
-  --muted: #6e6e73;
-  --faint: #98989d;
-  --line: rgba(29, 29, 31, 0.08);
-  --line-strong: rgba(29, 29, 31, 0.16);
-  --accent: #303638;
-  --accent-hover: #222628;
+  --muted: #6c6c72;
+  --faint: #98989e;
+  --line: rgba(26, 26, 28, 0.085);
+  --line-strong: rgba(26, 26, 28, 0.16);
+  --accent: #222426;
   --accent-ink: #ffffff;
-  --nav-active: #eaeae6;
-  --nav-hover: rgba(234, 234, 230, 0.55);
+  --nav-active: #ecebe6;
 
-  /* 语义色：柔和克制的编辑部色盘 */
   --cat-models-bg: #edf3f9; --cat-models-ink: #233e5c;
   --cat-industry-bg: #f6f1ea; --cat-industry-ink: #5a422b;
   --cat-products-bg: #ecf5f0; --cat-products-ink: #264b3b;
@@ -39,16 +39,15 @@ SITE_CSS = r"""
 
   --grade-s-bg: #f9ecea; --grade-s-ink: #8f2d27; --grade-s-border: rgba(143, 45, 39, 0.22);
   --grade-a-bg: #f5efe4; --grade-a-ink: #7a4e12; --grade-a-border: rgba(122, 78, 18, 0.2);
-  --grade-b-bg: #f1f2f0; --grade-b-ink: #5c5e63; --grade-b-border: rgba(29, 29, 31, 0.1);
+  --grade-b-bg: #f1f2f0; --grade-b-ink: #5c5e63; --grade-b-border: rgba(26, 26, 28, 0.1);
 
-  --signal-bg: #f6f5f1;
-  --signal-border: #303638;
-  --insight-bg: linear-gradient(180deg, #fffefd 0%, #f8f7f3 100%);
-  --toast-bg: rgba(28, 29, 30, 0.94); --toast-ink: #ffffff;
-  --radius: 13px;
-  --radius-sm: 9px;
-  --shadow: 0 1px 2px rgba(20, 22, 24, 0.025), 0 8px 24px rgba(20, 22, 24, 0.03);
-  --shadow-pop: 0 10px 34px rgba(20, 22, 24, 0.12);
+  --signal-bg: #f4f3ee;
+  --signal-border: #2c2f32;
+  --toast-bg: rgba(26, 26, 28, 0.94); --toast-ink: #ffffff;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(20, 22, 24, 0.025), 0 6px 20px rgba(20, 22, 24, 0.03);
+  --shadow-pop: 0 12px 34px rgba(20, 22, 24, 0.12);
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -56,22 +55,20 @@ SITE_CSS = r"""
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #131415;
-    --surface: #1b1c1e;
-    --surface-soft: #242629;
-    --sidebar: rgba(24, 25, 27, 0.88);
-    --mobile-nav: rgba(27, 28, 30, 0.94);
+    --bg: #121314;
+    --surface: #1a1b1d;
+    --surface-soft: #222427;
+    --masthead: rgba(18, 19, 20, 0.88);
+    --mobile-nav: rgba(24, 25, 27, 0.95);
     --ink: #f0f0ee;
     --ink-body: #cccdcf;
-    --muted: #9e9fa5;
-    --faint: #707278;
+    --muted: #9b9ca2;
+    --faint: #6c6e74;
     --line: rgba(255, 255, 255, 0.09);
     --line-strong: rgba(255, 255, 255, 0.18);
-    --accent: #e5e7e6;
-    --accent-hover: #d4d7d6;
-    --accent-ink: #161819;
-    --nav-active: #2a2c2f;
-    --nav-hover: rgba(255, 255, 255, 0.06);
+    --accent: #e6e7e5;
+    --accent-ink: #141516;
+    --nav-active: #27292c;
 
     --cat-models-bg: rgba(104, 148, 196, 0.17); --cat-models-ink: #d2e3f5;
     --cat-industry-bg: rgba(181, 145, 108, 0.17); --cat-industry-ink: #ebd9c5;
@@ -83,33 +80,30 @@ SITE_CSS = r"""
     --grade-a-bg: rgba(208, 155, 76, 0.15); --grade-a-ink: #ebc78a; --grade-a-border: rgba(208, 155, 76, 0.25);
     --grade-b-bg: rgba(255, 255, 255, 0.06); --grade-b-ink: #a2a3a8; --grade-b-border: rgba(255, 255, 255, 0.1);
 
-    --signal-bg: #222427;
-    --signal-border: #a5a8ad;
-    --insight-bg: linear-gradient(180deg, #1e2023 0%, #191a1c 100%);
+    --signal-bg: #202225;
+    --signal-border: #9da0a6;
     --toast-bg: rgba(42, 44, 48, 0.96); --toast-ink: #f5f5f3;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.34);
-    --shadow-pop: 0 12px 36px rgba(0, 0, 0, 0.5);
+    --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.52);
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #131415;
-  --surface: #1b1c1e;
-  --surface-soft: #242629;
-  --sidebar: rgba(24, 25, 27, 0.88);
-  --mobile-nav: rgba(27, 28, 30, 0.94);
+  --bg: #121314;
+  --surface: #1a1b1d;
+  --surface-soft: #222427;
+  --masthead: rgba(18, 19, 20, 0.88);
+  --mobile-nav: rgba(24, 25, 27, 0.95);
   --ink: #f0f0ee;
   --ink-body: #cccdcf;
-  --muted: #9e9fa5;
-  --faint: #707278;
+  --muted: #9b9ca2;
+  --faint: #6c6e74;
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.18);
-  --accent: #e5e7e6;
-  --accent-hover: #d4d7d6;
-  --accent-ink: #161819;
-  --nav-active: #2a2c2f;
-  --nav-hover: rgba(255, 255, 255, 0.06);
+  --accent: #e6e7e5;
+  --accent-ink: #141516;
+  --nav-active: #27292c;
 
   --cat-models-bg: rgba(104, 148, 196, 0.17); --cat-models-ink: #d2e3f5;
   --cat-industry-bg: rgba(181, 145, 108, 0.17); --cat-industry-ink: #ebd9c5;
@@ -121,12 +115,11 @@ SITE_CSS = r"""
   --grade-a-bg: rgba(208, 155, 76, 0.15); --grade-a-ink: #ebc78a; --grade-a-border: rgba(208, 155, 76, 0.25);
   --grade-b-bg: rgba(255, 255, 255, 0.06); --grade-b-ink: #a2a3a8; --grade-b-border: rgba(255, 255, 255, 0.1);
 
-  --signal-bg: #222427;
-  --signal-border: #a5a8ad;
-  --insight-bg: linear-gradient(180deg, #1e2023 0%, #191a1c 100%);
+  --signal-bg: #202225;
+  --signal-border: #9da0a6;
   --toast-bg: rgba(42, 44, 48, 0.96); --toast-ink: #f5f5f3;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.34);
-  --shadow-pop: 0 12px 36px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.52);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -141,291 +134,245 @@ a:hover { text-decoration-color: var(--ink); }
 button, input {
   font: inherit; font-size: 13px; color: var(--ink);
   border: 1px solid var(--line-strong); background: var(--surface);
-  border-radius: var(--radius-sm); padding: 6px 11px;
+  border-radius: var(--radius-sm); padding: 6px 10px;
 }
 button { cursor: pointer; transition: background .14s, border-color .14s, color .14s, opacity .14s; }
 button:hover { background: var(--surface-soft); }
-button:disabled { opacity: 0.42; cursor: not-allowed; }
+button:disabled { opacity: 0.38; cursor: not-allowed; }
 
-/* App Shell: 左侧栏 + 主视图 */
-.app-shell {
-  min-height: 100dvh;
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+/* 极简吸顶顶栏（Masthead） */
+.masthead {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--masthead);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  border-bottom: 1px solid var(--line);
 }
-.sidebar {
-  background: var(--sidebar);
-  border-right: 1px solid var(--line);
-  padding: 24px 14px 16px;
-  display: flex;
-  flex-direction: column;
-  position: sticky;
-  top: 0;
-  height: 100dvh;
-  backdrop-filter: blur(22px) saturate(120%);
-  -webkit-backdrop-filter: blur(22px) saturate(120%);
-  z-index: 30;
+.masthead-inner {
+  max-width: 1140px; margin: 0 auto; height: 54px;
+  padding: 0 clamp(16px, 3vw, 32px);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
 .brand {
-  padding: 4px 8px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  width: 100%;
+  display: inline-flex; align-items: center; gap: 9px;
+  border: 0; background: transparent; padding: 0; text-align: left;
 }
 .brand:hover { background: transparent; }
 .brand-mark {
-  width: 26px; height: 26px; border-radius: 7px;
+  width: 24px; height: 24px; border-radius: 6px;
   background: var(--ink); color: var(--bg);
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-title { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
-.brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 1px; }
-
-.nav { margin-top: 22px; display: grid; gap: 4px; }
-.nav-item {
-  display: flex; align-items: center; gap: 10px;
-  height: 38px; padding: 0 11px; border: 0; background: transparent;
-  border-radius: var(--radius-sm); color: var(--muted);
-  font-size: 14px; font-weight: 500; text-align: left; width: 100%;
+.brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.brand-edition {
+  font-size: 12px; color: var(--faint); font-weight: 500;
+  padding-left: 9px; border-left: 1px solid var(--line-strong);
+  font-variant-numeric: tabular-nums;
 }
-.nav-item svg { flex-shrink: 0; opacity: 0.78; }
-.nav-item:hover { color: var(--ink); background: var(--nav-hover); }
-.nav-item:hover svg, .nav-item.active svg { opacity: 1; }
-.nav-item.active { color: var(--ink); background: var(--nav-active); font-weight: 600; }
-.nav-label-short { display: none; }
 
-.sidebar-meta {
-  margin-top: 20px;
-  padding: 12px 11px;
-  border-radius: 10px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  font-size: 12px;
-  color: var(--muted);
-  display: grid;
-  gap: 6px;
-}
-.sidebar-meta-row { display: flex; justify-content: space-between; align-items: center; }
-.sidebar-meta-val { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-
-.sidebar-foot {
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.theme-btn {
-  display: inline-flex; align-items: center; gap: 6px;
+.top-nav { display: flex; align-items: center; gap: 4px; }
+.nav-tab {
   border: 0; background: transparent; color: var(--muted);
-  font-size: 12.5px; font-weight: 500; padding: 6px 8px; border-radius: 8px;
+  height: 34px; padding: 0 13px; border-radius: 999px;
+  font-size: 14px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 6px;
 }
-.theme-btn:hover { color: var(--ink); background: var(--nav-hover); }
-.icon-link {
-  width: 30px; height: 30px; border-radius: 8px;
+.nav-tab:hover { color: var(--ink); background: var(--surface-soft); }
+.nav-tab.active { color: var(--ink); background: var(--nav-active); font-weight: 600; }
+
+.masthead-tools { display: flex; align-items: center; gap: 4px; }
+.icon-btn {
+  width: 32px; height: 32px; border-radius: 8px; border: 0; background: transparent;
+  color: var(--muted); padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
-  color: var(--muted); text-decoration: none;
+  text-decoration: none;
 }
-.icon-link:hover { color: var(--ink); background: var(--nav-hover); }
+.icon-btn:hover { color: var(--ink); background: var(--surface-soft); }
 
-/* 主内容容器 */
-.main {
-  padding: 28px clamp(18px, 3.5vw, 48px) 64px;
-  width: 100%;
-  min-width: 0;
+/* 移动端底部导航栏（桌面端隐藏） */
+.mobile-bar { display: none; }
+
+/* 主容器 */
+.page-wrap {
+  max-width: 1140px; margin: 0 auto;
+  padding: 28px clamp(16px, 3vw, 32px) 72px;
 }
-.container-narrow { max-width: 860px; margin: 0 auto; }
-.container-wide { max-width: 1040px; margin: 0 auto; }
+.page-wrap-mid { max-width: 980px; margin: 0 auto; }
 
-/* 页头与工具栏 */
-.page-head {
+/* 非对称双栏编辑部版式 */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 44px;
+  align-items: start;
+}
+.editorial-main { min-width: 0; }
+.editorial-rail {
+  position: sticky; top: 76px;
+  display: grid; gap: 22px;
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+/* 刊头（Edition Header） */
+.edition-head {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 22px;
+}
+.edition-top {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: 12px;
+}
+.edition-date {
+  margin: 0; font-size: 28px; font-weight: 750;
+  letter-spacing: -0.025em; line-height: 1.2; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.edition-weekday { font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+.edition-coverage { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+
+.edition-controls {
   display: flex; flex-wrap: wrap; align-items: center;
-  justify-content: space-between; gap: 12px; margin-bottom: 16px;
+  justify-content: space-between; gap: 10px;
+  margin-top: 14px;
 }
-.page-title-group { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.page-title {
-  margin: 0; font-size: 23px; font-weight: 700;
-  letter-spacing: -0.025em; color: var(--ink); line-height: 1.25;
-}
-.page-sub { font-size: 13px; color: var(--muted); }
-.head-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
+.stepper { position: relative; display: inline-flex; align-items: center; gap: 4px; }
 .btn-xs {
   display: inline-flex; align-items: center; gap: 5px;
-  height: 32px; padding: 0 10px; font-size: 12.5px; font-weight: 500;
-  border-radius: 8px; border: 1px solid var(--line-strong);
+  height: 30px; padding: 0 10px; font-size: 12.5px; font-weight: 500;
+  border-radius: 7px; border: 1px solid var(--line-strong);
   background: var(--surface); color: var(--ink-body);
 }
 .btn-xs:hover { color: var(--ink); background: var(--surface-soft); }
-.btn-xs.active, .btn-xs[aria-pressed="true"] {
-  background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+.btn-xs-ghost {
+  border-color: transparent; background: transparent; color: var(--muted);
+}
+.btn-xs-ghost:hover { color: var(--ink); background: var(--surface-soft); }
+
+/* 清晰直观的二段切换：[ 全文 | 仅看信号 ] */
+.seg-control {
+  display: inline-flex; align-items: center;
+  background: var(--surface-soft); border: 1px solid var(--line);
+  border-radius: 8px; padding: 2px;
+}
+.seg-btn {
+  border: 0; background: transparent; color: var(--muted);
+  height: 26px; padding: 0 10px; border-radius: 6px;
+  font-size: 12.5px; font-weight: 500;
+}
+.seg-btn:hover { color: var(--ink); background: transparent; }
+.seg-btn[aria-pressed="true"] {
+  background: var(--surface); color: var(--ink); font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
-/* 日期切换条 & 弹窗 */
-.toolbar-row {
-  display: flex; flex-wrap: wrap; align-items: center;
-  justify-content: space-between; gap: 10px; margin-bottom: 18px;
-}
-.stepper { position: relative; display: inline-flex; align-items: center; gap: 5px; }
-.date-pill {
-  height: 32px; padding: 0 12px; border-radius: 999px;
-  border: 1px solid var(--line-strong); background: var(--surface);
-  color: var(--ink); font-size: 13px; font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.date-pill:hover { background: var(--surface-soft); }
 .pop-menu {
   position: absolute; top: calc(100% + 6px); left: 0; z-index: 60;
-  width: min(360px, 88vw); max-height: 68vh; overflow-y: auto;
+  width: min(350px, 88vw); max-height: 64vh; overflow-y: auto;
   background: var(--surface); border: 1px solid var(--line-strong);
   border-radius: var(--radius); box-shadow: var(--shadow-pop);
-  padding: 10px;
+  padding: 8px;
 }
 .pop-month-label {
   font-size: 11.5px; font-weight: 650; color: var(--muted);
-  padding: 8px 8px 4px; letter-spacing: 0.02em;
-  position: sticky; top: 0; background: var(--surface);
+  padding: 8px 8px 4px; position: sticky; top: 0; background: var(--surface);
 }
 .pop-day-btn {
   width: 100%; border: 0; background: transparent; text-align: left;
-  padding: 7px 9px; border-radius: 8px; display: grid; gap: 2px;
+  padding: 7px 9px; border-radius: 7px; display: grid; gap: 2px;
 }
 .pop-day-btn:hover { background: var(--surface-soft); }
 .pop-day-btn.active { background: var(--nav-active); }
-.pop-day-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pop-day-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .pop-day-counts { font-size: 11.5px; color: var(--muted); font-weight: 400; }
 .pop-day-tldr { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* 筛选 Chip 条 */
-.chip-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
-.chip {
-  border-radius: 999px; padding: 4px 11px; font-size: 12.5px; font-weight: 500;
-  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
-  text-decoration: none;
+/* 今日洞察（编者按：去卡片化，用排版与留白定调） */
+.lead-insight {
+  padding: 4px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
 }
-.chip:hover { color: var(--ink); background: var(--surface-soft); text-decoration: none; }
-.chip[aria-pressed="true"], .chip.active {
-  background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+.lead-kicker {
+  font-size: 12px; font-weight: 650; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
 }
-.chip-sep { width: 1px; height: 15px; background: var(--line-strong); margin: 0 3px; }
+.lead-tldr {
+  margin: 0 0 12px;
+  font-size: 20px; font-weight: 700; color: var(--ink);
+  line-height: 1.48; letter-spacing: -0.015em;
+}
+.lead-body {
+  font-size: 15px; color: var(--ink-body); line-height: 1.82;
+}
+.lead-body p { margin: 0 0 10px; }
+.lead-body p:last-child { margin-bottom: 0; }
+.lead-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  margin-top: 14px; font-size: 12.5px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.lead-meta-link {
+  border: 0; background: transparent; padding: 0; color: var(--ink);
+  font-size: 12.5px; font-weight: 550; text-decoration: underline;
+  text-decoration-color: var(--line-strong); text-underline-offset: 3px;
+}
+.lead-meta-link:hover { background: transparent; text-decoration-color: var(--ink); }
 
-/* 今日洞察 Hero 卡片 */
-.insight-card {
-  background: var(--insight-bg);
+/* 分区副标题：显著大于正文（22px） */
+.sec-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin: 34px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.sec-head.first { margin-top: 0; }
+.sec-heading {
+  margin: 0; font-size: 22px; font-weight: 750;
+  letter-spacing: -0.02em; color: var(--ink); line-height: 1.25;
+}
+.sec-count {
+  font-size: 12.5px; font-weight: 500; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 层级一：头条（高权重编辑卡片） */
+.headline-list { display: grid; gap: 16px; }
+.headline-card {
+  background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 20px 22px;
-  margin-bottom: 18px;
+  padding: 22px 24px;
 }
-.insight-kicker {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-  font-size: 12px; font-weight: 600; color: var(--muted);
-  letter-spacing: 0.02em; margin-bottom: 10px;
-}
-.insight-tldr {
-  font-size: 17.5px; font-weight: 700; color: var(--ink);
-  line-height: 1.5; letter-spacing: -0.015em; margin: 0 0 10px;
-}
-.insight-body {
-  font-size: 14.5px; color: var(--ink-body); line-height: 1.78;
-}
-.insight-body p { margin: 0 0 8px; }
-.insight-body p:last-child { margin-bottom: 0; }
-.stat-strip {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
-  padding-top: 12px; border-top: 1px solid var(--line);
-}
-.stat-pill {
-  font-size: 12px; color: var(--muted); background: var(--surface-soft);
-  padding: 3px 9px; border-radius: 999px; font-variant-numeric: tabular-nums;
-  border: 0; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
-}
-.stat-pill strong { color: var(--ink); font-weight: 650; }
-button.stat-pill:hover { background: var(--nav-active); color: var(--ink); }
-
-/* 持续关注条（首页折叠/网格） */
-.storyline-strip {
-  margin-bottom: 22px;
-}
-.section-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  margin: 24px 0 12px;
-}
-.section-head.compact { margin-top: 8px; }
-.section-title {
-  margin: 0; font-size: 15.5px; font-weight: 700; color: var(--ink);
-  display: inline-flex; align-items: center; gap: 7px; letter-spacing: -0.01em;
-}
-.section-count {
-  font-size: 12px; font-weight: 600; color: var(--muted);
-  background: var(--surface-soft); padding: 1px 8px; border-radius: 999px;
-  font-variant-numeric: tabular-nums;
-}
-.section-link {
-  font-size: 12.5px; color: var(--muted); border: 0; background: transparent; padding: 3px 6px;
-}
-.section-link:hover { color: var(--ink); background: var(--surface-soft); }
-
-.storyline-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 10px;
-}
-.storyline-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  text-align: left;
-  display: grid;
-  gap: 7px;
-  transition: border-color .14s, background .14s;
-  cursor: pointer;
-}
-.storyline-card:hover { border-color: var(--line-strong); background: var(--surface-soft); }
-.storyline-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); }
-.storyline-span {
-  padding: 1px 7px; border-radius: 999px;
-  background: var(--cat-industry-bg); color: var(--cat-industry-ink);
-  font-weight: 600; font-variant-numeric: tabular-nums;
-}
-.storyline-title { font-size: 14.5px; font-weight: 650; color: var(--ink); line-height: 1.4; }
-.storyline-reason { font-size: 13px; color: var(--ink-body); line-height: 1.65; }
-
-/* 新闻故事卡片（头条 / 核心动态） */
-.story-list { display: grid; gap: 12px; }
-.story-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 18px 20px;
-  transition: border-color .14s;
-}
-.story-card.is-headline {
-  border-color: var(--line-strong);
-}
-.story-head { display: grid; gap: 8px; }
-.story-title-row {
-  display: flex; align-items: flex-start; gap: 8px;
-}
-.story-emoji { font-size: 18px; line-height: 1.4; flex-shrink: 0; }
-.story-title {
-  margin: 0; font-size: 16.5px; font-weight: 700; color: var(--ink);
+.lead-title {
+  margin: 0; font-size: 19px; font-weight: 700; color: var(--ink);
   line-height: 1.42; letter-spacing: -0.015em;
 }
+
+/* 层级二：核心动态（无边框分割线排版，降低卡片堆叠疲劳） */
+.core-list { display: grid; }
+.core-entry {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.core-entry:first-child { padding-top: 4px; }
+.core-entry:last-child { border-bottom: 0; }
+.core-title-row { display: flex; align-items: baseline; gap: 10px; }
+.core-num {
+  font-family: var(--font-mono); font-size: 12.5px; font-weight: 600;
+  color: var(--faint); flex-shrink: 0;
+}
+.core-title {
+  margin: 0; font-size: 17.5px; font-weight: 650; color: var(--ink);
+  line-height: 1.45; letter-spacing: -0.012em;
+}
+
 .story-meta {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-  font-size: 12px; color: var(--muted);
+  margin-top: 9px; font-size: 12px; color: var(--muted);
 }
 .source-pill {
   display: inline-flex; align-items: center; gap: 3px;
@@ -439,259 +386,268 @@ button.stat-pill:hover { background: var(--nav-active); color: var(--ink); }
 
 .story-body {
   margin-top: 12px;
-  font-size: 15px;
-  color: var(--ink-body);
-  line-height: 1.8;
+  font-size: 15px; color: var(--ink-body); line-height: 1.82;
 }
 .story-body p { margin: 0 0 10px; }
 .story-body p:last-child { margin-bottom: 0; }
 
-/* 信号分析高亮块 */
 .signal-box {
   margin-top: 13px;
   padding: 11px 14px;
   background: var(--signal-bg);
   border-left: 2.5px solid var(--signal-border);
-  border-radius: 0 9px 9px 0;
-  font-size: 13.8px;
-  color: var(--ink-body);
-  line-height: 1.72;
+  border-radius: 0 8px 8px 0;
+  font-size: 14px; color: var(--ink-body); line-height: 1.75;
 }
-.signal-label {
-  font-weight: 700;
-  color: var(--ink);
-  margin-right: 4px;
-}
+.signal-label { font-weight: 700; color: var(--ink); margin-right: 4px; }
 
-/* 速览模式：折叠长正文，优先显示标题+来源+信号 */
-.skim-mode .story-card:not(.expanded) .story-body { display: none; }
-.skim-toggle-btn {
-  display: none;
-  margin-top: 8px; padding: 2px 8px; font-size: 12px;
-  border: 0; background: transparent; color: var(--muted);
+/* 仅看信号模式 */
+.skim-mode .story-entry:not(.expanded) .story-body { display: none; }
+.expand-btn {
+  display: none; margin-top: 8px; padding: 2px 0;
+  border: 0; background: transparent; color: var(--muted); font-size: 12.5px;
 }
-.skim-mode .skim-toggle-btn { display: inline-flex; align-items: center; gap: 4px; }
-.skim-toggle-btn:hover { color: var(--ink); background: var(--surface-soft); }
+.skim-mode .expand-btn { display: inline-flex; align-items: center; gap: 4px; }
+.expand-btn:hover { color: var(--ink); background: transparent; text-decoration: underline; }
 
-/* 其他要闻：AIHOT 紧凑速览列表 */
-.brief-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-.brief-item {
-  padding: 13px 18px;
+/* 层级三：其他要闻（高密度电讯列表） */
+.brief-list { display: grid; }
+.brief-row {
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 14.2px;
-  line-height: 1.7;
-  color: var(--ink-body);
+  font-size: 14.5px; line-height: 1.72; color: var(--ink-body);
 }
-.brief-item:last-child { border-bottom: 0; }
-.brief-item strong { color: var(--ink); font-weight: 650; }
-.brief-item a { color: var(--muted); font-size: 13px; }
-.brief-item a:hover { color: var(--ink); }
+.brief-row:first-child { padding-top: 2px; }
+.brief-row:last-child { border-bottom: 0; }
+.brief-row strong { color: var(--ink); font-weight: 650; }
+.brief-row a { color: var(--muted); font-size: 13px; }
+.brief-row a:hover { color: var(--ink); }
 
-/* 历史兼容 Markdown 渲染块 */
+/* 右侧上下文栏（持续关注 + 本期导航 + 近期期数） */
+.rail-block { display: grid; gap: 10px; }
+.rail-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 7px; border-bottom: 1px solid var(--line-strong);
+}
+.rail-title { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
+.rail-more { border: 0; background: transparent; padding: 0; font-size: 12px; color: var(--muted); }
+.rail-more:hover { color: var(--ink); background: transparent; text-decoration: underline; }
+
+.rail-storyline {
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+  text-align: left; border-top: 0; border-left: 0; border-right: 0;
+  border-radius: 0; background: transparent; display: grid; gap: 5px; width: 100%;
+}
+.rail-storyline:last-child { border-bottom: 0; }
+.rail-storyline:hover { background: transparent; }
+.rail-storyline:hover .rail-sl-title { text-decoration: underline; }
+.rail-sl-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rail-sl-span { color: var(--cat-industry-ink); background: var(--cat-industry-bg); padding: 0 6px; border-radius: 999px; font-weight: 600; }
+.rail-sl-title { font-size: 13.5px; font-weight: 650; color: var(--ink); line-height: 1.4; }
+.rail-sl-reason { font-size: 12.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.rail-toc { display: grid; gap: 3px; }
+.rail-toc a {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 5px 8px; border-radius: 7px; font-size: 13px;
+  color: var(--muted); text-decoration: none;
+}
+.rail-toc a:hover { color: var(--ink); background: var(--surface-soft); }
+
+.rail-recent { display: grid; gap: 2px; }
+.rail-recent-btn {
+  border: 0; background: transparent; text-align: left;
+  padding: 7px 8px; border-radius: 7px; display: grid; gap: 2px; width: 100%;
+}
+.rail-recent-btn:hover { background: var(--surface-soft); }
+.rail-recent-btn.active { background: var(--nav-active); }
+.rail-recent-date { font-size: 12.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rail-recent-tldr { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 历史兼容 Markdown 正文 */
 .prose-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 24px 28px;
-  font-size: 15px;
-  line-height: 1.8;
-  color: var(--ink-body);
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 24px 28px;
+  font-size: 15px; line-height: 1.82; color: var(--ink-body);
 }
 .prose-card h1, .prose-card h2, .prose-card h3 { color: var(--ink); letter-spacing: -0.015em; }
-.prose-card h2 { font-size: 17.5px; margin: 1.4em 0 0.6em; padding-top: 0.8em; border-top: 1px solid var(--line); }
+.prose-card h2 { font-size: 20px; margin: 1.5em 0 0.6em; padding-top: 0.8em; border-top: 1px solid var(--line); }
 .prose-card h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-.prose-card h3 { font-size: 15.5px; margin: 1.2em 0 0.45em; }
+.prose-card h3 { font-size: 17px; margin: 1.2em 0 0.45em; }
 .prose-card ul, .prose-card ol { padding-left: 1.4em; }
 .prose-card li { margin: 0.4em 0; }
 .prose-card table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 13.5px; }
 .prose-card th, .prose-card td { border: 1px solid var(--line-strong); padding: 8px 10px; text-align: left; }
 .prose-card th { background: var(--surface-soft); color: var(--ink); }
-.prose-card blockquote { margin: 1em 0; padding: 6px 14px; border-left: 2.5px solid var(--line-strong); color: var(--muted); }
 
-/* 信号库（Archive）搜索与列表 */
+/* 视图 2：信号检索 */
+.view-header {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 10px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line-strong);
+}
+.view-title { margin: 0; font-size: 26px; font-weight: 750; letter-spacing: -0.025em; color: var(--ink); }
+.view-sub { font-size: 13px; color: var(--muted); }
+
 .search-wrap { position: relative; margin-bottom: 12px; }
 .search-input {
-  width: 100%; height: 42px; border-radius: 999px;
+  width: 100%; height: 42px; border-radius: 10px;
   background: var(--surface); border: 1px solid var(--line-strong);
-  padding: 0 40px 0 38px; font-size: 14px; outline: none;
+  padding: 0 38px 0 38px; font-size: 14px; outline: none;
 }
 .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--line); }
-.search-icon {
-  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-  color: var(--muted); pointer-events: none; display: inline-flex;
-}
-.search-clear {
-  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-  border: 0; background: transparent; color: var(--muted); padding: 4px 8px; font-size: 14px;
-}
+.search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; display: inline-flex; }
+.search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--muted); padding: 4px 8px; font-size: 15px; }
 
-.item-list { display: grid; gap: 6px; }
+.chip-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.chip {
+  border-radius: 999px; padding: 4px 11px; font-size: 12.5px; font-weight: 500;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+}
+.chip:hover { color: var(--ink); background: var(--surface-soft); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.chip-sep { width: 1px; height: 14px; background: var(--line-strong); margin: 0 3px; }
+
+.item-list { display: grid; border-top: 1px solid var(--line); margin-top: 8px; }
 .item-row {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 10px; align-items: center;
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: 10px; padding: 11px 14px;
-  transition: border-color .14s, background .14s;
+  gap: 12px; align-items: center;
+  padding: 12px 4px; border-bottom: 1px solid var(--line);
 }
-.item-row:hover { border-color: var(--line-strong); background: var(--surface-soft); }
+.item-row:hover { background: var(--surface-soft); }
 .grade-badge {
-  width: 24px; height: 24px; border-radius: 7px;
+  width: 24px; height: 24px; border-radius: 6px;
   display: inline-flex; align-items: center; justify-content: center;
-  font-size: 11.5px; font-weight: 700; flex-shrink: 0;
-  border: 1px solid transparent;
+  font-size: 11.5px; font-weight: 700; border: 1px solid transparent;
 }
 .grade-S { background: var(--grade-s-bg); color: var(--grade-s-ink); border-color: var(--grade-s-border); }
 .grade-A { background: var(--grade-a-bg); color: var(--grade-a-ink); border-color: var(--grade-a-border); }
 .grade-B, .grade-C { background: var(--grade-b-bg); color: var(--grade-b-ink); border-color: var(--grade-b-border); }
-
 .item-main { min-width: 0; display: grid; gap: 4px; }
-.item-title {
-  font-size: 14.5px; font-weight: 600; color: var(--ink);
-  text-decoration: none; line-height: 1.4;
-}
+.item-title { font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; line-height: 1.42; }
 .item-title:hover { text-decoration: underline; }
-.item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
-.cat-tag {
-  padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 550;
-}
+.item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
+.cat-tag { padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 550; }
 .cat-ai-models { background: var(--cat-models-bg); color: var(--cat-models-ink); }
 .cat-industry { background: var(--cat-industry-bg); color: var(--cat-industry-ink); }
 .cat-ai-products { background: var(--cat-products-bg); color: var(--cat-products-ink); }
 .cat-paper { background: var(--cat-paper-bg); color: var(--cat-paper-ink); }
 .cat-tip { background: var(--cat-tip-bg); color: var(--cat-tip-ink); }
 .unsel-tag { font-size: 11px; color: var(--faint); border: 1px dashed var(--line-strong); padding: 0 6px; border-radius: 999px; }
-
-.item-side { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .day-jump-btn {
-  font-size: 12px; color: var(--muted); padding: 4px 8px; border-radius: 7px;
-  border: 1px solid var(--line); background: transparent; font-variant-numeric: tabular-nums;
+  font-size: 12px; color: var(--muted); padding: 4px 9px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--surface); font-variant-numeric: tabular-nums;
 }
-.day-jump-btn:hover { color: var(--ink); background: var(--surface); border-color: var(--line-strong); }
+.day-jump-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+.load-more-wrap { display: flex; justify-content: center; margin: 20px 0; }
 
-.load-more-wrap { display: flex; justify-content: center; margin: 18px 0; }
-
-/* 趋势脉搏（Trends） */
+/* 视图 3：复盘与脉络 */
 .kpi-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 10px; margin-bottom: 18px;
+  gap: 10px; margin-bottom: 16px;
 }
 .kpi-card {
   background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 15px 16px; box-shadow: var(--shadow);
+  border-radius: var(--radius); padding: 14px 16px;
 }
-.kpi-label { font-size: 12px; color: var(--muted); font-weight: 500; }
-.kpi-val { font-size: 26px; font-weight: 700; color: var(--ink); letter-spacing: -0.03em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.kpi-label { font-size: 12px; color: var(--muted); }
+.kpi-val { font-size: 25px; font-weight: 700; color: var(--ink); letter-spacing: -0.025em; margin-top: 3px; font-variant-numeric: tabular-nums; }
 .kpi-sub { font-size: 12px; color: var(--faint); margin-top: 2px; }
 
 .panel-card {
   background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
-  margin-bottom: 14px;
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px;
 }
 .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 14px; }
-.panel-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+.panel-title { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--ink); }
 .panel-hint { font-size: 12px; color: var(--muted); }
 
-.pulse-chart {
-  display: flex; align-items: flex-end; gap: 4px;
-  height: 128px; padding-top: 10px; overflow-x: auto;
-}
+.pulse-chart { display: flex; align-items: flex-end; gap: 4px; height: 116px; padding-top: 8px; overflow-x: auto; }
 .pulse-col {
-  flex: 1 0 12px; min-width: 10px; max-width: 24px;
+  flex: 1 0 11px; min-width: 10px; max-width: 24px;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  height: 100%; border: 0; background: transparent; padding: 0; cursor: pointer;
+  height: 100%; border: 0; background: transparent; padding: 0;
 }
-.pulse-col:hover .pulse-bar { opacity: 1; }
 .pulse-bar {
-  width: 100%; border-radius: 4px 4px 2px 2px;
+  width: 100%; border-radius: 3px 3px 1px 1px;
   background: var(--line-strong); opacity: 0.78;
   display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
-  transition: opacity .12s;
 }
+.pulse-col:hover .pulse-bar { opacity: 1; }
 .pulse-bar-s { background: var(--grade-s-ink); width: 100%; }
-.pulse-bar-sel { background: var(--accent); width: 100%; opacity: 0.72; }
-.pulse-axis {
-  display: flex; justify-content: space-between; margin-top: 8px;
-  font-size: 11.5px; color: var(--faint); font-variant-numeric: tabular-nums;
-}
+.pulse-bar-sel { background: var(--accent); width: 100%; opacity: 0.7; }
+.pulse-axis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
 
-.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
 .bar-list { display: grid; gap: 9px; }
-.bar-row {
-  display: grid; grid-template-columns: 92px minmax(0, 1fr) 44px;
-  align-items: center; gap: 10px; font-size: 13px;
-}
-.bar-btn {
-  border: 0; background: transparent; padding: 0; text-align: left;
-  color: var(--ink-body); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
+.bar-row { display: grid; grid-template-columns: 104px minmax(0, 1fr) 40px; align-items: center; gap: 10px; font-size: 13px; }
+.bar-btn { border: 0; background: transparent; padding: 0; text-align: left; color: var(--ink-body); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar-btn:hover { color: var(--ink); text-decoration: underline; background: transparent; }
-.bar-track { height: 8px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: var(--accent); border-radius: 999px; opacity: 0.82; }
+.bar-track { height: 7px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent); border-radius: 999px; opacity: 0.8; }
 .bar-num { text-align: right; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-.rss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-.rss-col-title { font-size: 13px; font-weight: 650; color: var(--ink); margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-.rss-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.storyline-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.storyline-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 15px 17px;
+  display: grid; gap: 7px; cursor: pointer; text-align: left;
+  transition: border-color .14s;
+}
+.storyline-card:hover { border-color: var(--line-strong); }
+.storyline-card-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.storyline-card-title { font-size: 15.5px; font-weight: 650; color: var(--ink); line-height: 1.4; }
+.storyline-card-reason { font-size: 13.5px; color: var(--ink-body); line-height: 1.68; }
 
-/* Toast & 空态 */
 .toast {
   position: fixed; right: 20px; bottom: 22px; z-index: 90;
   background: var(--toast-bg); color: var(--toast-ink);
-  padding: 10px 15px; border-radius: 10px; font-size: 13px; font-weight: 500;
+  padding: 10px 15px; border-radius: 9px; font-size: 13px; font-weight: 500;
   box-shadow: var(--shadow-pop); opacity: 0; pointer-events: none;
   transform: translateY(8px); transition: opacity .18s, transform .18s;
 }
 .toast.show { opacity: 1; transform: translateY(0); }
 .empty-state {
-  text-align: center; padding: 48px 20px; color: var(--muted); font-size: 14px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  text-align: center; padding: 44px 18px; color: var(--muted); font-size: 14px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
 }
 .back-top {
-  position: fixed; right: 20px; bottom: 24px; z-index: 50;
-  width: 38px; height: 38px; border-radius: 50%;
+  position: fixed; right: 20px; bottom: 24px; z-index: 40;
+  width: 36px; height: 36px; border-radius: 50%;
   border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
   box-shadow: var(--shadow); display: inline-flex; align-items: center; justify-content: center;
   opacity: 0; visibility: hidden; transition: opacity .18s, visibility .18s;
 }
 .back-top.show { opacity: 1; visibility: visible; }
 
-/* 移动端适配（底部 Tab Bar + 顶部紧凑品牌栏） */
+/* 平板与移动端适配：底部切换栏 */
+@media (max-width: 960px) {
+  .editorial-grid { grid-template-columns: 1fr; gap: 28px; }
+  .editorial-rail { position: static; max-height: none; overflow: visible; border-top: 1px solid var(--line-strong); padding-top: 22px; }
+}
 @media (max-width: 820px) {
-  .app-shell { grid-template-columns: 1fr; }
-  .sidebar {
-    position: sticky; top: 0; height: auto; flex-direction: row;
-    align-items: center; justify-content: space-between;
-    padding: 10px 14px; border-right: 0; border-bottom: 1px solid var(--line);
-  }
-  .brand { width: auto; padding: 0; }
-  .brand-sub, .sidebar-meta { display: none; }
-  .nav {
+  .top-nav, .brand-edition { display: none; }
+  .masthead-inner { height: 48px; }
+  .mobile-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
-    margin: 0; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
     background: var(--mobile-nav); border-top: 1px solid var(--line);
     backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    grid-template-columns: repeat(4, 1fr); gap: 4px;
   }
-  .nav-item {
-    height: 46px; flex-direction: column; justify-content: center; gap: 3px;
-    padding: 4px; font-size: 11px; text-align: center;
+  .mobile-tab {
+    border: 0; background: transparent; color: var(--muted);
+    height: 46px; border-radius: 9px; padding: 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font-size: 11px; font-weight: 500;
   }
-  .nav-label-full { display: none; }
-  .nav-label-short { display: inline; }
-  .sidebar-foot { margin-top: 0; padding-top: 0; border-top: 0; }
-  .main { padding: 16px 14px calc(80px + env(safe-area-inset-bottom, 0px)); }
-  .story-card, .insight-card, .prose-card { padding: 15px 16px; }
-  .storyline-grid { grid-template-columns: 1fr; }
+  .mobile-tab.active { color: var(--ink); background: var(--nav-active); font-weight: 600; }
+  .page-wrap { padding: 18px 15px calc(82px + env(safe-area-inset-bottom, 0px)); }
+  .edition-date { font-size: 23px; }
+  .sec-heading { font-size: 20px; }
+  .lead-tldr { font-size: 18px; }
+  .headline-card { padding: 16px 17px; }
   .item-row { grid-template-columns: auto minmax(0, 1fr); }
-  .item-side { grid-column: 2; justify-content: flex-start; }
+  .item-side { grid-column: 2; justify-self: start; }
   .back-top { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); right: 14px; }
   .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); right: 14px; left: 14px; text-align: center; }
 }
@@ -708,6 +664,12 @@ SITE_JS = r"""
   };
   const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
 
+  const THEME_ICONS = {
+    auto: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor" fill-opacity="0.2"/></svg>',
+    light: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    dark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+  };
+
   const state = {
     manifest: null,
     monthCache: {},
@@ -721,8 +683,8 @@ SITE_JS = r"""
       q: '',
       grade: 'all',
       cat: 'all',
-      scope: 'selected', // selected | all | unselected
-      range: '30',       // 7 | 30 | 90 | all
+      scope: 'selected',
+      range: '30',
       limit: 50
     }
   };
@@ -733,9 +695,10 @@ SITE_JS = r"""
     if (t === 'auto') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', t);
     if (themeBtn) {
-      const label = t === 'dark' ? '深色' : t === 'light' ? '浅色' : '自动';
-      const icon = t === 'dark' ? '🌙' : t === 'light' ? '☀️' : '🌗';
-      themeBtn.innerHTML = `<span>${icon}</span><span>${label}</span>`;
+      themeBtn.innerHTML = THEME_ICONS[t] || THEME_ICONS.auto;
+      const tip = t === 'dark' ? '当前：深色主题（点击切换）' : t === 'light' ? '当前：浅色主题（点击切换）' : '当前：跟随系统（点击切换）';
+      themeBtn.title = tip;
+      themeBtn.setAttribute('aria-label', tip);
     }
   }
   if (themeBtn) {
@@ -744,11 +707,11 @@ SITE_JS = r"""
       const next = cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto';
       localStorage.setItem('aidaily-theme', next);
       applyTheme(next);
+      showToast(next === 'dark' ? '已切换至深色主题' : next === 'light' ? '已切换至浅色主题' : '已设为跟随系统主题');
     });
     applyTheme(localStorage.getItem('aidaily-theme') || 'auto');
   }
 
-  // --- Toast ---
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById('toast');
@@ -759,17 +722,16 @@ SITE_JS = r"""
     toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
-  // --- Helpers ---
   function esc(str) {
     return String(str || '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
   }
-  function formatDateWithDay(iso) {
-    if (!iso) return '';
+  function formatCnDate(iso) {
+    if (!iso) return { text: '', weekday: '' };
     const [y, m, d] = iso.split('-').map(Number);
     const dt = new Date(y, m - 1, d);
-    return `${iso} · ${WEEKDAYS[dt.getDay()] || ''}`;
+    return { text: `${y} 年 ${m} 月 ${d} 日`, weekday: WEEKDAYS[dt.getDay()] || '' };
   }
   async function fetchJson(url) {
     const res = await fetch(url);
@@ -793,35 +755,28 @@ SITE_JS = r"""
     return state.summariesCache;
   }
 
-  // --- Navigation & Hash Routing ---
   function setActiveNav(view) {
-    document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.view === view);
+    document.querySelectorAll('[data-nav-view]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.navView === view);
     });
-    ['daily', 'storylines', 'archive', 'trends'].forEach(v => {
+    ['daily', 'archive', 'review'].forEach(v => {
       const sec = document.getElementById(`view-${v}`);
       if (sec) sec.hidden = (v !== view);
     });
   }
 
   function updateHash(hash) {
-    if (location.hash !== hash) {
-      history.replaceState(null, '', hash);
-    }
+    if (location.hash !== hash) history.replaceState(null, '', hash);
   }
 
   async function navigate(view, opts = {}) {
     state.view = view;
     setActiveNav(view);
     if (view === 'daily') {
-      const targetDate = opts.date || state.currentDate || state.manifest.latest_date;
-      state.currentDate = state.manifest.dates.includes(targetDate) ? targetDate : state.manifest.latest_date;
+      const target = opts.date || state.currentDate || state.manifest.latest_date;
+      state.currentDate = state.manifest.dates.includes(target) ? target : state.manifest.latest_date;
       updateHash(`#day/${state.currentDate}`);
       await renderDailyView(state.currentDate);
-    } else if (view === 'storylines') {
-      if (opts.month) state.summaryMonth = opts.month;
-      updateHash(state.summaryMonth ? `#storylines/${state.summaryMonth}` : '#storylines');
-      await renderStorylinesView();
     } else if (view === 'archive') {
       if (opts.q !== undefined) state.archive.q = opts.q;
       if (opts.cat !== undefined) state.archive.cat = opts.cat;
@@ -831,9 +786,10 @@ SITE_JS = r"""
       state.archive.limit = 50;
       updateHash('#archive');
       await renderArchiveView();
-    } else if (view === 'trends') {
-      updateHash('#trends');
-      renderTrendsView();
+    } else if (view === 'review') {
+      if (opts.month) state.summaryMonth = opts.month;
+      updateHash(state.summaryMonth ? `#review/${state.summaryMonth}` : '#review');
+      await renderReviewView();
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -846,158 +802,223 @@ SITE_JS = r"""
       await navigate('daily', { date: d });
     } else if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
       await navigate('daily', { date: raw });
-    } else if (raw === 'storylines' || raw.startsWith('storylines/')) {
-      const m = raw.includes('/') ? raw.split('/')[1] : '';
-      await navigate('storylines', { month: m });
     } else if (raw.startsWith('archive')) {
       await navigate('archive');
-    } else if (raw === 'trends') {
-      await navigate('trends');
+    } else if (raw === 'review' || raw.startsWith('review/') || raw === 'storylines' || raw === 'trends') {
+      const m = raw.includes('/') ? raw.split('/')[1] : '';
+      await navigate('review', { month: m });
     } else {
       await navigate('daily', { date: state.manifest.latest_date });
     }
   }
 
-  // --- Render: Daily Briefing ---
-  function renderStoryCard(st, isHeadline) {
-    const sourcesHtml = (st.sources || []).map(s => {
-      if (s.url) {
-        return `<a class="source-pill" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a>`;
-      }
-      return `<span class="source-pill">${esc(s.name)}</span>`;
-    }).join('');
-    const timeHtml = st.time ? `<span class="story-time">${esc(st.time)}</span>` : '';
+  // --- Daily Briefing ---
+  function renderSources(sources, time) {
+    const pills = (sources || []).map(s => s.url
+      ? `<a class="source-pill" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>`
+      : `<span class="source-pill">${esc(s.name)}</span>`
+    ).join('');
+    const t = time ? `<span class="story-time">${esc(time)}</span>` : '';
+    return `<div class="story-meta">${pills}${t}</div>`;
+  }
+
+  function renderHeadlineCard(st) {
     const signalHtml = st.signal_html
       ? `<div class="signal-box"><span class="signal-label">信号：</span>${st.signal_html}</div>`
       : '';
-    const emojiHtml = st.emoji ? `<span class="story-emoji" aria-hidden="true">${esc(st.emoji)}</span>` : '';
-
     return `
-      <article class="story-card ${isHeadline ? 'is-headline' : ''}">
-        <div class="story-head">
-          <div class="story-title-row">
-            ${emojiHtml}
-            <h3 class="story-title">${esc(st.title)}</h3>
-          </div>
-          <div class="story-meta">${sourcesHtml}${timeHtml}</div>
-        </div>
+      <article class="headline-card story-entry">
+        <h3 class="lead-title">${esc(st.title)}</h3>
+        ${renderSources(st.sources, st.time)}
         ${st.body_html ? `<div class="story-body">${st.body_html}</div>` : ''}
-        ${st.body_html ? `<button type="button" class="skim-toggle-btn" data-expand-story>展开全文 ▾</button>` : ''}
+        ${st.body_html ? `<button type="button" class="expand-btn" data-expand-story>展开正文</button>` : ''}
         ${signalHtml}
       </article>
     `;
   }
 
-  async function renderDailyView(dayDate) {
-    const container = document.getElementById('daily-content');
-    const meta = state.manifest.date_meta[dayDate];
-    if (!meta) return;
+  function renderCoreEntry(st, index) {
+    const num = String(index + 1).padStart(2, '0');
+    const signalHtml = st.signal_html
+      ? `<div class="signal-box"><span class="signal-label">信号：</span>${st.signal_html}</div>`
+      : '';
+    return `
+      <article class="core-entry story-entry">
+        <div class="core-title-row">
+          <span class="core-num">${num}</span>
+          <h3 class="core-title">${esc(st.title)}</h3>
+        </div>
+        ${renderSources(st.sources, st.time)}
+        ${st.body_html ? `<div class="story-body">${st.body_html}</div>` : ''}
+        ${st.body_html ? `<button type="button" class="expand-btn" data-expand-story>展开正文</button>` : ''}
+        ${signalHtml}
+      </article>
+    `;
+  }
 
-    // Update stepper UI
-    const idx = state.manifest.dates.indexOf(dayDate);
-    document.getElementById('date-label').textContent = formatDateWithDay(dayDate);
-    document.getElementById('btn-prev-day').disabled = (idx >= state.manifest.dates.length - 1);
-    document.getElementById('btn-next-day').disabled = (idx <= 0);
-    const latestBtn = document.getElementById('btn-latest-day');
-    if (latestBtn) latestBtn.hidden = (dayDate === state.manifest.latest_date);
+  function syncSkimUI() {
+    const main = document.getElementById('daily-main');
+    if (main) main.classList.toggle('skim-mode', state.skimMode);
+    document.getElementById('seg-full').setAttribute('aria-pressed', !state.skimMode ? 'true' : 'false');
+    document.getElementById('seg-signal').setAttribute('aria-pressed', state.skimMode ? 'true' : 'false');
+  }
 
-    // Skim mode toggle state
-    const skimBtn = document.getElementById('btn-skim-mode');
-    if (skimBtn) {
-      skimBtn.setAttribute('aria-pressed', state.skimMode ? 'true' : 'false');
-      skimBtn.textContent = state.skimMode ? '⚡ 速览模式' : '📖 完整阅读';
-    }
-    container.classList.toggle('skim-mode', state.skimMode);
-
-    container.innerHTML = `<div class="empty-state">正在加载 ${esc(dayDate)} 日报…</div>`;
-    const monthData = await loadMonth(meta.month);
-    const day = monthData.days[dayDate];
-    if (!day) {
-      container.innerHTML = `<div class="empty-state">未找到 ${esc(dayDate)} 的日报内容。</div>`;
-      return;
-    }
+  function renderDailyRail(day) {
+    const rail = document.getElementById('daily-rail');
+    const activeHl = state.manifest.highlights.active || [];
+    const recentDates = state.manifest.dates.slice(0, 7);
 
     let html = '';
 
-    // 1. Hero Insight Card (if structured & has insight)
-    if (day.structured && (day.insight.tldr || day.insight.body_html)) {
-      const stats = day.item_stats;
-      const pills = [];
-      if (day.headlines.length) pills.push(`<a class="stat-pill" href="#sec-headlines">🔥 头条 <strong>${day.headlines.length}</strong></a>`);
-      if (day.core.length) pills.push(`<a class="stat-pill" href="#sec-core">📌 核心 <strong>${day.core.length}</strong></a>`);
-      if (day.briefs.length) pills.push(`<a class="stat-pill" href="#sec-briefs">📎 速览 <strong>${day.briefs.length}</strong></a>`);
-      if (stats) {
-        pills.push(`<button type="button" class="stat-pill" data-open-day-items="${esc(dayDate)}">采集池 <strong>${stats.total}</strong> · S级 <strong>${stats.s_count}</strong> →</button>`);
-      }
+    // 1. Ongoing Storylines
+    if (activeHl.length) {
       html += `
-        <section class="insight-card">
-          <div class="insight-kicker">
-            <span>今日洞察 · TL;DR</span>
-            <span>${esc(day.coverage || dayDate)}</span>
+        <div class="rail-block">
+          <div class="rail-head">
+            <h2 class="rail-title">近 7 天持续关注</h2>
+            <button type="button" class="rail-more" data-goto-review>全部与复盘</button>
           </div>
-          ${day.insight.tldr ? `<p class="insight-tldr">${esc(day.insight.tldr)}</p>` : ''}
-          ${day.insight.body_html ? `<div class="insight-body">${day.insight.body_html}</div>` : ''}
-          ${pills.length ? `<div class="stat-strip">${pills.join('')}</div>` : ''}
-        </section>
-      `;
-    } else if (day.coverage) {
-      html += `<p class="page-sub" style="margin:0 0 14px">${esc(day.coverage)}</p>`;
-    }
-
-    // 2. Active Ongoing Storylines (only on latest date so it doesn't clutter historical days)
-    const activeHl = state.manifest.highlights.active || [];
-    if (dayDate === state.manifest.latest_date && activeHl.length) {
-      html += `
-        <section class="storyline-strip">
-          <div class="section-head compact">
-            <h2 class="section-title">近 7 天持续关注 <span class="section-count">${activeHl.length}</span></h2>
-            <button type="button" class="section-link" data-goto-view="storylines">查看全部与月度复盘 →</button>
-          </div>
-          <div class="storyline-grid">
+          <div>
             ${activeHl.map(h => `
-              <div class="storyline-card" data-jump-date="${esc(h.report_date)}">
-                <div class="storyline-top">
-                  <span class="storyline-span">追踪 ${h.span_days} 天</span>
-                  <span>更新于 ${esc(h.updated_date.slice(5))}</span>
+              <button type="button" class="rail-storyline" data-jump-date="${esc(h.report_date)}">
+                <div class="rail-sl-meta">
+                  <span class="rail-sl-span">追踪 ${h.span_days} 天</span>
+                  <span>更新 ${esc(h.updated_date.slice(5))}</span>
                 </div>
-                <div class="storyline-title">${esc(h.title)}</div>
-                <div class="storyline-reason">${esc(h.reason)}</div>
-              </div>
+                <div class="rail-sl-title">${esc(h.title)}</div>
+                <div class="rail-sl-reason">${esc(h.reason)}</div>
+              </button>
             `).join('')}
           </div>
+        </div>
+      `;
+    }
+
+    // 2. Section TOC for current issue
+    if (day && day.structured) {
+      const anchors = [];
+      if (day.insight.tldr || day.insight.body_html) anchors.push(['#sec-insight', '今日洞察', '']);
+      if (day.headlines.length) anchors.push(['#sec-headlines', '头条', String(day.headlines.length)]);
+      if (day.core.length) anchors.push(['#sec-core', '核心动态', String(day.core.length)]);
+      if (day.briefs.length) anchors.push(['#sec-briefs', '其他要闻', String(day.briefs.length)]);
+      if (anchors.length) {
+        html += `
+          <div class="rail-block">
+            <div class="rail-head"><h2 class="rail-title">本期目录</h2></div>
+            <nav class="rail-toc">
+              ${anchors.map(([href, label, cnt]) => `<a href="${href}"><span>${label}</span><span>${cnt}</span></a>`).join('')}
+            </nav>
+          </div>
+        `;
+      }
+    }
+
+    // 3. Recent Editions
+    html += `
+      <div class="rail-block">
+        <div class="rail-head"><h2 class="rail-title">近期期数</h2></div>
+        <div class="rail-recent">
+          ${recentDates.map(d => {
+            const info = state.manifest.date_meta[d] || {};
+            const active = d === state.currentDate ? 'active' : '';
+            return `
+              <button type="button" class="rail-recent-btn ${active}" data-jump-date="${esc(d)}">
+                <span class="rail-recent-date">${esc(d)}</span>
+                ${info.tldr ? `<span class="rail-recent-tldr">${esc(info.tldr)}</span>` : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    rail.innerHTML = html;
+    rail.querySelectorAll('[data-jump-date]').forEach(el => {
+      el.addEventListener('click', () => navigate('daily', { date: el.dataset.jumpDate }));
+    });
+    const moreBtn = rail.querySelector('[data-goto-review]');
+    if (moreBtn) moreBtn.addEventListener('click', () => navigate('review'));
+  }
+
+  async function renderDailyView(dayDate) {
+    const main = document.getElementById('daily-main');
+    const meta = state.manifest.date_meta[dayDate];
+    if (!meta) return;
+
+    const dt = formatCnDate(dayDate);
+    document.getElementById('edition-date-text').innerHTML = `${esc(dt.text)}<span class="edition-weekday">${esc(dt.weekday)}</span>`;
+    document.getElementById('date-picker-label').textContent = dayDate;
+
+    const idx = state.manifest.dates.indexOf(dayDate);
+    document.getElementById('btn-prev-day').disabled = (idx >= state.manifest.dates.length - 1);
+    document.getElementById('btn-next-day').disabled = (idx <= 0);
+    document.getElementById('btn-latest-day').hidden = (dayDate === state.manifest.latest_date);
+
+    syncSkimUI();
+    main.innerHTML = `<div class="empty-state">正在加载 ${esc(dayDate)} 日报…</div>`;
+
+    const monthData = await loadMonth(meta.month);
+    const day = monthData.days[dayDate];
+    if (!day) {
+      main.innerHTML = `<div class="empty-state">未找到 ${esc(dayDate)} 的日报内容。</div>`;
+      return;
+    }
+
+    document.getElementById('edition-coverage').textContent = day.coverage || `归档期数 · ${dayDate}`;
+    renderDailyRail(day);
+
+    let html = '';
+
+    if (day.structured && (day.insight.tldr || day.insight.body_html)) {
+      const st = day.item_stats;
+      const metaParts = [];
+      if (day.headlines.length) metaParts.push(`头条 ${day.headlines.length}`);
+      if (day.core.length) metaParts.push(`核心 ${day.core.length}`);
+      if (day.briefs.length) metaParts.push(`要闻 ${day.briefs.length}`);
+      html += `
+        <section class="lead-insight" id="sec-insight">
+          <div class="lead-kicker">今日洞察</div>
+          ${day.insight.tldr ? `<p class="lead-tldr">${esc(day.insight.tldr)}</p>` : ''}
+          ${day.insight.body_html ? `<div class="lead-body">${day.insight.body_html}</div>` : ''}
+          <div class="lead-meta-bar">
+            <span>${metaParts.join(' · ')}</span>
+            ${st ? `<button type="button" class="lead-meta-link" data-open-day-items="${esc(dayDate)}">查看当日采集池（${st.total} 条 / S 级 ${st.s_count} 条）</button>` : ''}
+          </div>
         </section>
       `;
     }
 
-    // 3. Structured Sections OR Fallback HTML
     if (day.structured) {
       if (day.headlines.length) {
         html += `
-          <div class="section-head" id="sec-headlines">
-            <h2 class="section-title">🔥 头条 <span class="section-count">${day.headlines.length}</span></h2>
+          <div class="sec-head first" id="sec-headlines">
+            <h2 class="sec-heading">头条</h2>
+            <span class="sec-count">${day.headlines.length} 条</span>
           </div>
-          <div class="story-list">
-            ${day.headlines.map(st => renderStoryCard(st, true)).join('')}
+          <div class="headline-list">
+            ${day.headlines.map(renderHeadlineCard).join('')}
           </div>
         `;
       }
       if (day.core.length) {
         html += `
-          <div class="section-head" id="sec-core">
-            <h2 class="section-title">📌 核心动态 <span class="section-count">${day.core.length}</span></h2>
+          <div class="sec-head" id="sec-core">
+            <h2 class="sec-heading">核心动态</h2>
+            <span class="sec-count">${day.core.length} 条</span>
           </div>
-          <div class="story-list">
-            ${day.core.map(st => renderStoryCard(st, false)).join('')}
+          <div class="core-list">
+            ${day.core.map((st, i) => renderCoreEntry(st, i)).join('')}
           </div>
         `;
       }
       if (day.briefs.length) {
         html += `
-          <div class="section-head" id="sec-briefs">
-            <h2 class="section-title">📎 其他要闻 <span class="section-count">${day.briefs.length}</span></h2>
+          <div class="sec-head" id="sec-briefs">
+            <h2 class="sec-heading">其他要闻</h2>
+            <span class="sec-count">${day.briefs.length} 条</span>
           </div>
-          <div class="brief-card">
-            ${day.briefs.map(b => `<div class="brief-item">${b.raw_html}</div>`).join('')}
+          <div class="brief-list">
+            ${day.briefs.map(b => `<div class="brief-row">${b.raw_html}</div>`).join('')}
           </div>
         `;
       }
@@ -1005,30 +1026,22 @@ SITE_JS = r"""
       html += `<article class="prose-card">${day.fallback_html}</article>`;
     }
 
-    container.innerHTML = html;
+    main.innerHTML = html;
 
-    // Bind card interactions
-    container.querySelectorAll('[data-jump-date]').forEach(el => {
-      el.addEventListener('click', () => navigate('daily', { date: el.dataset.jumpDate }));
-    });
-    container.querySelectorAll('[data-goto-view]').forEach(el => {
-      el.addEventListener('click', () => navigate(el.dataset.gotoView));
-    });
-    container.querySelectorAll('[data-open-day-items]').forEach(el => {
+    main.querySelectorAll('[data-open-day-items]').forEach(el => {
       el.addEventListener('click', () => {
         navigate('archive', { q: el.dataset.openDayItems, scope: 'all', range: 'all', cat: 'all', grade: 'all' });
       });
     });
-    container.querySelectorAll('[data-expand-story]').forEach(btn => {
+    main.querySelectorAll('[data-expand-story]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const card = btn.closest('.story-card');
-        const expanded = card.classList.toggle('expanded');
-        btn.textContent = expanded ? '收起正文 ▴' : '展开全文 ▾';
+        const entry = btn.closest('.story-entry');
+        const expanded = entry.classList.toggle('expanded');
+        btn.textContent = expanded ? '收起正文' : '展开正文';
       });
     });
   }
 
-  // --- Date Popover ---
   function renderDatePopover() {
     const pop = document.getElementById('date-popover');
     if (!pop) return;
@@ -1038,7 +1051,7 @@ SITE_JS = r"""
       for (const d of m.dates) {
         const info = state.manifest.date_meta[d] || {};
         const active = d === state.currentDate ? 'active' : '';
-        const counts = info.structured ? `${info.headlines}头条·${info.core}核心` : '归档';
+        const counts = info.structured ? `${info.headlines}头条 · ${info.core}核心` : '归档';
         html += `
           <button type="button" class="pop-day-btn ${active}" data-pick-date="${esc(d)}">
             <div class="pop-day-top">
@@ -1059,109 +1072,19 @@ SITE_JS = r"""
     });
   }
 
-  // --- Render: Storylines & Monthly Summaries ---
-  async function renderStorylinesView() {
-    const activeWrap = document.getElementById('storylines-active');
-    const summaryTabs = document.getElementById('summary-month-tabs');
-    const summaryBody = document.getElementById('summary-content');
-
-    const activeHl = state.manifest.highlights.active || [];
-    const pastHl = state.manifest.highlights.past || [];
-
-    if (activeHl.length) {
-      activeWrap.innerHTML = `
-        <div class="storyline-grid">
-          ${activeHl.map(h => `
-            <div class="storyline-card" data-jump-date="${esc(h.report_date)}">
-              <div class="storyline-top">
-                <span class="storyline-span">追踪 ${h.span_days} 天 · 始于 ${esc(h.first_date.slice(5))}</span>
-                <span>更新于 ${esc(h.updated_date)}</span>
-              </div>
-              <div class="storyline-title">${esc(h.title)}</div>
-              <div class="storyline-reason">${esc(h.reason)}</div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    } else {
-      activeWrap.innerHTML = `<div class="empty-state">当前无活跃跨日事件线。</div>`;
-    }
-    if (pastHl.length) {
-      activeWrap.innerHTML += `
-        <div class="section-head"><h3 class="section-title" style="font-size:14px;color:var(--muted)">历史已归档事件线 <span class="section-count">${pastHl.length}</span></h3></div>
-        <div class="storyline-grid">
-          ${pastHl.map(h => `
-            <div class="storyline-card" style="opacity:0.78" data-jump-date="${esc(h.report_date)}">
-              <div class="storyline-top">
-                <span>${esc(h.first_date)} → ${esc(h.updated_date)}</span>
-                <span>${esc(h.status)}</span>
-              </div>
-              <div class="storyline-title">${esc(h.title)}</div>
-              <div class="storyline-reason">${esc(h.reason)}</div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-    activeWrap.querySelectorAll('[data-jump-date]').forEach(el => {
-      el.addEventListener('click', () => navigate('daily', { date: el.dataset.jumpDate }));
-    });
-
-    const sumList = state.manifest.summaries || [];
-    if (!sumList.length) {
-      summaryTabs.innerHTML = '';
-      summaryBody.innerHTML = `<div class="empty-state">暂无月度复盘。</div>`;
-      return;
-    }
-    if (!state.summaryMonth || !sumList.some(s => s.month === state.summaryMonth)) {
-      state.summaryMonth = sumList[0].month;
-    }
-    summaryTabs.innerHTML = sumList.map(s => `
-      <button type="button" class="chip" data-sum-month="${esc(s.month)}" aria-pressed="${s.month === state.summaryMonth ? 'true' : 'false'}">${esc(s.month)}</button>
-    `).join('');
-    summaryTabs.querySelectorAll('[data-sum-month]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.summaryMonth = btn.dataset.sumMonth;
-        renderStorylinesView();
-      });
-    });
-
-    summaryBody.innerHTML = `<div class="empty-state">正在加载 ${esc(state.summaryMonth)} 月度复盘…</div>`;
-    const summaries = await loadSummaries();
-    const cur = summaries[state.summaryMonth];
-    if (cur) {
-      summaryBody.innerHTML = `<article class="prose-card">${cur.html}</article>`;
-    } else {
-      summaryBody.innerHTML = `<div class="empty-state">暂无该月复盘内容。</div>`;
-    }
-  }
-
-  // --- Render: Archive (Signal Database) ---
+  // --- Archive (信号检索) ---
   async function renderArchiveView() {
     const listWrap = document.getElementById('archive-list');
     const countEl = document.getElementById('archive-count');
     const searchInput = document.getElementById('archive-search');
-    if (searchInput && searchInput.value !== state.archive.q) {
-      searchInput.value = state.archive.q;
-    }
+    if (searchInput && searchInput.value !== state.archive.q) searchInput.value = state.archive.q;
 
-    // Sync filter chip pressed states
-    document.querySelectorAll('[data-filter-grade]').forEach(b => {
-      b.setAttribute('aria-pressed', b.dataset.filterGrade === state.archive.grade ? 'true' : 'false');
-    });
-    document.querySelectorAll('[data-filter-cat]').forEach(b => {
-      b.setAttribute('aria-pressed', b.dataset.filterCat === state.archive.cat ? 'true' : 'false');
-    });
-    document.querySelectorAll('[data-filter-scope]').forEach(b => {
-      b.setAttribute('aria-pressed', b.dataset.filterScope === state.archive.scope ? 'true' : 'false');
-    });
-    document.querySelectorAll('[data-filter-range]').forEach(b => {
-      b.setAttribute('aria-pressed', b.dataset.filterRange === state.archive.range ? 'true' : 'false');
-    });
+    document.querySelectorAll('[data-filter-grade]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filterGrade === state.archive.grade ? 'true' : 'false'));
+    document.querySelectorAll('[data-filter-cat]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filterCat === state.archive.cat ? 'true' : 'false'));
+    document.querySelectorAll('[data-filter-scope]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filterScope === state.archive.scope ? 'true' : 'false'));
+    document.querySelectorAll('[data-filter-range]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filterRange === state.archive.range ? 'true' : 'false'));
 
-    if (!state.itemsCache) {
-      listWrap.innerHTML = `<div class="empty-state">正在加载全量信号库…</div>`;
-    }
+    if (!state.itemsCache) listWrap.innerHTML = `<div class="empty-state">正在加载全量信号库…</div>`;
     const items = await loadItems();
     const q = state.archive.q.trim().toLowerCase();
     const latestTs = new Date(state.manifest.latest_date + 'T00:00:00').getTime();
@@ -1183,7 +1106,7 @@ SITE_JS = r"""
       return true;
     });
 
-    countEl.textContent = `共匹配 ${filtered.length} 条信号`;
+    countEl.textContent = `共匹配 ${filtered.length} 条`;
     if (!filtered.length) {
       listWrap.innerHTML = `<div class="empty-state">没有匹配的信号条目，试试放宽筛选条件或清空关键词。</div>`;
       return;
@@ -1197,8 +1120,8 @@ SITE_JS = r"""
         ? `<a class="item-title" href="${esc(it.u)}" target="_blank" rel="noopener noreferrer">${esc(it.t)}</a>`
         : `<span class="item-title">${esc(it.t)}</span>`;
       const jumpBtn = hasDateSet.has(it.d)
-        ? `<button type="button" class="day-jump-btn" data-jump-date="${esc(it.d)}">${esc(it.d)} 日报</button>`
-        : `<span class="page-sub">${esc(it.d)}</span>`;
+        ? `<button type="button" class="day-jump-btn" data-jump-date="${esc(it.d)}">${esc(it.d)}</button>`
+        : `<span class="view-sub">${esc(it.d)}</span>`;
       return `
         <div class="item-row">
           <span class="grade-badge grade-${esc(it.g)}">${esc(it.g)}</span>
@@ -1216,11 +1139,7 @@ SITE_JS = r"""
     }).join('') + `</div>`;
 
     if (filtered.length > slice.length) {
-      html += `
-        <div class="load-more-wrap">
-          <button type="button" class="btn-xs" id="btn-load-more">加载更多（剩余 ${filtered.length - slice.length} 条）</button>
-        </div>
-      `;
+      html += `<div class="load-more-wrap"><button type="button" class="btn-xs" id="btn-load-more">加载更多（剩余 ${filtered.length - slice.length} 条）</button></div>`;
     }
     listWrap.innerHTML = html;
 
@@ -1236,33 +1155,35 @@ SITE_JS = r"""
     }
   }
 
-  // --- Render: Trends & Pulse ---
-  function renderTrendsView() {
+  // --- Review & Pulse (复盘与脉络) ---
+  async function renderReviewView() {
     const st = state.manifest.stats;
-    document.getElementById('trends-kpis').innerHTML = `
+
+    // 1. KPIs
+    document.getElementById('review-kpis').innerHTML = `
       <div class="kpi-card">
-        <div class="kpi-label">累计归档天数</div>
-        <div class="kpi-val">${st.total_days}</div>
+        <div class="kpi-label">累计归档</div>
+        <div class="kpi-val">${st.total_days} 天</div>
         <div class="kpi-sub">覆盖 ${st.total_months} 个月份</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">结构化信号池</div>
+        <div class="kpi-label">结构化信号</div>
         <div class="kpi-val">${st.total_items}</div>
         <div class="kpi-sub">精选 ${st.selected_items} · 遗珠 ${st.unselected_items}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">S 级重磅事件</div>
+        <div class="kpi-label">S 级重磅</div>
         <div class="kpi-val">${st.s_items}</div>
         <div class="kpi-sub">A 级 ${st.a_items} · B 级 ${st.b_items}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">覆盖独立信源</div>
-        <div class="kpi-val">${st.unique_sources}</div>
-        <div class="kpi-sub">含 RSS 固定源 + 突发检索</div>
+        <div class="kpi-label">月度复盘</div>
+        <div class="kpi-val">${(state.manifest.summaries || []).length} 篇</div>
+        <div class="kpi-sub">持续追踪 ${(state.manifest.highlights.active || []).length} 条</div>
       </div>
     `;
 
-    // 45-day pulse chart
+    // 2. 45-day pulse
     const pulse = st.daily_pulse || [];
     const maxTotal = Math.max(1, ...pulse.map(p => p.total));
     document.getElementById('pulse-chart').innerHTML = pulse.map(p => {
@@ -1271,7 +1192,7 @@ SITE_JS = r"""
       const hSel = p.total ? Math.round((Math.max(0, p.selected - p.s) / p.total) * 100) : 0;
       return `
         <button type="button" class="pulse-col" data-pulse-date="${esc(p.date)}"
-          title="${esc(p.date)}：共采集 ${p.total} 条（精选 ${p.selected}，S级 ${p.s}）">
+          title="${esc(p.date)}：共采集 ${p.total} 条（精选 ${p.selected}，S 级 ${p.s}）">
           <div class="pulse-bar" style="height:${hTotal}%">
             ${hS ? `<div class="pulse-bar-s" style="height:${hS}%"></div>` : ''}
             ${hSel ? `<div class="pulse-bar-sel" style="height:${hSel}%"></div>` : ''}
@@ -1294,7 +1215,21 @@ SITE_JS = r"""
       });
     });
 
-    // Category distribution
+    // 3. Hot entities (last 30 days)
+    const entities = st.hot_entities || [];
+    const maxEnt = Math.max(1, ...entities.map(e => e.count));
+    document.getElementById('entity-bars').innerHTML = entities.map(e => `
+      <div class="bar-row">
+        <button type="button" class="bar-btn" data-entity-q="${esc(e.query)}">${esc(e.name)}</button>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(e.count / maxEnt * 100)}%"></div></div>
+        <span class="bar-num">${e.count}</span>
+      </div>
+    `).join('');
+    document.querySelectorAll('[data-entity-q]').forEach(btn => {
+      btn.addEventListener('click', () => navigate('archive', { q: btn.dataset.entityQ, scope: 'selected', range: '30', cat: 'all', grade: 'all' }));
+    });
+
+    // 4. Category distribution
     const cats = Object.entries(st.categories || {});
     const maxCat = Math.max(1, ...cats.map(([, v]) => v));
     document.getElementById('cat-bars').innerHTML = cats.map(([k, v]) => `
@@ -1308,97 +1243,119 @@ SITE_JS = r"""
       btn.addEventListener('click', () => navigate('archive', { cat: btn.dataset.trendCat, scope: 'all', range: 'all', q: '' }));
     });
 
-    // Top sources
-    const srcs = (st.top_sources || []).slice(0, 10);
-    const maxSrc = Math.max(1, ...srcs.map(s => s.count));
-    document.getElementById('source-bars').innerHTML = srcs.map(s => `
-      <div class="bar-row">
-        <button type="button" class="bar-btn" data-trend-src="${esc(s.name)}">${esc(s.name)}</button>
-        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(s.count / maxSrc * 100)}%"></div></div>
-        <span class="bar-num">${s.count}</span>
-      </div>
+    // 5. Storylines
+    const activeHl = state.manifest.highlights.active || [];
+    const pastHl = state.manifest.highlights.past || [];
+    const hlWrap = document.getElementById('review-storylines');
+    const allCards = activeHl.map(h => `
+      <button type="button" class="storyline-card" data-jump-date="${esc(h.report_date)}">
+        <div class="storyline-card-top">
+          <span class="rail-sl-span">追踪 ${h.span_days} 天 · 始于 ${esc(h.first_date.slice(5))}</span>
+          <span>更新于 ${esc(h.updated_date)}</span>
+        </div>
+        <div class="storyline-card-title">${esc(h.title)}</div>
+        <div class="storyline-card-reason">${esc(h.reason)}</div>
+      </button>
     `).join('');
-    document.querySelectorAll('[data-trend-src]').forEach(btn => {
-      btn.addEventListener('click', () => navigate('archive', { q: btn.dataset.trendSrc, scope: 'all', range: 'all', cat: 'all' }));
+    hlWrap.innerHTML = allCards ? `<div class="storyline-cards">${allCards}</div>` : `<div class="empty-state">当前无活跃事件线。</div>`;
+    if (pastHl.length) {
+      hlWrap.innerHTML += `
+        <div style="margin-top:14px;font-size:12.5px;color:var(--muted);margin-bottom:8px">历史已归档事件线（${pastHl.length}）</div>
+        <div class="storyline-cards">
+          ${pastHl.map(h => `
+            <button type="button" class="storyline-card" style="opacity:0.78" data-jump-date="${esc(h.report_date)}">
+              <div class="storyline-card-top">
+                <span>${esc(h.first_date)} — ${esc(h.updated_date)}</span>
+                <span>${esc(h.status)}</span>
+              </div>
+              <div class="storyline-card-title">${esc(h.title)}</div>
+              <div class="storyline-card-reason">${esc(h.reason)}</div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+    hlWrap.querySelectorAll('[data-jump-date]').forEach(el => {
+      el.addEventListener('click', () => navigate('daily', { date: el.dataset.jumpDate }));
     });
 
-    // Monitored RSS Feeds
-    const feeds = state.manifest.rss_feeds || { domestic: [], international: [] };
-    document.getElementById('rss-list').innerHTML = `
-      <div>
-        <div class="rss-col-title">中文垂直媒体（${feeds.domestic.length}）</div>
-        <div class="rss-pills">
-          ${feeds.domestic.map(f => `<a class="source-pill" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>`).join('')}
-        </div>
-      </div>
-      <div>
-        <div class="rss-col-title">海外一手信源（${feeds.international.length}）</div>
-        <div class="rss-pills">
-          ${feeds.international.map(f => `<a class="source-pill" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>`).join('')}
-        </div>
-      </div>
-    `;
+    // 6. Monthly Summaries
+    const sumList = state.manifest.summaries || [];
+    const tabsEl = document.getElementById('summary-month-tabs');
+    const bodyEl = document.getElementById('summary-content');
+    if (!sumList.length) {
+      tabsEl.innerHTML = '';
+      bodyEl.innerHTML = `<div class="empty-state">暂无月度复盘。</div>`;
+      return;
+    }
+    if (!state.summaryMonth || !sumList.some(s => s.month === state.summaryMonth)) {
+      state.summaryMonth = sumList[0].month;
+    }
+    tabsEl.innerHTML = sumList.map(s => `
+      <button type="button" class="chip" data-sum-month="${esc(s.month)}" aria-pressed="${s.month === state.summaryMonth ? 'true' : 'false'}">${esc(s.month)}</button>
+    `).join('');
+    tabsEl.querySelectorAll('[data-sum-month]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.summaryMonth = btn.dataset.sumMonth;
+        renderReviewView();
+      });
+    });
+
+    bodyEl.innerHTML = `<div class="empty-state">正在加载 ${esc(state.summaryMonth)} 月度复盘…</div>`;
+    const summaries = await loadSummaries();
+    const cur = summaries[state.summaryMonth];
+    bodyEl.innerHTML = cur ? `<article class="prose-card">${cur.html}</article>` : `<div class="empty-state">暂无该月复盘内容。</div>`;
   }
 
-  // --- Wire Global Events ---
+  // --- Wire Events ---
   function bindEvents() {
-    // Sidebar nav
-    document.querySelectorAll('[data-view]').forEach(el => {
-      el.addEventListener('click', () => navigate(el.dataset.view));
+    document.querySelectorAll('[data-nav-view]').forEach(el => {
+      el.addEventListener('click', () => navigate(el.dataset.navView));
+    });
+    document.getElementById('brand-home').addEventListener('click', () => navigate('daily', { date: state.manifest.latest_date }));
+    document.getElementById('top-search-btn').addEventListener('click', () => {
+      navigate('archive').then(() => {
+        const inp = document.getElementById('archive-search');
+        if (inp) inp.focus();
+      });
     });
 
-    // Daily stepper
     document.getElementById('btn-prev-day').addEventListener('click', () => {
       const idx = state.manifest.dates.indexOf(state.currentDate);
-      if (idx >= 0 && idx < state.manifest.dates.length - 1) {
-        navigate('daily', { date: state.manifest.dates[idx + 1] });
-      }
+      if (idx >= 0 && idx < state.manifest.dates.length - 1) navigate('daily', { date: state.manifest.dates[idx + 1] });
     });
     document.getElementById('btn-next-day').addEventListener('click', () => {
       const idx = state.manifest.dates.indexOf(state.currentDate);
-      if (idx > 0) {
-        navigate('daily', { date: state.manifest.dates[idx - 1] });
-      }
+      if (idx > 0) navigate('daily', { date: state.manifest.dates[idx - 1] });
     });
-    document.getElementById('btn-latest-day').addEventListener('click', () => {
-      navigate('daily', { date: state.manifest.latest_date });
-    });
+    document.getElementById('btn-latest-day').addEventListener('click', () => navigate('daily', { date: state.manifest.latest_date }));
 
-    // Date popover
     const popBtn = document.getElementById('btn-date-picker');
     const pop = document.getElementById('date-popover');
-    popBtn.addEventListener('click', (e) => {
+    popBtn.addEventListener('click', e => {
       e.stopPropagation();
       if (pop.hidden) renderDatePopover();
       pop.hidden = !pop.hidden;
     });
-    document.addEventListener('click', (e) => {
-      if (!pop.hidden && !pop.contains(e.target) && e.target !== popBtn) {
-        pop.hidden = true;
-      }
+    document.addEventListener('click', e => {
+      if (!pop.hidden && !pop.contains(e.target) && !popBtn.contains(e.target)) pop.hidden = true;
     });
 
-    // Skim mode toggle
-    document.getElementById('btn-skim-mode').addEventListener('click', () => {
-      state.skimMode = !state.skimMode;
-      localStorage.setItem('aidaily-skim', state.skimMode ? '1' : '0');
-      const container = document.getElementById('daily-content');
-      container.classList.toggle('skim-mode', state.skimMode);
-      const btn = document.getElementById('btn-skim-mode');
-      btn.setAttribute('aria-pressed', state.skimMode ? 'true' : 'false');
-      btn.textContent = state.skimMode ? '⚡ 速览模式' : '📖 完整阅读';
-      showToast(state.skimMode ? '已切换速览模式（优先展示标题与信号）' : '已切换完整阅读模式');
+    document.getElementById('seg-full').addEventListener('click', () => {
+      state.skimMode = false;
+      localStorage.setItem('aidaily-skim', '0');
+      syncSkimUI();
+    });
+    document.getElementById('seg-signal').addEventListener('click', () => {
+      state.skimMode = true;
+      localStorage.setItem('aidaily-skim', '1');
+      syncSkimUI();
     });
 
-    // Copy Link & Copy Markdown
     document.getElementById('btn-copy-link').addEventListener('click', async () => {
       const url = `${location.origin}${location.pathname}#day/${state.currentDate}`;
-      try {
-        await navigator.clipboard.writeText(url);
-        showToast('已复制本期链接');
-      } catch {
-        showToast('复制失败，请手动复制地址栏');
-      }
+      try { await navigator.clipboard.writeText(url); showToast('已复制本期链接'); }
+      catch { showToast('复制失败'); }
     });
     document.getElementById('btn-copy-md').addEventListener('click', async () => {
       const meta = state.manifest.date_meta[state.currentDate];
@@ -1406,15 +1363,10 @@ SITE_JS = r"""
       const monthData = await loadMonth(meta.month);
       const day = monthData.days[state.currentDate];
       if (!day || !day.raw_md) return;
-      try {
-        await navigator.clipboard.writeText(day.raw_md);
-        showToast('已复制本期 Markdown');
-      } catch {
-        showToast('复制失败');
-      }
+      try { await navigator.clipboard.writeText(day.raw_md); showToast('已复制本期 Markdown'); }
+      catch { showToast('复制失败'); }
     });
 
-    // Archive filters
     const searchInput = document.getElementById('archive-search');
     let searchTimer = null;
     searchInput.addEventListener('input', () => {
@@ -1423,7 +1375,7 @@ SITE_JS = r"""
         state.archive.q = searchInput.value;
         state.archive.limit = 50;
         renderArchiveView();
-      }, 150);
+      }, 140);
     });
     document.getElementById('archive-search-clear').addEventListener('click', () => {
       searchInput.value = '';
@@ -1432,21 +1384,12 @@ SITE_JS = r"""
       renderArchiveView();
       searchInput.focus();
     });
-    document.querySelectorAll('[data-filter-grade]').forEach(b => {
-      b.addEventListener('click', () => { state.archive.grade = b.dataset.filterGrade; state.archive.limit = 50; renderArchiveView(); });
-    });
-    document.querySelectorAll('[data-filter-cat]').forEach(b => {
-      b.addEventListener('click', () => { state.archive.cat = b.dataset.filterCat; state.archive.limit = 50; renderArchiveView(); });
-    });
-    document.querySelectorAll('[data-filter-scope]').forEach(b => {
-      b.addEventListener('click', () => { state.archive.scope = b.dataset.filterScope; state.archive.limit = 50; renderArchiveView(); });
-    });
-    document.querySelectorAll('[data-filter-range]').forEach(b => {
-      b.addEventListener('click', () => { state.archive.range = b.dataset.filterRange; state.archive.limit = 50; renderArchiveView(); });
-    });
+    document.querySelectorAll('[data-filter-grade]').forEach(b => b.addEventListener('click', () => { state.archive.grade = b.dataset.filterGrade; state.archive.limit = 50; renderArchiveView(); }));
+    document.querySelectorAll('[data-filter-cat]').forEach(b => b.addEventListener('click', () => { state.archive.cat = b.dataset.filterCat; state.archive.limit = 50; renderArchiveView(); }));
+    document.querySelectorAll('[data-filter-scope]').forEach(b => b.addEventListener('click', () => { state.archive.scope = b.dataset.filterScope; state.archive.limit = 50; renderArchiveView(); }));
+    document.querySelectorAll('[data-filter-range]').forEach(b => b.addEventListener('click', () => { state.archive.range = b.dataset.filterRange; state.archive.limit = 50; renderArchiveView(); }));
 
-    // Keyboard shortcuts: ← / → switch days, / focuses archive search
-    document.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', e => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
       if (e.key === '/') {
         e.preventDefault();
@@ -1461,33 +1404,21 @@ SITE_JS = r"""
       }
     });
 
-    // Back to top
     const backTop = document.getElementById('back-top');
-    window.addEventListener('scroll', () => {
-      backTop.classList.toggle('show', window.scrollY > 500);
-    }, { passive: true });
+    window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 500), { passive: true });
     backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
     window.addEventListener('hashchange', handleHash);
   }
 
-  // --- Boot ---
   async function boot() {
     bindEvents();
     try {
       state.manifest = await fetchJson('data/manifest.json');
-      const st = state.manifest.stats;
-      const metaEl = document.getElementById('sidebar-meta');
-      if (metaEl) {
-        metaEl.innerHTML = `
-          <div class="sidebar-meta-row"><span>最新一期</span><span class="sidebar-meta-val">${esc(state.manifest.latest_date)}</span></div>
-          <div class="sidebar-meta-row"><span>归档期数</span><span class="sidebar-meta-val">${st.total_days} 天</span></div>
-          <div class="sidebar-meta-row"><span>信号条目</span><span class="sidebar-meta-val">${st.total_items} 条</span></div>
-        `;
-      }
+      const edEl = document.getElementById('brand-edition');
+      if (edEl) edEl.textContent = `最新 ${state.manifest.latest_date}`;
       await handleHash();
     } catch (err) {
-      document.getElementById('daily-content').innerHTML = `<div class="empty-state">数据加载失败：${esc(err.message)}</div>`;
+      document.getElementById('daily-main').innerHTML = `<div class="empty-state">数据加载失败：${esc(err.message)}</div>`;
     }
   }
 
@@ -1498,8 +1429,6 @@ SITE_JS = r"""
 
 def render_index_html(manifest: dict[str, Any]) -> str:
     latest_date = _html.escape(manifest.get("latest_date", ""))
-    total_days = manifest.get("stats", {}).get("total_days", 0)
-    total_items = manifest.get("stats", {}).get("total_items", 0)
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -1508,9 +1437,9 @@ def render_index_html(manifest: dict[str, Any]) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="每日自动采集、筛选与深度解读的 AI 行业日报、持续事件追踪与结构化信号库。">
 <meta property="og:title" content="AI日报 · 每日行业信号与洞察">
-<meta property="og:description" content="每日 08:00 更新：头条信号、核心动态、跨日事件追踪与可检索 AI 资讯库。">
+<meta property="og:description" content="每日 08:00 更新：头条信号、核心动态、跨日事件追踪与可检索 AI 信号库。">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%231d1d1f'/%3E%3Cpath d='M8 9.5h12M8 14h8M8 18.5h10' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='19.5' cy='14' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%231a1a1c'/%3E%3Cpath d='M8 9.5h12M8 14h8M8 18.5h10' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='19.5' cy='14' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <title>AI日报 · 每日行业信号与洞察</title>
 <script>
 (function () {{
@@ -1521,203 +1450,197 @@ def render_index_html(manifest: dict[str, Any]) -> str:
 <style>{SITE_CSS}</style>
 </head>
 <body>
-<div class="app-shell">
-  <aside class="sidebar">
-    <button type="button" class="brand" data-view="daily" aria-label="AI日报首页">
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="brand" id="brand-home" aria-label="AI日报首页">
       <span class="brand-mark" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
           <path d="M5 7h14M5 12h9M5 17h12"/>
           <circle cx="18.5" cy="12" r="1.8" fill="currentColor" stroke="none"/>
         </svg>
       </span>
-      <span class="brand-text">
-        <span class="brand-title">AI日报</span>
-        <span class="brand-sub">aidaily.zhang.sarl</span>
-      </span>
+      <span class="brand-title">AI日报</span>
+      <span class="brand-edition" id="brand-edition">最新 {latest_date}</span>
     </button>
 
-    <nav class="nav" aria-label="主导航">
-      <button type="button" class="nav-item active" data-view="daily">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-        <span class="nav-label-full">今日简报</span><span class="nav-label-short">简报</span>
-      </button>
-      <button type="button" class="nav-item" data-view="storylines">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-        <span class="nav-label-full">追踪与复盘</span><span class="nav-label-short">追踪</span>
-      </button>
-      <button type="button" class="nav-item" data-view="archive">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <span class="nav-label-full">信号库</span><span class="nav-label-short">信号库</span>
-      </button>
-      <button type="button" class="nav-item" data-view="trends">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 20 9 4 6 12 2 12"/></svg>
-        <span class="nav-label-full">趋势脉搏</span><span class="nav-label-short">趋势</span>
-      </button>
+    <nav class="top-nav" aria-label="主导航">
+      <button type="button" class="nav-tab active" data-nav-view="daily">今日简报</button>
+      <button type="button" class="nav-tab" data-nav-view="archive">信号检索</button>
+      <button type="button" class="nav-tab" data-nav-view="review">复盘与脉络</button>
     </nav>
 
-    <div class="sidebar-meta" id="sidebar-meta">
-      <div class="sidebar-meta-row"><span>最新一期</span><span class="sidebar-meta-val">{latest_date}</span></div>
-      <div class="sidebar-meta-row"><span>归档期数</span><span class="sidebar-meta-val">{total_days} 天</span></div>
-      <div class="sidebar-meta-row"><span>信号条目</span><span class="sidebar-meta-val">{total_items} 条</span></div>
-    </div>
-
-    <div class="sidebar-foot">
-      <button type="button" id="theme-toggle" class="theme-btn" aria-label="切换主题">🌗 自动</button>
-      <a class="icon-link" href="https://github.com/Lucas-learner/ai-daily" target="_blank" rel="noopener noreferrer" title="GitHub 源码仓库" aria-label="GitHub 源码仓库">
+    <div class="masthead-tools">
+      <button type="button" id="top-search-btn" class="icon-btn" title="检索信号（快捷键 /）" aria-label="检索信号">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button type="button" id="theme-toggle" class="icon-btn" title="切换主题" aria-label="切换主题"></button>
+      <a class="icon-btn" href="https://github.com/Lucas-learner/ai-daily" target="_blank" rel="noopener noreferrer" title="GitHub 源码仓库" aria-label="GitHub 源码仓库">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
       </a>
     </div>
-  </aside>
+  </div>
+</header>
 
-  <main class="main">
-    <!-- 视图 1：今日简报 -->
-    <section id="view-daily" class="container-narrow">
-      <div class="page-head">
-        <div class="page-title-group">
-          <h1 class="page-title">今日简报</h1>
-          <span class="page-sub">每日 08:00 自动更新</span>
+<main class="page-wrap">
+  <!-- 视图 1：今日简报（非对称双栏） -->
+  <section id="view-daily">
+    <div class="editorial-grid">
+      <div class="editorial-main">
+        <div class="edition-head">
+          <div class="edition-top">
+            <h1 class="edition-date" id="edition-date-text">{latest_date}</h1>
+            <div style="display:flex;align-items:center;gap:4px">
+              <button type="button" id="btn-copy-link" class="btn-xs btn-xs-ghost" title="复制本期链接">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <span>链接</span>
+              </button>
+              <button type="button" id="btn-copy-md" class="btn-xs btn-xs-ghost" title="复制本期 Markdown">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Markdown</span>
+              </button>
+            </div>
+          </div>
+          <p class="edition-coverage" id="edition-coverage"></p>
+
+          <div class="edition-controls">
+            <div class="stepper">
+              <button type="button" id="btn-prev-day" class="btn-xs" title="前一期（←）">‹</button>
+              <button type="button" id="btn-date-picker" class="btn-xs" aria-haspopup="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span id="date-picker-label">{latest_date}</span>
+              </button>
+              <button type="button" id="btn-next-day" class="btn-xs" title="后一期（→）">›</button>
+              <button type="button" id="btn-latest-day" class="btn-xs" hidden>回到最新</button>
+              <div id="date-popover" class="pop-menu" hidden></div>
+            </div>
+
+            <div class="seg-control" role="group" aria-label="阅读密度">
+              <button type="button" id="seg-full" class="seg-btn" aria-pressed="true">全文</button>
+              <button type="button" id="seg-signal" class="seg-btn" aria-pressed="false">仅看信号</button>
+            </div>
+          </div>
         </div>
-        <div class="head-actions">
-          <button type="button" id="btn-skim-mode" class="btn-xs" aria-pressed="false" title="切换速览与完整阅读">📖 完整阅读</button>
-          <button type="button" id="btn-copy-link" class="btn-xs" title="复制本期链接">复制链接</button>
-          <button type="button" id="btn-copy-md" class="btn-xs" title="复制本期 Markdown">复制 MD</button>
-        </div>
-      </div>
 
-      <div class="toolbar-row">
-        <div class="stepper">
-          <button type="button" id="btn-prev-day" class="btn-xs" title="前一期（←）">‹</button>
-          <button type="button" id="btn-date-picker" class="date-pill" aria-haspopup="true">
-            <span id="date-label">{latest_date}</span>
-            <span style="font-size:11px;opacity:0.7">▾</span>
-          </button>
-          <button type="button" id="btn-next-day" class="btn-xs" title="后一期（→）">›</button>
-          <button type="button" id="btn-latest-day" class="btn-xs" hidden>回到最新</button>
-          <div id="date-popover" class="pop-menu" hidden></div>
-        </div>
-        <span class="page-sub">快捷键：← → 切日期 · / 搜信号</span>
-      </div>
-
-      <div id="daily-content">
-        <div class="empty-state">正在加载最新日报…</div>
-      </div>
-    </section>
-
-    <!-- 视图 2：追踪与复盘 -->
-    <section id="view-storylines" class="container-narrow" hidden>
-      <div class="page-head">
-        <div class="page-title-group">
-          <h1 class="page-title">追踪与复盘</h1>
-          <span class="page-sub">跨日演进事件线与月度行业总结</span>
-        </div>
-      </div>
-
-      <div class="section-head compact">
-        <h2 class="section-title">🔎 近 7 天持续关注</h2>
-      </div>
-      <div id="storylines-active"></div>
-
-      <div class="section-head" style="margin-top:32px">
-        <h2 class="section-title">📚 月度复盘</h2>
-      </div>
-      <div class="chip-bar" id="summary-month-tabs"></div>
-      <div id="summary-content"></div>
-    </section>
-
-    <!-- 视图 3：信号库 -->
-    <section id="view-archive" class="container-wide" hidden>
-      <div class="page-head">
-        <div class="page-title-group">
-          <h1 class="page-title">信号库</h1>
-          <span class="page-sub" id="archive-count">全量结构化资讯检索</span>
+        <div id="daily-main">
+          <div class="empty-state">正在加载最新日报…</div>
         </div>
       </div>
 
-      <div class="search-wrap">
-        <span class="search-icon" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </span>
-        <input type="text" id="archive-search" class="search-input" placeholder="搜索公司、模型、人物、来源或日期（如 Anthropic、DeepSeek、IPO、2026-12-11）…" autocomplete="off">
-        <button type="button" id="archive-search-clear" class="search-clear" aria-label="清空搜索">×</button>
+      <aside class="editorial-rail" id="daily-rail" aria-label="持续关注与期数导航"></aside>
+    </div>
+  </section>
+
+  <!-- 视图 2：信号检索 -->
+  <section id="view-archive" class="page-wrap-mid" hidden>
+    <div class="view-header">
+      <h1 class="view-title">信号检索</h1>
+      <span class="view-sub" id="archive-count">全量结构化资讯库</span>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
+      <input type="text" id="archive-search" class="search-input" placeholder="搜索公司、模型、人物、事件或日期（如 Anthropic、DeepSeek、IPO）…" autocomplete="off">
+      <button type="button" id="archive-search-clear" class="search-clear" aria-label="清空搜索">×</button>
+    </div>
+
+    <div class="chip-bar">
+      <button type="button" class="chip" data-filter-scope="selected" aria-pressed="true">精选入选</button>
+      <button type="button" class="chip" data-filter-scope="all" aria-pressed="false">全部采集池</button>
+      <button type="button" class="chip" data-filter-scope="unselected" aria-pressed="false">未入选遗珠</button>
+      <span class="chip-sep"></span>
+      <button type="button" class="chip" data-filter-grade="all" aria-pressed="true">全部评级</button>
+      <button type="button" class="chip" data-filter-grade="S" aria-pressed="false">S 级</button>
+      <button type="button" class="chip" data-filter-grade="A" aria-pressed="false">A 级</button>
+      <button type="button" class="chip" data-filter-grade="B" aria-pressed="false">B 级</button>
+      <span class="chip-sep"></span>
+      <button type="button" class="chip" data-filter-range="7" aria-pressed="false">近 7 天</button>
+      <button type="button" class="chip" data-filter-range="30" aria-pressed="true">近 30 天</button>
+      <button type="button" class="chip" data-filter-range="90" aria-pressed="false">近 90 天</button>
+      <button type="button" class="chip" data-filter-range="all" aria-pressed="false">全部时间</button>
+    </div>
+
+    <div class="chip-bar">
+      <button type="button" class="chip" data-filter-cat="all" aria-pressed="true">全部分类</button>
+      <button type="button" class="chip" data-filter-cat="industry" aria-pressed="false">产业动态</button>
+      <button type="button" class="chip" data-filter-cat="ai-models" aria-pressed="false">前沿模型</button>
+      <button type="button" class="chip" data-filter-cat="ai-products" aria-pressed="false">产品应用</button>
+      <button type="button" class="chip" data-filter-cat="paper" aria-pressed="false">学术论文</button>
+      <button type="button" class="chip" data-filter-cat="tip" aria-pressed="false">效率技巧</button>
+    </div>
+
+    <div id="archive-list"></div>
+  </section>
+
+  <!-- 视图 3：复盘与脉络 -->
+  <section id="view-review" class="page-wrap-mid" hidden>
+    <div class="view-header">
+      <h1 class="view-title">复盘与脉络</h1>
+      <span class="view-sub">行业焦点热度、跨日事件线与月度总结</span>
+    </div>
+
+    <div class="kpi-grid" id="review-kpis"></div>
+
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2 class="panel-title">近 45 天重磅事件脉搏</h2>
+        <span class="panel-hint">暗红 = S 级重磅 · 深灰 = 精选 · 浅灰 = 采集池</span>
       </div>
+      <div class="pulse-chart" id="pulse-chart"></div>
+      <div class="pulse-axis" id="pulse-axis"></div>
+    </div>
 
-      <div class="chip-bar">
-        <button type="button" class="chip" data-filter-scope="selected" aria-pressed="true">精选入选</button>
-        <button type="button" class="chip" data-filter-scope="all" aria-pressed="false">全部采集池</button>
-        <button type="button" class="chip" data-filter-scope="unselected" aria-pressed="false">未入选遗珠</button>
-        <span class="chip-sep"></span>
-        <button type="button" class="chip" data-filter-grade="all" aria-pressed="true">全部评级</button>
-        <button type="button" class="chip" data-filter-grade="S" aria-pressed="false">S 级</button>
-        <button type="button" class="chip" data-filter-grade="A" aria-pressed="false">A 级</button>
-        <button type="button" class="chip" data-filter-grade="B" aria-pressed="false">B 级</button>
-        <span class="chip-sep"></span>
-        <button type="button" class="chip" data-filter-range="7" aria-pressed="false">近 7 天</button>
-        <button type="button" class="chip" data-filter-range="30" aria-pressed="true">近 30 天</button>
-        <button type="button" class="chip" data-filter-range="90" aria-pressed="false">近 90 天</button>
-        <button type="button" class="chip" data-filter-range="all" aria-pressed="false">全部时间</button>
-      </div>
-
-      <div class="chip-bar">
-        <button type="button" class="chip" data-filter-cat="all" aria-pressed="true">全部分类</button>
-        <button type="button" class="chip" data-filter-cat="industry" aria-pressed="false">产业动态</button>
-        <button type="button" class="chip" data-filter-cat="ai-models" aria-pressed="false">前沿模型</button>
-        <button type="button" class="chip" data-filter-cat="ai-products" aria-pressed="false">产品应用</button>
-        <button type="button" class="chip" data-filter-cat="paper" aria-pressed="false">学术论文</button>
-        <button type="button" class="chip" data-filter-cat="tip" aria-pressed="false">效率技巧</button>
-      </div>
-
-      <div id="archive-list"></div>
-    </section>
-
-    <!-- 视图 4：趋势脉搏 -->
-    <section id="view-trends" class="container-wide" hidden>
-      <div class="page-head">
-        <div class="page-title-group">
-          <h1 class="page-title">趋势脉搏</h1>
-          <span class="page-sub">基于结构化采集池的行业密度与信源分布</span>
-        </div>
-      </div>
-
-      <div class="kpi-grid" id="trends-kpis"></div>
-
+    <div class="two-col">
       <div class="panel-card">
         <div class="panel-head">
-          <h2 class="panel-title">近 45 天采集与重磅事件脉搏</h2>
-          <span class="panel-hint">深红 = S 级重磅 · 深灰 = 精选 · 浅灰 = 采集池</span>
+          <h2 class="panel-title">近 30 天焦点实体热度</h2>
+          <span class="panel-hint">点击检索相关信号</span>
         </div>
-        <div class="pulse-chart" id="pulse-chart"></div>
-        <div class="pulse-axis" id="pulse-axis"></div>
+        <div class="bar-list" id="entity-bars"></div>
       </div>
-
-      <div class="two-col">
-        <div class="panel-card">
-          <div class="panel-head">
-            <h2 class="panel-title">分类分布</h2>
-            <span class="panel-hint">点击筛选信号库</span>
-          </div>
-          <div class="bar-list" id="cat-bars"></div>
-        </div>
-        <div class="panel-card">
-          <div class="panel-head">
-            <h2 class="panel-title">高频信源 Top 10</h2>
-            <span class="panel-hint">点击筛选该信源</span>
-          </div>
-          <div class="bar-list" id="source-bars"></div>
-        </div>
-      </div>
-
       <div class="panel-card">
         <div class="panel-head">
-          <h2 class="panel-title">固定监控 RSS 信源清单</h2>
-          <span class="panel-hint">每日 08:00 混合采集基座</span>
+          <h2 class="panel-title">领域分布</h2>
+          <span class="panel-hint">点击按分类筛选</span>
         </div>
-        <div class="rss-grid" id="rss-list"></div>
+        <div class="bar-list" id="cat-bars"></div>
       </div>
-    </section>
-  </main>
-</div>
+    </div>
 
-<button type="button" id="back-top" class="back-top" aria-label="返回顶部">↑</button>
+    <div class="sec-head">
+      <h2 class="sec-heading">持续关注事件线</h2>
+    </div>
+    <div id="review-storylines"></div>
+
+    <div class="sec-head">
+      <h2 class="sec-heading">月度复盘</h2>
+    </div>
+    <div class="chip-bar" id="summary-month-tabs"></div>
+    <div id="summary-content"></div>
+  </section>
+</main>
+
+<!-- 移动端底部导航栏 -->
+<nav class="mobile-bar" aria-label="底部导航">
+  <button type="button" class="mobile-tab active" data-nav-view="daily">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+    <span>简报</span>
+  </button>
+  <button type="button" class="mobile-tab" data-nav-view="archive">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <span>检索</span>
+  </button>
+  <button type="button" class="mobile-tab" data-nav-view="review">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 20 9 4 6 12 2 12"/></svg>
+    <span>复盘</span>
+  </button>
+</nav>
+
+<button type="button" id="back-top" class="back-top" aria-label="返回顶部">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>{SITE_JS}</script>
