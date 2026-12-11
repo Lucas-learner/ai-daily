@@ -28,12 +28,32 @@ FALLBACK_AGENT_ARGS="${FALLBACK_AGENT_ARGS:-run --standalone --auto --model deep
 # 通知：始终写日志；配置了 NOTIFY_TO 时同时发 iMessage
 # 发送走本机共享通道 macos-notify（~/projects/tools/macos-notify/send-imessage.sh）
 NOTIFY_SCRIPT="$HOME/projects/tools/macos-notify/send-imessage.sh"
+FEISHU_NOTIFY_BIN="$HOME/.local/bin/notify"
+
+send_feishu_card() {
+  local level="$1"
+  local title="$2"
+  local body="$3"
+  if [ -x "$FEISHU_NOTIFY_BIN" ]; then
+    "$FEISHU_NOTIFY_BIN" --channel aidaily --level "$level" --source "AI日报" --allow-unconfigured \
+      --title "$title" --body "$body" >> "$LOG_FILE" 2>&1 || true
+  fi
+}
+
 notify() {
   local msg="$1"
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] NOTIFY: $msg" >> "$LOG_FILE"
   if [ -n "$NOTIFY_TO" ]; then
     "$NOTIFY_SCRIPT" "$NOTIFY_TO" "$msg" >> "$LOG_FILE" 2>&1 || true
   fi
+  local level="info"
+  local ftitle="AI日报 ${DATE} 通知"
+  case "$msg" in
+    ❌*) level="error"; ftitle="AI日报 ${DATE} 执行失败" ;;
+    ⚠️*) level="warn"; ftitle="AI日报 ${DATE} 提醒" ;;
+    ✅*) level="ok"; ftitle="AI日报 ${DATE} 已更新" ;;
+  esac
+  send_feishu_card "$level" "$ftitle" "$msg"
 }
 
 # 防止 cron 任务重叠执行（如果前一天任务未结束，跳过当天）
@@ -107,26 +127,31 @@ touch "$LOCK_FILE"
     fi
   fi
 
-  # 同步到 GitHub Pages（与 iCloud 解耦，避免 iCloud 阻塞影响网页发布）
+  # 部署新版静态站点到 https://aidaily.zhang.sarl/
+  "$PROJECT_DIR/scripts/sync-to-server.sh" 2>&1 || {
+    rc=$?
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARN: aidaily.zhang.sarl 部署退出码 $rc"
+    notify "⚠️ AI日报 ${DATE}：日报已生成，但 aidaily.zhang.sarl 部署失败（退出码 ${rc}）"
+  }
+
+  # 同步源文件与迁移提示页到 GitHub（备份 reports/memory/data）
   "$PROJECT_DIR/scripts/sync-to-github.sh" "$YEAR_MONTH" 2>&1 || {
     rc=$?
-    echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARN: GitHub Pages 同步退出码 $rc"
-    notify "⚠️ AI日报 ${DATE}：日报已生成，但 GitHub Pages 同步失败（退出码 ${rc}）"
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARN: GitHub 同步退出码 $rc"
+    notify "⚠️ AI日报 ${DATE}：日报已生成，但 GitHub 同步失败（退出码 ${rc}）"
   }
 
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] 系统 cron AI 日报任务完成"
 
-  # 成功简报（默认关闭，config.sh 中 NOTIFY_ON_SUCCESS=1 开启）
   # 统计当月文件最新有效日期区块（第一个含头条小节的区块）的条目数，空区块自动跳过
-  if [ "$NOTIFY_ON_SUCCESS" = "1" ]; then
-    COUNT=$(awk '
-      /^## 【/ { if (in_target) exit; in_target=0 }
-      /### 🔥 (Breaking|头条)/ { in_target=1 }
-      in_target && /- \*\*来源\*\*/ { n++ }
-      END { print n+0 }
-    ' "$PROJECT_DIR/reports/$YEAR_MONTH.md" 2>/dev/null || echo "?")
-    # 提取最新有效日期区块（跳过空区块）头条小节的前 2 条标题（兼容三种格式："🔥 **标题**" emoji 前缀行 / "**标题**" 独立加粗行 / "- **标题**" 列表行；小节标题兼容旧 Breaking 与新 头条）
-    BREAKING=$(REPORT="$PROJECT_DIR/reports/$YEAR_MONTH.md" python3 - <<'PYEOF'
+  COUNT=$(awk '
+    /^## 【/ { if (in_target) exit; in_target=0 }
+    /### 🔥 (Breaking|头条)/ { in_target=1 }
+    in_target && /- \*\*来源\*\*/ { n++ }
+    END { print n+0 }
+  ' "$PROJECT_DIR/reports/$YEAR_MONTH.md" 2>/dev/null || echo "?")
+  # 提取最新有效日期区块（跳过空区块）头条小节的前 2 条标题（兼容三种格式："🔥 **标题**" emoji 前缀行 / "**标题**" 独立加粗行 / "- **标题**" 列表行；小节标题兼容旧 Breaking 与新 头条）
+  BREAKING=$(REPORT="$PROJECT_DIR/reports/$YEAR_MONTH.md" python3 - <<'PYEOF'
 import os, re
 try:
     text = open(os.environ["REPORT"], encoding="utf-8").read()
@@ -144,13 +169,17 @@ except Exception:
     pass
 PYEOF
 )
-    if [ -n "$BREAKING" ]; then
-      notify "✅ AI日报 ${DATE} 完成，最新一期精选 ${COUNT} 条，已同步。
+  if [ -n "$BREAKING" ]; then
+    SUMMARY_MSG="✅ AI日报 ${DATE} 完成，最新一期精选 ${COUNT} 条，已发布至 https://aidaily.zhang.sarl/
 
 今日头条：
 ${BREAKING}"
-    else
-      notify "✅ AI日报 ${DATE} 完成，最新一期精选 ${COUNT} 条，已同步。"
-    fi
+  else
+    SUMMARY_MSG="✅ AI日报 ${DATE} 完成，最新一期精选 ${COUNT} 条，已发布至 https://aidaily.zhang.sarl/"
+  fi
+  if [ "$NOTIFY_ON_SUCCESS" = "1" ]; then
+    notify "$SUMMARY_MSG"
+  else
+    send_feishu_card "ok" "AI日报 ${DATE} 已更新" "$SUMMARY_MSG"
   fi
 } >> "$LOG_FILE" 2>&1

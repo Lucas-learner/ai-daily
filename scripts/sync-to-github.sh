@@ -29,26 +29,22 @@ export GITHUB_API_KEY
 
 YEAR_MONTH="${1:-$(date +%Y-%m)}"
 
-# 0. 兜底重新生成本月 HTML（日报任务可能漏掉 md-to-html 步骤，确保 docs/ 拷贝的是最新月报）
-YEAR_MONTH_REPORT="reports/$YEAR_MONTH.md"
-if [ -f "$YEAR_MONTH_REPORT" ]; then
-  python3 "$PROJECT_DIR/scripts/md-to-html.py" "$YEAR_MONTH_REPORT" "reports/$YEAR_MONTH.html"
-fi
-
-# 1. 更新 docs/ 目录（HTML 报告 + 索引 + 摘要）
+# 1. 更新 docs/ 迁移提示页（独立站点已迁至 https://aidaily.zhang.sarl/）
 .venv/bin/python3 "$PROJECT_DIR/scripts/update-github-pages.py"
 
-# 1.5 提交源文件变更（reports/ memory/ data/），避免只推 docs/ 而源数据滞留本地
-# 注：backups/、reports/*.html 在 .gitignore 中，勿加入此列表（git add 忽略路径会报错中断）
+# 1.5 提交源文件变更（reports/ memory/ data/），避免源数据滞留本地
+# 注：backups/、dist/、reports/*.html 在 .gitignore 中，勿加入此列表（git add 忽略路径会报错中断）
 if [ -n "$(git status --porcelain -- reports/ memory/ data/)" ]; then
   git add reports/ memory/ data/
   git commit -m "daily: $(date +%Y-%m-%d) AI日报源文件（reports/memory/data）"
 fi
 
-# 2. 提交 docs/ 变更（如果有）
-if [ -n "$(git status --porcelain -- docs/ README.md .kimi-code/skills/ai-daily/SKILL.md scripts/sync-to-github.sh scripts/update-github-pages.py scripts/update-icloud-index.py scripts/ongoing_highlights.py scripts/page_style.py scripts/generate-daily-summary.sh)" ]; then
-  git add docs/ README.md .kimi-code/skills/ai-daily/SKILL.md scripts/sync-to-github.sh scripts/update-github-pages.py scripts/update-icloud-index.py scripts/ongoing_highlights.py scripts/page_style.py scripts/generate-daily-summary.sh
-  git commit -m "chore: sync daily reports to GitHub Pages ($YEAR_MONTH)"
+# 2. 提交 docs/ 及脚本变更（如果有）
+if [ -n "$(git status --porcelain -- docs/ README.md AGENTS.md .gitignore scripts/)" ]; then
+  git add docs/ README.md AGENTS.md .gitignore scripts/sync-to-github.sh scripts/sync-to-server.sh scripts/build-site.py scripts/site_template.py scripts/update-github-pages.py scripts/update-icloud-index.py scripts/ongoing_highlights.py scripts/page_style.py scripts/generate-daily-summary.sh scripts/cron-run.sh 2>/dev/null || git add docs/
+  if ! git diff --cached --quiet; then
+    git commit -m "chore: sync daily reports and site scripts ($YEAR_MONTH)"
+  fi
 fi
 
 # 3. push 到 GitHub（使用 token 避免交互式密码输入）
