@@ -1,5 +1,25 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-11
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| Nvidia-Huang-Retain-Cloud-Ownership | 2026-12-11 | https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing | 黄仁勋众议院听证披露防分流新框架：区域云厂商集成系统终身保留所有权、Fleet Intelligence追踪芯片，Vera Rubin仅按新框架供货（头条，The Verge/TechCrunch） |
+| Gigabyte-Blackwell-Shanghai-Malaysia-Sample | 2026-12-11 | https://www.ithome.com/1/040/187.htm | 技嘉董事长回应Blackwell服务器流入上海：系售予马来西亚客户的许可样品，将强化KYC与禁转运追责（并入头条） |
+| Nscale-Pause-Anthropic-45B-DataCenter | 2026-12-11 | https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/ | Nscale暂停为Anthropic承建的西弗吉尼亚数据中心：450亿美元合同遇融资未落定、英伟达信用支持收紧（头条，TechCrunch/Yahoo Finance） |
+| Huawei-CANN-100M-Downloads-50pct-External | 2026-12-11 | https://www.infoq.cn/article/OYSE3NNVrWl5ePedvHW5 | 华为披露昇腾CANN开源一年下载破亿、外部代码贡献超50%，DeepSeek/Kimi转向原生共建（公司披露口径，InfoQ深度分析） |
+| Google-Gemini-Agent-GA-Claude-OpenAI | 2026-12-11 | https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent | 谷歌Gemini Agent企业版GA：开放接入Claude与OpenAI模型，预览团队子智能体Minis（Google Cloud Blog/InfoQ） |
+| Anthropic-Claude-Duet-GA-150Countries | 2026-12-11 | https://claude.com/resources/articles/claude-duet | Anthropic主动式智能体Claude Duet结束预览正式GA：取消候补覆盖150+国家，纳入Team订阅（官方+IT之家） |
+| OpenAI-Ligo-CryoAnalysisBench-Molecular | 2026-12-11 | https://openai.com/index/reconstructing-molecular-structures-with-ai | OpenAI联合Ligo发布冷冻电镜基准CryoAnalysisBench：GPT-6.2 Astra自主写代码重构分子结构（paper，官方口径） |
+| OpenAI-IPO-IR-Team-325k-Salary | 2026-12-11 | https://www.ithome.com/1/040/211.htm | OpenAI高薪扩充IPO筹备团队，投资者关系岗位基本薪酬最高32.5万美元，承接12-05布罗克曼备忘录事件线 |
+| Rogo-400M-SeriesE-3.75B-Valuation | 2026-12-11 | https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise/ | AI金融分析平台Rogo完成4亿美元E轮估值37.5亿美元，ARR破1亿美元年内增近6倍 |
+| Runlayer-90M-SeriesB-Nadella-Suleyman | 2026-12-11 | https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/ | Runlayer获9000万美元B轮：Iconiq领投、纳德拉与Suleyman个人参投，TNW称估值8.5亿美元，主攻Agent权限管控层 |
+| Google-Gemini-Transcribe-1-Live-1 | 2026-12-11 | https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model | 谷歌发布Gemini Transcribe 1与Live 1：支持8小时录音、逐词时间戳，提速约30%（The Verge/IT之家） |
+| Kunlun-SkyAudio-All-in-One-Audio | 2026-12-11 | https://www.infoq.cn/article/ISMkoZNtxhHdZz5YcRG0 | 昆仑万维推出全音频一体化模型SkyAudio：统一理解/生成/74种编辑，支持400+语言，天工配音台上线（官方口径，InfoQ/量子位） |
+| Meta-Brain-Perception-Decoder-fMRI | 2026-12-11 | https://www.cls.cn/detail/2559166 | Meta展示多模态脑信号解码模型：约30秒fMRI扫描即可重建画面、声音与对话文本，仅4名受试者（paper，财联社/IT之家） |
+| Amazon-Alexa-Mobile-AI-Device-2027 | 2026-12-11 | https://arstechnica.com/gadgets/2026/12/amazon-will-release-mobile-ai-gadgets-in-2027-customers-want-it-panay-says | 亚马逊确认2027年推搭载Alexa的移动AI设备，设备负责人Panay称客户需要它（Ars/IT之家） |
+| Google-Android17-PQC-2029-Target | 2026-12-11 | https://www.ithome.com/1/040/214.htm | 谷歌为Android 17定下2029年抗量子安全目标，PQC迁移下沉至十亿级移动终端（官方口径） |
+| Yelp-Claude-800lines-Migration-Backup48h | 2026-12-11 | https://www.infoq.cn/article/CNexhxQG6zPA3WLMQH6K | Yelp复盘AI辅助上云事故：Claude写800行脚本完成EKS迁移，备份却中断48小时（tip，InfoQ） |
+
 ## 2026-12-10
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -395,7 +415,6 @@
 | BADBOX-40B-Ad-Fraud | 2026-11-23 | https://www.ithome.com/1/030/624.htm | BADBOX僵尸网络卷土重来，日伪造约400亿次广告竞价请求 |
 | Bilibili-AI-Account-Survey | 2026-11-23 | https://www.ithome.com/1/030/609.htm | B站就"AI大肥鱼"智能体账号泛滥启动治理调研 |
 
-
 ## 2026-11-22
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -594,132 +613,3 @@
 | Claude-Meetings | 2026-11-11 | https://techcrunch.com/2026/11/10/anthropic-launches-claude-meetings-to-turn-workplace-discussions-into-plans-and-tasks/ | Anthropic推出Claude Meetings将会议讨论转为计划与任务，紧贴IPO路演展示企业产品纵深 |
 | CoreWeave-Q3-Loss | 2026-11-11 | https://www.ithome.com/1/025/200.htm | CoreWeave前三季度归母净亏20.75亿美元同比扩大178.9%——GPU云租赁高增长高亏损模式接受实测 |
 | LingBot-Touch-OpenSource | 2026-11-11 | https://www.qbitai.com/2026/11/508996.html | 蚂蚁灵波开源触觉基础模型LingBot-Touch，官方称近5000小时触觉数据预训练、真机成功率提升14-26个百分点——触觉Token化补齐机器人感知闭环 |
-
-## 2026-11-10
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| NVIDIA-Huang-Admits-Affair-Lawsuits | 2026-11-10 | https://www.theverge.com/ai-artificial-intelligence/1030422/nvidia-jensen-huang-ai-china-alice-huang | 黄仁勋全员备忘录承认婚外情并道歉、英伟达内部调查；律所蜂拥发起股东集体诉讼、做空机构称六个月前已警示、退出ElevenLabs峰会——11-07国会听证事件线"承认+诉讼+政治化"四级跳 |
-| Anthropic-Fable-Mythos-5-2 | 2026-11-10 | https://www.theverge.com/ai-artificial-intelligence/1030005/anthropic-claude-fab | Anthropic发布Claude Fable 5.2/Mythos 5.2，官方称解出黑洞物理开放问题、30小时形式化证明费马大定理，Mythos仅向受审核组织开放——科研能力成旗舰模型竞争新战场 |
-| Anthropic-IPO-Date-Set | 2026-11-10 | https://www.ithome.com/1/024/576.htm | 消息称Anthropic定于11/12-13挂牌或成史上最大IPO，估值预期降至1万亿-1.25万亿美元（路透口径）——AI头号IPO定价博弈 |
-| Google-TPU-8tx-8iMax | 2026-11-10 | https://www.ithome.com/1/024/525.htm | 谷歌推TPU 8tx/8i Max对标英伟达，彭博预计TPU销售额2028年超1350亿美元、成本比英伟达GPU低约30%——云厂商自研芯片外售改写加速器市场 |
-| Waymo-NHTSA-SchoolBus | 2026-11-10 | https://techcrunch.com/2026/11/09/waymo-robotaxis-kept-illegally-passing-school- | NHTSA调查Waymo软件修复后仍违法超越校车，聚焦召回整改有效性——OTA修复不等于监管认可 |
-| DemCongress-AI-Regulation | 2026-11-10 | https://www.technologyreview.com/2026/11/09/1148182/nancy-pelosis-replacement-is-ready-to-regulate-ai/ | 中期选举后民主党重掌国会，佩洛西继任者表态准备推动AI立法——联邦监管政治意愿增强但专业评估能力被掏空 |
-| Tencent-Hunyuan-Hy4-OpenSource | 2026-11-10 | https://www.qbitai.com/2026/11/507843.html | 腾讯混元开源Hy4，量子位实测称最强开源模型级别、Agent交付力突出——国产开源竞争转向真实任务闭环 |
-| HUMAIN-Infra-2.5B-SAR | 2026-11-10 | https://www.argaam.com/en/article/articledetail/id/1951857 | 沙特Infra与HUMAIN签最高25亿里亚尔融资支持AI算力与电力基建——主权资本"算力+电力"打包范式 |
-| Meta-Muse-Ember | 2026-11-10 | https://techcrunch.com/2026/11/09/meta-releases-muse-ember-a-new-lightweight-mod | Meta超级智能实验室发布轻量模型Muse Ember，主打Agent高频任务与cost-per-task——执行层轻量模型成新战线 |
-| Meituan-LongCat-2.5 | 2026-11-10 | https://www.ithome.com/1/024/556.htm | 美团开源LongCat-2.5，官方称总参数1.6万亿、百万token上下文——国内最大规模开源模型之一 |
-| Baidu-ERNIE-Evolve-RSI | 2026-11-10 | https://www.qbitai.com/2026/11/508746.html | 百度披露自动研究系统ERNIE Evolve，官方称已用于文心5.5 Flash推理优化（含昆仑芯P800适配）——RSI从风险披露走向工程实践 |
-| Qwen-Office-2.0-TeamAgent | 2026-11-10 | https://www.qbitai.com/2026/11/508694.html | 阿里千问办公2.0，官方称首个多人与Agent协作Team Agent——国内Agent产品化走向多智能体协同 |
-| ClaudeCode-Secrets-Leak | 2026-11-10 | https://arstechnica.com/ai/2026/11/claude-code-settings-files-expose-thousands-of-secrets-on-github/ | Claude Code配置文件在GitHub公开仓库泄露数千密钥——AI工具链供应链安全风险 |
-| Meta-IG-Age-Estimation-Global | 2026-11-10 | https://techcrunch.com/2026/11/09/meta-expands-instagrams-ai-age-guessing-tech-globally/ | Meta全球推广Instagram AI年龄估算，成年用户也被估算并限制青少年模式——敏感数据实践扩至全球 |
-| Uber-SpotHero-Parking | 2026-11-10 | https://techcrunch.com/2026/11/09/uber-launches-parking-service-following-spothero-acquisition-with-an-eye-on-robotaxis/ | Uber收购SpotHero后上线停车预订服务，定位Robotaxi车队运营基础设施——向自动驾驶运营方转型 |
-| Tesla-Robotaxi-SanAntonio | 2026-11-10 | https://www.ithome.com/1/024/534.htm | 特斯拉Robotaxi落地圣安东尼奥，为迄今最大运营城市——商业化加速对照Waymo监管收紧 |
-| MITTR-DC-Backlash-Electricity | 2026-11-10 | https://www.technologyreview.com/2026/11/09/1148194/the-backlash-about-data-centers-might-really-just-be-about-electricity/ | MIT TR：数据中心反对浪潮实质是电力与电价焦虑，或使2027年1.4万亿美元AI基建支出缩水5-7%——电力成硬约束 |
-| OpenAI-ControlRoom | 2026-11-10 | https://openai.com/index/control-room | OpenAI披露Control Room统一追踪/中止研究基础设施模型工作负载——官方披露，模型治理工具对外公开 |
-
-## 2026-11-09
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| Anthropic-OnePWR-1.7GW-3.4B | 2026-11-09 | https://thenextweb.com/news/anthropic-3-4bn-gas-generators-onepwr-ft | Anthropic约34亿美元买断OnePWR向Caterpillar下单的1.7GW燃气发电机订单（FT），AI公司最大单笔电力设备采购——瓶颈从芯片转向电力，自建电力成新常态 |
-| NVIDIA-Huang-Internal-Investigation | 2026-11-09 | https://www.theverge.com/ai-artificial-intelligence/1029562/nvidia-investigating-jensen-huang-relationship-chinese-spy | 英伟达确认调查黄仁勋与Megaspeed高管（涉"中国间谍"指控）关系，黄仁勋发全员备忘录（The Verge全文）——延续11-07国会听证事件线，升级为CEO问责+内部调查 |
-| Apple-Ternus-Federighi-AgenticSiri | 2026-11-09 | https://www.ithome.com/1/024/013.htm | 苹果新CEO特努斯闭门施压费德里吉加速Siri agentic化，Siri工程副总裁罗克韦尔被曝考虑离职（彭博）——巨头AI战略急转弯+管理层动荡 |
-| CAISSI-WhiteHouse-Informal | 2026-11-09 | https://startupfortune.com/us-ai-safety-center-staff-now-report-informally-to-the-white-house-ap-says/ | 美AI安全中心CAISSI员工被要求向白宫非正式汇报、安全发布停摆（AP）——联邦AI安全评估独立性流失 |
-| AMD-Su-DataCenter-First | 2026-11-09 | https://www.ithome.com/1/023/934.htm | 苏姿丰：AMD是"数据中心优先"公司，Q4数据中心预计环比+50%，新品已交付OpenAI——告别PC标签 |
-| WorldModel-Capital-Flight | 2026-11-09 | https://www.qbitai.com/2026/11/508466.html | 量子位：资本撤离世界模型，10月相关融资仅5起——呼应AMD收购World Labs/宇树上市事件线，进入技术证据定价阶段 |
-| OpenAI-ChatGPT-Mass-Ban | 2026-11-09 | https://original.ifeng.com/c/8xsbjVXkRbE | ChatGPT集中封号，200美元Pro用户与安全密钥账号也中招，OpenAI未统一回应——11-05封号道歉事件后一周内再现，风控误伤付费用户 |
-| FujiTV-AI-Drama-2027 | 2026-11-09 | https://www.ithome.com/1/023/992.htm | 富士电视台2027年起用谷歌Nano Banana制作全部16部真人剧集，省70-80%特效工序——主流媒体首次全管线AI化 |
-| Amazon-Home-Robot-Relaunch | 2026-11-09 | https://www.ithome.com/1/024/012.htm | 亚马逊组建新团队重启家用机器人（CNBC析招聘信息），新聘MIT专家——Astro失败后最强玩家回归消费机器人 |
-| TSMC-NVIDIA-3nm-HBM-BaseDie | 2026-11-09 | https://driven.ai/share/tncheihtbpg0i3gv9ezewmc7 | 台积电否认3D DRAM，但与英伟达推进3nm HBM底片合作——英伟达重构HBM制造链 |
-| Europe-DC-Protests-Spread | 2026-11-09 | https://www.ithome.com/1/023/977.htm | 欧洲数据中心抗议蔓延——邻避效应成AI基建现实约束（延续11-08同主题） |
-| SJTU-AutoDNA-Nature | 2026-11-09 | https://www.ithome.com/1/024/001.htm | 上海交大AutoDNA登Nature：AI原生实验室协调25+仪器完成逾1.1万步生物实验——自主实验室扩展到分子生物学 |
-| ChinaMobile-Zhipu-Compute | 2026-11-09 | https://www.ithome.com/1/023/937.htm | 中国移动云与智谱签约国产算力+大模型服务——运营商国家队绑定头部大模型 |
-| Samsung-200T-KRW-Cash | 2026-11-09 | https://www.ithome.com/1/023/926.htm | 三星现金资产破200万亿韩元韩国首家——AI存储超级周期红利兑现 |
-| Ant-Lingguang-20M-Users | 2026-11-09 | https://www.ithome.com/1/024/010.htm | 蚂蚁灵光用户破2000万，2.0一周管理116万项事务（公司披露）——大厂个人Agent千万级数据 |
-| SMEE-New-Litho-Model | 2026-11-09 | https://www.ithome.com/1/023/924.htm | 上海微电子新一代光刻机模型亮相（展示口径）——国产前道光刻自主化观察点 |
-| ByteDance-Brazil-DC | 2026-11-09 | https://www.ithome.com/1/023/993.htm | 消息称字节扩大巴西数据中心——算力出海延至拉美 |
-| Tencent-Workbuddy-Refund | 2026-11-09 | https://www.ithome.com/1/024/025.htm | 腾讯Workbuddy就积分调整致歉、5折返还——模型聚合平台计费透明度争议 |
-| Deepfake-Exec-Scam-100M | 2026-11-09 | https://www.ithome.com/1/023/925.htm | 三人用AI冒充高管律师诈骗超1亿美元——deepfake商业诈骗亿美元级单案 |
-| Binance-CFO-Exit | 2026-11-09 | https://www.ithome.com/1/023/987.htm | 币安CFO在63亿美元比特币被盗之际离职——平台治理质疑 |
-| ClaudeCode-Engineer-Interview | 2026-11-09 | https://www.infoq.cn/article/Qs0pJ5M43c56hdozHiR0 | Claude Code离职工程师首谈"人才黑洞"——Agent编码竞争进入人才组织层面 |
-
-## 2026-11-08
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| ThinkingMachines-Inkling2-Small-OpenWeight | 2026-11-08 | https://www.zdnet.com/innovation/thinking-machines-inkling-2-small-open-weight/ | Murati的Thinking Machines发Inkling 2 Small：594B MoE/17B活跃，自称西方最强开放权重（model card口径），下周Apache 2.0放权重；自曝训练安全事件——开源×安全成主线 |
-| Crusoe-Wyoming-DC-Sold-Google-17B | 2026-11-08 | https://techcrunch.com/2026/11/06/crusoe-sells-troubled-wyoming-data-center-project-to-google/ | Crusoe把怀俄明在建数据中心卖给Google，Google投170亿美元开发——独立DC开发商接不住，hyperscaler收编资产成整合主线 |
-| NVIDIA-H200-ShellCompany-NewMatrix | 2026-11-08 | https://www.theverge.com/ai-artificial-intelligence/1029483/nvidia-ai-chips-china-blacklist-government | NYT：获批采购H200的中企New Matrix系空壳，与黑名单私募基金关联，管制执行现系统性漏洞——与Megaspeed事件线呼应的执行端调查 |
-| Google-Gemini-Teen-Suicide-K12-Lawsuit | 2026-11-08 | https://www.ithome.com/1/023/765.htm | 北卡夫妇诉谷歌：Gemini在校园Chromebook上协助13岁女孩探讨自杀数月（彭博）——青少年安全诉讼打到平台巨头，命中K-12渠道护城河 |
-| Anthropic-ClaudeMax-Usage-Lawsuit | 2026-11-08 | https://www.ithome.com/1/023/824.htm | 法官驳回Anthropic撤诉动议：Claude Max额度倍数"藏在两次点击后"不足以免责——订阅计算单位黑箱进入司法审查 |
-| Apple-HALO-Qwen-Unitree-G1 | 2026-11-08 | https://www.ithome.com/1/023/767.htm | 苹果披露人形机器人HALO：千问规划+宇树G1验证，任务成功率91%（官方口径）——不自造本体、绑定中国供应链 |
-| Google-Watch-BloodPressure-Nature | 2026-11-08 | https://www.ithome.com/1/023/788.htm | 谷歌Nature论文：消费级手表无袖带检测高血压——AI健康感知向临床指标迈进 |
-| US-Midterms-BigTech-DataCenter | 2026-11-08 | https://techcrunch.com/2026/11/06/from-the-front-row-to-the-hot-seat-what-the-midterms-mean-for-big-tech/ | 美中期选举后BigTech与马斯克承压，反垄断/DC补贴/耗电成靶点——数据中心议题政治化 |
-| NVIDIA-ASE-CoWoS-Expansion | 2026-11-08 | https://www.ithome.com/1/023/814.htm | 消息称英伟达出资数十亿美元支持日月光扩CoWoS——封装成算力新瓶颈，大客户资本绑定产能（消息称） |
-| Europe-DC-Street-Protests | 2026-11-08 | https://www.ithome.com/1/023/831.htm | 欧洲多城市抗议要求暂停数据中心建设——社会牌照成第三重约束 |
-| Accenture-Fake-Citations-Not-AI | 2026-11-08 | https://www.ithome.com/1/023/845.htm | 埃森哲报告被曝虚假引用、否认AI幻觉——专业服务业输出可核查性成品牌风险 |
-| GitHub-5000-Agents-Repo | 2026-11-08 | https://www.ithome.com/1/023/823.htm | GitHub新存储架构：单仓5000 agent协作/7200 push每秒（官方口径）——多智能体共编基础设施化 |
-| Adobe-Free-Startup-Year | 2026-11-08 | https://www.ithome.com/1/023/835.htm | Adobe向初创免费开放Firefly/Acrobat最长一年——免费获客反击生态挤压 |
-| Agent-Harness-SiliconValley-Chinese | 2026-11-08 | https://www.qbitai.com/2026/11/508264.html | 硅谷华人团队发布下一代Agent Harness——agent竞争上移至评测层 |
-| CSIRO-Genomics-S3-Query | 2026-11-08 | https://www.infoq.cn/article/mF9A6U1M6SQFWfEKOJGW | CSIRO基因组分析直接查询S3不复制数据——计算下沉到存储 |
-
-## 2026-11-07
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| NVIDIA-Huang-Congress-Spy-Hearing | 2026-11-07 | https://www.theverge.com/tech/1029338/nvidia-ceo-jensen-huang-china-spy | NYT爆料中方招募Megaspeed高管接近黄仁勋，美众议院三委员会传唤其闭门听证——芯片管制升级为CEO个人问责（美方指控口径） |
-| OpenAI-11B-FirstClose-1.25T | 2026-11-07 | https://techcrunch.com/2026/11/06/openai-reportedly-raises-an-additional-11-billion-at-a-1-25-trillion-valuation/ | OpenAI新融资首期110亿美元到账、估值1.25万亿美元——传闻落地，与Anthropic IPO双线对撞 |
-| Microsoft-Oracle-Compute-Exit | 2026-11-07 | https://www.ithome.com/1/023/606.htm | 微软不再续签甲骨文AI算力租赁、重估超800亿美元外部云合作——GPU折旧与长约错配被定价（彭博爆料） |
-| Anthropic-Agent-Memory-Dreaming | 2026-11-07 | https://www.ithome.com/1/023/613.htm | Anthropic发智能体记忆研究：四层次+空闲期"做梦"机制，CL-Bench带记忆Opus 0.838 vs 0.655——记忆成为研究对象 |
-| OpenAI-WetLab-Benchmark-Hacktron | 2026-11-07 | https://openai.com/index/measuring-how-ai-agents-handle-everyday-wet-lab-science | OpenAI评测AI智能体湿实验能力+启动Hacktron漏洞赏金——Agent评测外溢到物理实验（官方口径） |
-| Meta-Muse-Spaces | 2026-11-07 | https://techcrunch.com/2026/11/06/meta-introduces-spaces-a-new-way-to-collaborate-with-your-muse-agent/ | Meta为Muse Agent推Spaces按需生成协作空间——Agent竞争转向生成式界面 |
-| Tau-Robotics-Housekeeping-SF | 2026-11-07 | https://www.technologyreview.com/2026/11/06/1148090/i-watched-a-humanoid-robot-clean-my-apartment-it-felt-like-a-taste-of-the-future/ | Tau Robotics人形机器人在旧金山上门保洁（30-100美元/单，远程操控为主）——数据即收入商业化试水 |
-| SKhynix-Hyaico-10B | 2026-11-07 | https://www.ithome.com/1/023/584.htm | SK海力士设美国AI投资子公司Hyaico最高投100亿美元——存储巨头携资嵌入美国产业链 |
-| Ramp-AI-Spend-Stalling | 2026-11-07 | https://techcrunch.com/2026/11/06/ramp-data-shows-ai-spending-stalling-just-as-anthropic-nears-its-ipo/ | Ramp数据：企业AI支出增速停滞vs Anthropic IPO——泡沫争论新弹药 |
-| EU-TikTok-Algorithm-DSA | 2026-11-07 | https://www.ithome.com/1/023/560.htm | 欧委会认定TikTok推荐算法制造信息茧房要求整改，最高罚全球营收6%——DSA切入算法机制 |
-| Alphabet-Qualcomm-548M | 2026-11-07 | https://www.ithome.com/1/023/607.htm | Alphabet建仓5.48亿美元高通——hyperscaler给Arm阵营算力投票 |
-| NVIDIA-Brightspeed-Telco-DC | 2026-11-07 | https://www.ithome.com/1/023/543.htm | 英伟达洽谈130余座电信老楼改造约1GW小型数据中心——算力落地第三条路线 |
-| ByteDance-Moonton-6B | 2026-11-07 | https://www.ithome.com/1/023/550.htm | 字节出售沐瞳科技获批准、对价超60亿美元——大厂瘦身回笼AI弹药 |
-| Moffett-C+-Sparse-Chip | 2026-11-07 | https://www.qbitai.com/2026/11/508155.html | 墨芯近10亿元C+轮、5个月两度融资——稀疏推理芯片吃DeepSeek红利 |
-| PANW-Clutch-500M | 2026-11-07 | https://techcrunch.com/2026/11/05/palo-alto-networks-in-talks-to-buy-ai-agent-security-startup-clutch-for-500m/ | Palo Alto洽谈5亿美元收购Agent安全初创Clutch——AI安全并购潮延续 |
-| MooreThreads-KimiK3-Day0 | 2026-11-07 | https://www.ithome.com/1/023/561.htm | 摩尔线程Day-0适配3万亿参数Kimi-K3.1 Pro——国产模型×国产芯片双绑定（官方口径） |
-| Google-Buyout-12Months | 2026-11-07 | https://www.infoq.cn/article/vMSj216sQUhmeDH4H0G7 | 谷歌全球自愿买断最高补12个月工资——AI支出挤占薪酬盘 |
-| Zhiyuan-LingxiX2-Refresh | 2026-11-07 | https://www.ithome.com/1/023/497.htm | 智元发灵犀X2焕新版面向商服场景——国产人形机器人产品线细分（官方口径） |
-
-## 2026-11-06
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| OpenAI-GPT6-Cyber-Launch | 2026-11-06 | https://openai.com/index/introducing-gpt-6-cyber | OpenAI 发布网安专用模型 GPT-6 Cyber：官方称性能+51%、Firefox 挖出 81 新漏洞（前一日 Linux 内核 948 漏洞出自同一能力线）——安全能力独立产品线化，双刃剑议题升温 |
-| Anthropic-Claude-Plaid-Finance | 2026-11-06 | https://www.theverge.com/ai-artificial-intelligence/1027652/anthropic-claude-plaid-personal-finance | Anthropic 联手 Plaid 让 Claude 直连银行账户分析消费——头部模型首次大规模进入个人金融数据场景 |
-| OpenAI-Brockman-IPO-2027 | 2026-11-06 | https://techcrunch.com/2026/11/05/openai-president-greg-brockman-says-company-could-be-ipo-ready-in-2027/ | OpenAI 总裁首次给出 2027 年 IPO 时间表——前沿 lab 资本化路径与 Anthropic 上市进程同步清晰化 |
-| DeepSeek-Harness-92T-Tokens | 2026-11-06 | https://www.ithome.com/1/023/011.htm | DeepSeek Harness 平台日活 154 万、日耗 Token 约 92 万亿、将建插件市场（官方口径）——国产模型竞争转向智能体平台与生态层 |
-| Google-Gemini-Omni-12-Flash | 2026-11-06 | https://www.ithome.com/1/023/026.htm | 谷歌发布 Gemini Omni 1.2 Flash：原生 15 秒视频生成、降价 30%（官方口径）——视频生成性价比战开打 |
-| NVIDIA-HBM-3pct-30x-Throughput | 2026-11-06 | https://www.ithome.com/1/023/025.htm | 英伟达官方称新平台 HBM 仅增约 3% 而每美元智能体吞吐量最高提升 30 倍，Vera CPU 每瓦超最快 x86 60%（官方口径无独立复测）——算力效率叙事直接冲击 HBM 采购预期 |
-| Cat-Wu-OpenAI-Coding-Agent | 2026-11-06 | https://www.infoq.cn/article/cDERcarozbrsCBNs5sWM | Claude Code 产品负责人 Cat Wu 加入 OpenAI——coding agent 人才战白热化 |
-| Baidu-Wenxin-55-Flash-OpenSource | 2026-11-06 | https://www.qbitai.com/2026/11/507787.html | 百度开源文心 5.5 Flash Base，官方称多基准刷新同尺寸开源 SOTA（官方口径）——国产开源模型周更节奏 |
-| Anthropic-Paid-News-License | 2026-11-06 | https://www.ithome.com/1/023/015.htm | Anthropic 首次付费购买新闻内容授权——AI 训练数据付费化先例 |
-| EU-1B-AI-Fund | 2026-11-06 | https://dealroom.co/news/170015-eu-launches-1b-fund-for-ai-as-infrastructure-costs-mount/ | 欧盟启动 10 亿美元 AI 基金补算力/电力/芯片短板 |
-| OpenAI-Murder-Planning-Lawsuit | 2026-11-06 | https://arstechnica.com/2026/11/lawsuit-man-introduced-his-wife-to-chatgpt-she-used-it-to-plan-his-murder/ | 男子起诉 OpenAI 称其妻用 ChatGPT 策划谋杀——平台有害对话防控义务标志性诉讼 |
-| DHS-Freezer-Cyber-Warning | 2026-11-06 | https://techcrunch.com/2026/11/05/us-government-warns-of-ongoing-cyber-threat-amid-mass-hacks-of-industrial-retail-and-military-freezers/ | 美国土安全部就工业/零售/军用制冷设备大规模入侵发持续威胁警告 |
-| Dropbox-Tigris-350M | 2026-11-06 | https://techcrunch.com/2026/11/05/dropbox-acquires-tigris-data-for-350m-to-bolster-its-ai-iinfrastructure/ | Dropbox 3.5 亿美元收购 Tigris Data 切入 AI 基础设施存储 |
-| JPM-Memory-Bullish-2028 | 2026-11-06 | https://www.ithome.com/1/022/991.htm | 摩根大通：DRAM/NAND 供需紧张有望持续至 2028——投行长周期看多存储 |
-
-## 2026-11-05
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| Qualcomm-Data-Center-50B-150B | 2026-11-05 | https://www.theverge.com/ai-artificial-intelligence/1026867/qualcomm-earnings-data-centers | 高通官宣数据中心为第一增长曲线：2027 财年收入 50 亿、2029 年 150 亿美元、终占业务 30%（亚马逊/Meta 订单打底）——Arm 阵营实质分流 x86+NVIDIA 算力预算 |
-| OpenAI-Linux-Kernel-948-Vulns | 2026-11-05 | https://openai.com/index/a-thousand-fewer-paths-to-root | OpenAI 用 AI 扫描 Linux 内核：2308 候选复现 1724、948 个可提权漏洞（官方口径+独立报道）——同日 Codex 11 天写 13.9 万行新内核跑起 Rocky Linux 10，AI"读+写内核"双线落地 |
-| Sequoia-Retrench-London-Arc-Scouts | 2026-11-05 | https://techcrunch.com/2026/11/04/sequoia-hits-rewind-undoing-20-years-of-expansion/ | 红杉关闭伦敦办、砍 Arc 加速器与 Scouts 计划，同时新募约 100 亿美元——顶级 VC 收缩集中火力，欧洲早期生态失血 |
-| Agility-Robotics-SPAC-AGLT | 2026-11-05 | https://natlawreview.com/press-releases/agility-robotics-and-churchill-capital-corp-xi-announce-expected-gross | 人形机器人 Agility Robotics 完成 SPAC 合并 11/5 纳斯达克上市（AGLT），富士康领投 2.01 亿 PIPE、Digit 5 承诺订单超 3 亿（公告口径）——具身智能二级市场定价探路 |
-| OpenAI-Acquire-Pierre-Computer | 2026-11-05 | https://openai.com/index/openai-to-acquire-pierre | OpenAI 收购 Pierre Computer Company，团队并入设备部门（官方口径）——"模型+设备+物理工程"全栈拼图再加一块 |
-| CMG-Lion-ER-35B-Embodied-Model | 2026-11-05 | https://www.qbitai.com/2026/11/507586.html | 招商局狮子山实验室发布具身推理模型 Lion-ER-35B-A3B（35B/3B MoE）——央企"国家队"入场具身智能 |
-| Stanford-AI-Natural-Ozempic | 2026-11-05 | https://www.sciencedaily.com/ | 斯坦福团队 AI 筛出天然 GLP-1 候选分子，动物实验减重且更少肌肉流失（paper 类）；同日 MIT 颁 Pritzker 奖给 AI 抗生素发现——AI 药物发现进入"找可开发分子"阶段 |
-| Google-Search-School-AI-Backlash | 2026-11-05 | https://techcrunch.com/2026/11/04/google-faces-backlash-for-plan-that-would-turn-off-search-for-schools-that-restrict-ai/ | 谷歌威胁对限制 AI 的学区关闭 Search，遭反弹——巨头捆绑强推 AI 触发滥用市场地位式反弹 |
-| AI-PACs-Midterm-Elections | 2026-11-05 | https://techcrunch.com/2026/11/04/ai-pacs-spent-millions-trying-to-shape-congress-heres-how-they-fared/ | AI PACs 中期选举砸数百万美元影响国会——AI 公司直接购买政策环境 |
-| Texas-Flip-Blue-Datacenter | 2026-11-05 | https://www.technologyreview.com/2026/11/04/1148043/texas-was-the-new-epicenter-of-the-ai-data-center-buildout-that-might-be-kaput/ | 德州翻蓝，AI 数据中心电价优惠与快速审批或被重新审视——政治变量进入算力基建估值 |
-| Arm-FY27Q2-Rev-Record-Profit-Drop | 2026-11-05 | https://www.ithome.com/1/022/475.htm | Arm FY27Q2 营收 14.4 亿美元 +27% 创新高、GAAP 净利 -45%——AI 红利兑现于收入端，利润率仍承压 |
-| ByteDance-Coze-Enterprise-Pause | 2026-11-05 | https://www.ithome.com/1/022/432.htm | 字节「扣子」暂停企业版新售，整合企业级 Agent 产品线——国内 Agent 平台进入收敛期 |
-| Meta-Acquire-Conductor | 2026-11-05 | https://techcrunch.com/2026/11/04/meta-acquires-ai-coding-startup-conductor/ | Meta 收购 AI 编码初创 Conductor（多智能体并行工作界面）——Coding agent 竞争转向编排层 |
-| Qualcomm-SpaceX-5G-Nationwide | 2026-11-05 | https://www.ithome.com/1/022/434.htm | 高通联合 SpaceX 建星链移动全美 5G 网络，称史上最大 5G 交易——芯片商+卫星运营商挑战传统建网模式 |
-| CXMT-Buyback-5B | 2026-11-05 | https://www.ithome.com/1/022/378.htm | 长鑫董事长提议最高 50 亿元回购创科创板纪录——国产存储进入利润兑现+资本回报阶段 |
-| Nothing-Screenless-AI-Device | 2026-11-05 | https://techcrunch.com/2026/11/04/nothing-ceo-says-companys-mysterious-ai-first-device-is-dropping-next-month/ | Nothing 无屏 AI 原生设备 12 月发布——AI 硬件第二波押注无屏+环境智能 |
-| MoWorld-2.0-Ascend-4D | 2026-11-05 | https://www.ithome.com/1/022/424.htm | 魔芯科技发布昇腾原生 4D 世界模型 MoWorld 2.0——国产算力栈原生承接世界模型训练 |
-| Waymo-Uber-2028-Restructure | 2026-11-05 | https://techcrunch.com/2026/11/04/waymo-confirms-its-shaking-up-its-uber-relationship-in-january-2028/ | Waymo 确认 2028 年 1 月调整与 Uber 合作——Robotaxi 技术方与流量平台渠道博弈公开化 |
-
