@@ -1,0 +1,113 @@
+"""Run on the server via SSH. Keep the public directory intact until verification."""
+import ctypes
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+
+
+def exchange(left, right):
+    # Exchange even non-empty directories in one filesystem operation.
+    libc = ctypes.CDLL(None, use_errno=True)
+    a, b = os.fsencode(left), os.fsencode(right)
+    if sys.platform == "darwin":
+        rc = libc.renamex_np(a, b, 2)  # RENAME_SWAP
+    else:
+        rc = libc.renameat2(-100, a, -100, b, 2)  # AT_FDCWD, RENAME_EXCHANGE
+    if rc:
+        err = ctypes.get_errno()
+        raise OSError(err, os.strerror(err))
+
+
+def verify(live, date, digest):
+    # Check public responses, including the data loaded separately by the JS client.
+    for path in ("", "data/manifest.json", f"data/days/{date[:7]}.json"):
+        url = f"https://aidaily.zhang.sarl/{path}?release={digest}"
+        content = subprocess.check_output([
+            "curl", "-fsS", "--max-time", "10", "--noproxy", "*", url
+        ])
+        if not path:
+            if date.encode() not in content:
+                raise ValueError("首页日期与新版本不符")
+        elif content != (live / path).read_bytes():
+            raise ValueError(f"线上数据与新版本不符: {path}")
+
+
+def publish(live, stage, date, digest):
+    previous = live / ".aidaily-previous"
+    if previous.is_symlink() or (previous.exists() and not previous.is_dir()):
+        raise ValueError("备份目录类型异常")
+    names = ("data", "index.html")
+    for root in (stage, live):
+        if any((root/name).is_symlink() for name in names) or not (
+                (root/"index.html").is_file() and (root/"data").is_dir()):
+            raise ValueError("站点结构异常")
+    manifest = json.loads((stage / "data/manifest.json").read_bytes())
+    days = json.loads((stage / f"data/days/{date[:7]}.json").read_bytes())["days"]
+    if (manifest["latest_date"] != date or not days[date]["headlines"]
+            or date not in (stage / "index.html").read_text()):
+        raise ValueError("待发布版本缺少当期日报或头条")
+    # The deployment user owns the document root but cannot rename it.
+    # Swap whole data directories first, then the HTML entry point.
+    swapped = []
+    try:
+        for name in names:
+            exchange(live/name, stage/name)
+            swapped.append(name)
+        try:
+            verify(live, date, digest)
+        except (ValueError, subprocess.CalledProcessError):
+            time.sleep(2)
+            verify(live, date, digest)
+    except BaseException:
+        for name in reversed(swapped):
+            exchange(live/name, stage/name)
+        print("线上检查未通过，已恢复上一版", file=sys.stderr)
+        raise
+    if previous.exists():
+        exchange(stage, previous)
+    else:
+        stage.rename(previous)
+
+
+def interrupted(*_):
+    raise SystemExit("SSH 中断")
+
+
+def main(live, digest, date):
+    signal.signal(signal.SIGHUP, interrupted)
+    signal.signal(signal.SIGTERM, interrupted)
+    with (live / ".aidaily-release.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        # Stage on the same filesystem. Only delete this run's own temporary files.
+        temp = Path(tempfile.mkdtemp(prefix=".aidaily-stage-", dir=live))
+        archive = temp / "upload.tar.gz"
+        stage = temp / "site"
+        stage.mkdir()
+        with archive.open("wb") as output:
+            shutil.copyfileobj(sys.stdin.buffer, output)
+        if hashlib.sha256(archive.read_bytes()).hexdigest() != digest:
+            shutil.rmtree(temp)
+            raise ValueError("上传包校验失败")
+        inode = (live/"data").stat().st_ino
+        try:
+            subprocess.run(["tar", "-xzf", archive, "-C", stage], check=True)
+            publish(live, stage, date, digest)
+        except BaseException:
+            # If rollback itself failed the old website may still be in stage.
+            if (live/"data").stat().st_ino == inode:
+                shutil.rmtree(temp)
+            raise
+        else:
+            shutil.rmtree(temp)
+
+
+if __name__ == "__main__":
+    main(Path("/var/www/aidaily"), *sys.argv[1:])

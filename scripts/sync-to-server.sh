@@ -10,7 +10,6 @@ PROJECT_DIR="/Users/macmini/projects/skills/ai-daily"
 DIST_DIR="$PROJECT_DIR/dist"
 SUBDOMAIN="aidaily"
 FQDN="${SUBDOMAIN}.zhang.sarl"
-REMOTE_DIR="/var/www/${SUBDOMAIN}"
 ENV_FILE="$HOME/.config/cloudflare/zhang-sarl.env"
 
 cd "$PROJECT_DIR"
@@ -52,23 +51,20 @@ SSH_BASE_OPTS=(
   -o ServerAliveCountMax=3
 )
 
-upload_once() {
-  local use_proxy=0
-  if ssh "${SSH_BASE_OPTS[@]}" "${SSH_USER}@${SERVER_IP}" "true" 2>/dev/null; then
-    use_proxy=0
-  else
-    use_proxy=1
-    ssh "${SSH_BASE_OPTS[@]}" -o "ProxyCommand=nc -X connect -x ${SSH_PROXY} %h %p" "${SSH_USER}@${SERVER_IP}" "true"
-  fi
+ARCHIVE=$(mktemp)
+trap 'rm -f "$ARCHIVE"' EXIT
+COPYFILE_DISABLE=1 tar --no-xattrs -czf "$ARCHIVE" -C "$DIST_DIR" .
+DIGEST=$(shasum -a 256 "$ARCHIVE" | awk '{print $1}')
+REMOTE_CODE=$(base64 < "$PROJECT_DIR/scripts/deploy_release.py" | tr -d '\n')
+RELEASE_DATE=$(date +%Y-%m-%d)
 
-  if [ "$use_proxy" -eq 1 ]; then
-    COPYFILE_DISABLE=1 tar --no-xattrs -czf - -C "$DIST_DIR" . |
-      ssh "${SSH_BASE_OPTS[@]}" -o "ProxyCommand=nc -X connect -x ${SSH_PROXY} %h %p" "${SSH_USER}@${SERVER_IP}" \
-        "rm -rf '${REMOTE_DIR:?}'/* && tar -xzf - -C '${REMOTE_DIR}' && rm -f '${REMOTE_DIR}'/._*"
+upload_once() {
+  local host="${SSH_USER}@${SERVER_IP}"
+  local target="python3 -c \"import base64;exec(base64.b64decode('$REMOTE_CODE'))\" '$DIGEST' '$RELEASE_DATE'"
+  if ssh "${SSH_BASE_OPTS[@]}" "$host" "true" 2>/dev/null; then
+    ssh "${SSH_BASE_OPTS[@]}" "$host" "$target" < "$ARCHIVE"
   else
-    COPYFILE_DISABLE=1 tar --no-xattrs -czf - -C "$DIST_DIR" . |
-      ssh "${SSH_BASE_OPTS[@]}" "${SSH_USER}@${SERVER_IP}" \
-        "rm -rf '${REMOTE_DIR:?}'/* && tar -xzf - -C '${REMOTE_DIR}' && rm -f '${REMOTE_DIR}'/._*"
+    ssh "${SSH_BASE_OPTS[@]}" -o "ProxyCommand=nc -X connect -x ${SSH_PROXY} %h %p" "$host" "$target" < "$ARCHIVE"
   fi
 }
 
@@ -83,7 +79,6 @@ for _attempt in 1 2; do
 done
 
 if [ "$DEPLOY_OK" -eq 1 ]; then
-  curl --noproxy '*' -fsSI "https://${FQDN}/" | head -n 5 || true
   echo "Deployed AI日报 site: https://${FQDN}/"
 else
   echo "ERROR: aidaily.zhang.sarl 部署最终失败" >&2

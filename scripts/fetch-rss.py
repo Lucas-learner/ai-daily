@@ -2,7 +2,7 @@
 """抓取高信噪比固定源（RSS + Hugging Face Daily Papers）并做零 Token 降噪，输出 JSONL 候选池。
 
 用法：
-  python3 scripts/fetch-rss.py [--hours N] [--feeds PATH] [--all] [--no-dedup]
+  python3 scripts/fetch-rss.py [--day YYYY-MM-DD | --hours N | --all] [--feeds PATH] [--no-dedup]
 
 特性（全部在 Python 侧零 LLM Token 完成）：
 1. 并发抓取 rss-feeds.txt 中的 20 个固定 RSS/Atom 源（先绕代理直连，失败自动降级代理）
@@ -11,16 +11,17 @@
 4. 前置去重：自动剔除 aggregator-blacklist.txt 聚合站，以及最近 30 天 data/items/ 已入库 URL
 5. 单源每日上限：避免泛科技源刷屏污染 LLM 上下文（general<=12，ai<=15）
 
-输出：stdout 每行一条 JSON：{"title","url","source","publishedAt","kind"}
+输出：stdout 每行一条 JSON：{"title","url","source","publishedAt","kind","summary"}
 """
 
 from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 import email.utils
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -151,7 +152,18 @@ def text_of(el) -> str:
 
 
 def parse_feed(data: bytes) -> list[tuple[str, str, str, str]]:
-    root = ET.fromstring(data)
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError:
+        # 部分订阅源混入 XML 非法控制符或未转义的查询参数。保留 CDATA 原文。
+        data = re.sub(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", b"", data)
+        data = re.sub(
+            rb"<!\[CDATA\[.*?\]\]>|&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[\da-fA-F]+;)",
+            lambda m: b"&amp;" if m[0] == b"&" else m[0], data, flags=re.S
+        )
+        root = ET.fromstring(data)
+    if root.tag not in ("rss", f"{ATOM_NS}feed", "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF"):
+        raise ValueError("响应不是 RSS/Atom 文档")
     items: list[tuple[str, str, str, str]] = []
 
     if root.tag == f"{ATOM_NS}feed":
@@ -167,32 +179,37 @@ def parse_feed(data: bytes) -> list[tuple[str, str, str, str]]:
             )
             items.append((title, link, date, text_of(entry.find(f"{ATOM_NS}summary"))))
     else:
-        for item in root.iter("item"):
-            title = text_of(item.find("title"))
-            link = text_of(item.find("link"))
-            date = text_of(item.find("pubDate")) or text_of(
+        for item in root.findall(".//{*}item"):
+            title = text_of(item.find("{*}title"))
+            link = text_of(item.find("{*}link"))
+            date = text_of(item.find("{*}pubDate")) or text_of(
                 item.find("{http://purl.org/dc/elements/1.1/}date")
             )
-            items.append((title, link, date, text_of(item.find("description"))))
+            items.append((title, link, date, text_of(item.find("{*}description"))))
     return items
 
 
+def in_window(dt, cutoff, end):
+    if cutoff is None and end is None:
+        return True
+    return dt is not None and (cutoff is None or dt >= cutoff) and (end is None or dt < end)
+
+
 def fetch_one_rss(
-    name: str, url: str, mode: str, cutoff: datetime | None
+    name: str, url: str, mode: str, cutoff: datetime | None, end: datetime | None = None
 ) -> tuple[str, list[dict], str | None]:
     try:
         entries = parse_feed(fetch_bytes(url))
     except Exception as e:
         return name, [], str(e)
 
-    cap = CAP_GENERAL if mode == "general" else CAP_AI
     out: list[dict] = []
     filtered_noise = 0
     for title, link, date_raw, summary in entries:
         if not title or not link:
             continue
         dt = parse_date(date_raw)
-        if cutoff and dt and dt < cutoff:
+        if not in_window(dt, cutoff, end):
             continue
         if mode == "general" and not AI_KEYWORD_RE.search(title):
             filtered_noise += 1
@@ -207,21 +224,21 @@ def fetch_one_rss(
                 "summary": re.sub(r"<[^>]+>", " ", summary).strip()[:900],
             }
         )
-        if len(out) >= cap:
-            break
     note = f"过滤非AI {filtered_noise} 条" if filtered_noise else ""
     return name, out, note or None
 
 
-def fetch_hf_papers() -> tuple[str, list[dict], str | None]:
+def fetch_hf_papers(cutoff=None, end=None, day=None) -> tuple[str, list[dict], str | None]:
     """拉取 Hugging Face Daily Papers API，按社区 upvotes 取 Top N 论文。"""
     try:
-        data = json.loads(fetch_bytes(HF_PAPERS_URL))
+        # 北京时间 08:00 恰为 UTC 零点，日报窗口对应完整的前一 UTC 日。
+        url = HF_PAPERS_URL + (f"?date={cutoff.date()}" if day else "")
+        data = json.loads(fetch_bytes(url))
     except Exception as e:
-        return "Hugging Face Daily Papers", [], str(e)
+        return "Hugging Face Papers", [], str(e)
 
     if not isinstance(data, list):
-        return "Hugging Face Daily Papers", [], "unexpected JSON format"
+        return "Hugging Face Papers", [], "unexpected JSON format"
 
     ranked = []
     for item in data:
@@ -232,32 +249,64 @@ def fetch_hf_papers() -> tuple[str, list[dict], str | None]:
             continue
         upvotes = int(paper.get("upvotes") or 0)
         pub = item.get("publishedAt") or paper.get("publishedAt")
-        ranked.append((upvotes, title, f"https://huggingface.co/papers/{pid}", pub, paper.get("summary") or ""))
+        dt = parse_date(pub)
+        if not in_window(dt, cutoff, end):
+            continue
+        ranked.append((upvotes, title, f"https://huggingface.co/papers/{pid}",
+                       dt.isoformat() if dt else None, paper.get("summary") or ""))
 
     ranked.sort(key=lambda x: x[0], reverse=True)
     out = [
         {
-            "title": f"[Paper · {up}↑] {re.sub(r'\\s+', ' ', title)}",
+            "title": f"[Paper · {up}↑] {' '.join(title.split())}",
             "url": url,
             "source": "Hugging Face Papers",
             "publishedAt": pub,
             "kind": "paper",
             "summary": summary[:900],
         }
-        for up, title, url, pub, summary in ranked[:HF_PAPERS_TOP_N]
+        for up, title, url, pub, summary in ranked
     ]
     return "Hugging Face Papers", out, None
 
 
+def update_health(counts):
+    path = Path(os.environ.get("AI_DAILY_RSS_HEALTH", PROJECT_DIR / "logs/rss-health.json"))
+    try:
+        previous = json.loads(path.read_text())
+    except (OSError, ValueError):
+        previous = {}
+    state = {}
+    for name, count in counts.items():
+        failed = previous.get(name, {}).get("failures", 0) + 1 if count is None else 0
+        state[name] = {"failures": failed, "kept": count, "checked": datetime.now(timezone.utc).isoformat()}
+        if failed >= 2:
+            print(f"WARN: {name} 连续 {failed} 次采集失败，请检查订阅源", file=sys.stderr)
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temp = path.with_suffix(f".{os.getpid()}.tmp")
+        temp.write_text(json.dumps(state, ensure_ascii=False, indent=2))
+        temp.replace(path)
+    except OSError as error:
+        print(f"WARN: 无法保存采集健康记录 {error}", file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--hours", type=float, default=25)
+    window = ap.add_mutually_exclusive_group()
+    window.add_argument("--hours", type=float, default=25)
+    window.add_argument("--day", type=date.fromisoformat, help="日报日期，前日 08:00 至当日 08:00（北京时间）")
     ap.add_argument("--feeds", default=str(DEFAULT_FEEDS))
-    ap.add_argument("--all", action="store_true", help="不按时间过滤")
+    window.add_argument("--all", action="store_true", help="不按时间过滤")
     ap.add_argument("--no-dedup", action="store_true", help="跳过近 30 天历史 URL 去重")
     args = ap.parse_args()
 
-    cutoff = None if args.all else datetime.now(timezone.utc) - timedelta(hours=args.hours)
+    if args.day:
+        end = datetime.combine(args.day, datetime.min.time(), timezone.utc)
+        cutoff = end - timedelta(days=1)
+    else:
+        end = None if args.all else datetime.now(timezone.utc)
+        cutoff = end - timedelta(hours=args.hours) if end else None
     blacklist = load_blacklist()
     recent_urls = set() if args.no_dedup else load_recent_urls(30)
     feeds = load_feeds(Path(args.feeds))
@@ -265,14 +314,17 @@ def main():
     results: list[tuple[str, list[dict], str | None, bool]] = []
     with ThreadPoolExecutor(max_workers=8) as pool:
         futs = {
-            pool.submit(fetch_one_rss, name, url, mode, cutoff): (name, False)
+            pool.submit(fetch_one_rss, name, url, mode, cutoff, end): (name, False)
             for name, url, mode in feeds
         }
-        futs[pool.submit(fetch_hf_papers)] = ("Hugging Face Papers", True)
+        futs[pool.submit(fetch_hf_papers, cutoff, end, args.day)] = ("Hugging Face Papers", True)
 
         for fut in as_completed(futs):
             label, is_paper = futs[fut]
-            name, items, info = fut.result()
+            try:
+                name, items, info = fut.result()
+            except Exception as exc:
+                name, items, info = label, [], str(exc)
             results.append((name, items, info, is_paper))
 
     # 保持稳定输出顺序：先按 feeds 顺序，最后输出论文
@@ -282,12 +334,20 @@ def main():
     seen = set(recent_urls)
     total = 0
     dedup_skipped = 0
-    for name, items, info, _ in results:
+    caps = {name: CAP_GENERAL if mode == "general" else CAP_AI for name, _, mode in feeds}
+    counts = {}
+    for name, items, info, paper in results:
         if not items and info and not info.startswith("过滤"):
+            counts[name] = None
             print(f"WARN: {name} 抓取失败: {info}", file=sys.stderr)
             continue
         kept = 0
+        cap = HF_PAPERS_TOP_N if paper else caps[name]
         for row in items:
+            if kept >= cap:
+                break
+            if not re.fullmatch(r"https?://[^\s<>]+", row["url"]):
+                continue
             norm = normalize_url(row["url"])
             if norm in seen or is_blacklisted(row["url"], blacklist):
                 dedup_skipped += 1
@@ -296,10 +356,15 @@ def main():
             kept += 1
             total += 1
             print(json.dumps(row, ensure_ascii=False))
+        counts[name] = kept
         extra = f"（{info}）" if info and info.startswith("过滤") else ""
         print(f"OK: {name} 候选 {kept} 条{extra}", file=sys.stderr)
 
+    if Path(args.feeds).resolve() == DEFAULT_FEEDS:
+        update_health(counts)
     print(f"共 {total} 条候选（前置去重跳过 {dedup_skipped} 条）", file=sys.stderr)
+    if not any(value is not None for value in counts.values()):
+        sys.exit("全部订阅源采集失败")
 
 
 if __name__ == "__main__":

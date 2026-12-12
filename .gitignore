@@ -19,3 +19,6 @@ logs/*.log
 tmp/
 *.tmp
 .ai-daily-cron.lock
+
+logs/rss-health.json
+.daily-pending/

@@ -4,7 +4,8 @@ set -euo pipefail
 # AI日报系统级 cron 入口
 # 用法：由 crontab 每天调用一次
 
-PROJECT_DIR="/Users/macmini/projects/skills/ai-daily"
+export TZ=Asia/Shanghai
+PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 KIMI_BIN="/Users/macmini/.kimi-code/bin/kimi"
 LOG_DIR="$PROJECT_DIR/logs"
 DATE="$(date +%Y-%m-%d)"
@@ -27,7 +28,10 @@ NOTIFY_TO="${NOTIFY_TO:-}"
 NOTIFY_ON_SUCCESS="${NOTIFY_ON_SUCCESS:-0}"
 FALLBACK_AGENT_BIN="${FALLBACK_AGENT_BIN:-}"
 FALLBACK_AGENT_ARGS="${FALLBACK_AGENT_ARGS:-run --standalone --auto --model deepseek/deepseek-flash}"
-if [ -n "${DEEPSEEK_API_KEY:-}" ]; then export DEEPSEEK_API_KEY; fi
+export DEEPSEEK_MODEL="${DEEPSEEK_MODEL:-deepseek-flash}"
+# 仅将本地配置的密钥传给备用编辑器
+export -n DEEPSEEK_API_KEY
+stage() { python3 "$PROJECT_DIR/scripts/daily_stage.py" "$@"; }
 
 # 通知：始终写日志；配置了 NOTIFY_TO 时同时发 iMessage
 # 发送走本机共享通道 macos-notify（~/projects/tools/macos-notify/send-imessage.sh）
@@ -63,7 +67,7 @@ notify() {
 # 防止 cron 任务重叠执行（如果前一天任务未结束，跳过当天）
 exec 9>>"$LOCK_FILE"
 if ! guard lock; then
-  echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARN: 检测到锁文件 $LOCK_FILE，跳过本次执行" >> "$LOG_FILE"
+  echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARN: 检测到锁文件 ${LOCK_FILE}，跳过本次执行" >> "$LOG_FILE"
   notify "⚠️ AI日报 $DATE 跳过：无法取得运行锁（可能昨日任务未正常结束）"
   exit 0
 fi
@@ -79,61 +83,105 @@ fi
     notify "⚠️ AI日报：昨日（${YESTERDAY}）未执行任务（无日志，可能机器休眠）。今日任务继续。"
   fi
 
+  if [ "$(date +%u)" = 1 ]; then
+    stage audit > "logs/audit-$DATE.log" || echo "历史问题清单见 logs/audit-$DATE.log"
+  fi
   # 过期文件清理：tmp/ 日报草稿保留 30 天，运行日志保留 60 天
   find "$PROJECT_DIR/tmp" -type f -mtime +30 -delete 2>/dev/null || true
+  find "$PROJECT_DIR/tmp" -depth -type d -empty -mtime +30 -delete 2>/dev/null || true
+  find "$LOG_DIR" -name "audit-*.log" -mtime +60 -delete 2>/dev/null || true
   find "$LOG_DIR" -name "ai-daily-*.log" -mtime +60 -delete 2>/dev/null || true
 
-  # 上月归档兜底：上月报告存在但缺月度总结时，要求 kimi 先补归档再写今日日报
-  # （防止每月 1 日任务失败导致归档长期缺失，如 2026-07 拖到 9 月才手动补）
-  LAST_MONTH="$(date -v-1m +%Y-%m)"
-  PROMPT="执行ai日报任务"
-  if [ -f "$PROJECT_DIR/reports/$LAST_MONTH.md" ] && ! grep -q "# ${LAST_MONTH} 月度总结" "$PROJECT_DIR/reports/$LAST_MONTH.md"; then
-    echo "[$(date '+%Y-%m-%d %H:%M:%S')] 检测到上月（$LAST_MONTH）未归档，将在 prompt 中要求先补归档"
-    PROMPT="执行ai日报任务。注意：检测到上月（${LAST_MONTH}）尚未归档（reports/${LAST_MONTH}.md 缺少月度总结）。请先按 AGENTS.md 流程补做上月归档（用 scripts/query-items.sh --month ${LAST_MONTH} --stats 出数撰写月度总结，再用 scripts/archive-month.sh ${LAST_MONTH} 归档），然后再生成今日日报。"
+  stage recover || { notify "❌ AI日报 $DATE 上次提交恢复失败，请核对 .daily-pending"; exit 1; }
+  LAST_MONTH="$(date -v1d -v-1m +%Y-%m)"
+  ARCHIVE=0
+  if [ -f "reports/$LAST_MONTH.md" ] && ! grep -q "^# $LAST_MONTH 月度总结" "reports/$LAST_MONTH.md"; then
+    ARCHIVE=1
+  fi
+  PROMPT="执行ai日报任务。日期 ${DATE}。只在当前临时工作目录操作，使用相对路径。已完成 RSS 采集，优先读取 tmp/pool.jsonl，不重复采集。只生成日报、结构化数据和追踪文件，检查持续关注。不提交、不同步、不通知。"
+  if [ "$ARCHIVE" = 1 ]; then
+    PROMPT="$PROMPT 请先按 AGENTS.md 用 query-items.sh 和 archive-month.sh 归档 ${LAST_MONTH}。"
   fi
 
-  # -p: 非交互式单条 prompt，cron 环境下可直接执行
-  # -m: 本任务固定使用 kimi-for-coding，与全局 default_model 解耦
-  # KIMI_MODEL_THINKING_EFFORT=low: 仅本进程强制低思考强度（省配额），不影响全局配置
-  # 失败重试：网络/OAuth 瞬时故障常见（2026-08 曾因此连挂 14 天），最多 3 次、间隔 20 分钟；
-  # 配额耗尽（usage limit）重试无意义，直接判失败
-  RC=0
+  # 所有模型均在独立副本写稿。只允许通过校验的副本更新生产数据。
+  attempt() {
+    local mode="$1" work rc=0
+    work=$(stage prepare "$DATE") || return 65
+    if [ -s "$POOL" ]; then
+      cp "$POOL" "$work/tmp/pool.jsonl" || return 65
+    fi
+    (
+      cd "$work" || exit 65
+      case "$mode" in
+        kimi) KIMI_MODEL_THINKING_EFFORT=low guard kimi 1200 "$KIMI_BIN" -p "$PROMPT" -m "kimi-code/kimi-for-coding" ;;
+        custom) guard run 1200 "$FALLBACK_AGENT_BIN" "${FALLBACK_AGENT_ARGV[@]}" "$PROMPT" ;;
+        deepseek)
+          export DEEPSEEK_API_KEY DEEPSEEK_LOW_CNY
+          if [ -s tmp/pool.jsonl ]; then export AI_DAILY_POOL="$work/tmp/pool.jsonl"; fi
+          if [ "$ARCHIVE" = 1 ]; then
+            guard run 240 python3 scripts/daily_stage.py archive "$LAST_MONTH" || exit 65
+          fi
+          guard run 720 python3 scripts/deepseek_daily.py "$DATE" ;;
+      esac
+    ) || rc=$?
+    if [ "$mode" = deepseek ] && [ -f "$work/tmp/low-balance" ]; then
+      notify "⚠️ DeepSeek 余额低于 ${DEEPSEEK_LOW_CNY:-10} 元，请及时补充额度"
+    fi
+    if [ "$rc" != 0 ]; then return "$rc"; fi
+    stage promote "$DATE" "$work" || return 65
+  }
+
   if [ "${1:-}" = "--publish-only" ]; then
     valid || { notify "❌ AI日报 $DATE 发布前校验失败"; exit 1; }
+  elif valid 2>/dev/null; then
+    echo "当日报已通过校验，跳过重复写稿"
   else
+    mkdir -p tmp
+    POOL="$PROJECT_DIR/tmp/pool-$DATE.jsonl"
+    if [ ! -s "$POOL" ]; then
+      if guard run 150 python3 scripts/fetch-rss.py --day "$DATE" > "$POOL.tmp"; then
+        mv "$POOL.tmp" "$POOL"
+      fi
+    fi
+    if [ ! -s "$POOL" ]; then
+      PROMPT="执行ai日报任务。日期 ${DATE}。RSS 预采集失败，请自行采集。仅在当前临时目录按项目规则完成归档和写稿，不提交、同步、通知。"
+    fi
+    RC=0
     for ATTEMPT in 1 2 3; do
-      KIMI_MODEL_THINKING_EFFORT=low guard kimi 1200 "$KIMI_BIN" -p "$PROMPT" -m "kimi-code/kimi-for-coding" 2>&1 && RC=0 || RC=$?
-      if [ "$RC" -eq 0 ]; then
-        valid && break
-        RC=65
-      fi
-      echo "[$(date '+%Y-%m-%d %H:%M:%S')] ERROR: kimi 日报任务第 ${ATTEMPT}/3 次执行失败，退出码 $RC"
-      if [ "$RC" = 78 ]; then
-        echo "[$(date '+%Y-%m-%d %H:%M:%S')] 检测到配额耗尽（usage limit），重试无意义，直接判失败"
-        break
-      fi
-      if [ "$ATTEMPT" -lt 3 ]; then
-        echo "[$(date '+%Y-%m-%d %H:%M:%S')] 20 分钟后重试（第 $((ATTEMPT+1))/3 次）..."
-        sleep 1200
-      fi
+      attempt kimi && RC=0 || RC=$?
+      if [ "$RC" = 0 ]; then break; fi
+      echo "Kimi 第 $ATTEMPT 次失败，退出码 $RC"
+      case "$RC" in
+        78|124|65|127) break ;;
+      esac
+      if [ "$ATTEMPT" -lt 3 ]; then sleep $((30 * ATTEMPT)); fi
     done
-    if [ "$RC" -ne 0 ]; then
+    if [ "$RC" != 0 ]; then
       PRIMARY_RC="$RC"
+      if [ -e .daily-pending/manifest.json ]; then
+        notify "❌ AI日报 $DATE 提交中断，保留待恢复数据"
+        exit 1
+      fi
       if [ -z "$FALLBACK_AGENT_BIN" ]; then
-        echo "主 CLI 失败，直接调用 DeepSeek API"
-        guard run 720 python3 scripts/deepseek_daily.py "$DATE" && RC=0 || RC=$?
+        echo "主 CLI 失败，切换到 $DEEPSEEK_MODEL"
+        attempt deepseek && RC=0 || RC=$?
       else
         read -r -a FALLBACK_AGENT_ARGV <<< "$FALLBACK_AGENT_ARGS"
-        guard run 1200 "$FALLBACK_AGENT_BIN" "${FALLBACK_AGENT_ARGV[@]}" "$PROMPT" && RC=0 || RC=$?
+        attempt custom && RC=0 || RC=$?
       fi
-      if [ "$RC" -ne 0 ] || ! valid; then
-        notify "❌ AI日报 $DATE 主备失败或产物不完整（$PRIMARY_RC/$RC）。$(tail -n 2 "$LOG_FILE" | cut -c1-160)"
+      if [ "$RC" != 0 ]; then
+        notify "❌ AI日报 $DATE 主备失败或产物不完整（$PRIMARY_RC/${RC}）。$(tail -n 2 "$LOG_FILE" | cut -c1-160)"
         exit 1
       fi
     fi
   fi
 
-  guard run 180 scripts/sync-to-icloud.sh "$YEAR_MONTH" || notify "⚠️ AI日报 $DATE iCloud 同步失败"
+  valid || { notify "❌ AI日报 $DATE 发布前校验失败"; exit 1; }
+  PARTIAL=0
+  if [ "$ARCHIVE" = 1 ] && grep -q "^# $LAST_MONTH 月度总结" "reports/$LAST_MONTH.md"; then
+    guard run 180 scripts/sync-to-icloud.sh "$LAST_MONTH" || { PARTIAL=1; notify "⚠️ AI日报 $LAST_MONTH 归档同步失败"; }
+  fi
+  guard run 180 scripts/sync-to-icloud.sh "$YEAR_MONTH" || { PARTIAL=1; notify "⚠️ AI日报 $DATE iCloud 同步失败"; }
   PUBLISHED=1
   # 部署新版静态站点到 https://aidaily.zhang.sarl/
   guard run 300 "$PROJECT_DIR/scripts/sync-to-server.sh" 2>&1 || {
@@ -147,12 +195,13 @@ fi
   guard run 300 "$PROJECT_DIR/scripts/sync-to-github.sh" "$YEAR_MONTH" 2>&1 || {
     rc=$?
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARN: GitHub 同步退出码 $rc"
+    PARTIAL=1
     notify "⚠️ AI日报 ${DATE}：日报已生成，但 GitHub 同步失败（退出码 ${rc}）"
   }
 
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] 系统 cron AI 日报任务完成"
 
-  [ "$PUBLISHED" = 1 ] || exit 1
+  [ "$PUBLISHED" = 1 ] && [ "$PARTIAL" = 0 ] || exit 1
   # 以结构化记录计数，包含没有独立来源行的其他要闻。
   COUNT=$(python3 -c 'import json,sys; print(sum(json.loads(line)["selected"] for line in open(sys.argv[1])))' "data/items/$DATE.jsonl")
   # 提取最新有效日期区块（跳过空区块）头条小节的前 2 条标题（兼容三种格式："🔥 **标题**" emoji 前缀行 / "**标题**" 独立加粗行 / "- **标题**" 列表行；小节标题兼容旧 Breaking 与新 头条）

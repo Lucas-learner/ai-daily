@@ -85,6 +85,8 @@ def main():
                 continue
             local_path = os.path.join(root, name)
             rel_path = os.path.relpath(local_path, docs_dir)
+            if rel_path not in {"index.html", "404.html", ".nojekyll"} or os.path.islink(local_path):
+                continue
             repo_path = f"docs/{rel_path}"
             files_to_push.append((repo_path, local_path))
 

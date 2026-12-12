@@ -29,23 +29,32 @@ export GITHUB_API_KEY
 
 YEAR_MONTH="${1:-$(date +%Y-%m)}"
 
-# 1. 更新 docs/ 迁移提示页（独立站点已迁至 https://aidaily.zhang.sarl/）
-.venv/bin/python3 "$PROJECT_DIR/scripts/update-github-pages.py"
-
-# 1.5 提交源文件变更（reports/ memory/ data/），避免源数据滞留本地
-# 注：backups/、dist/、reports/*.html 在 .gitignore 中，勿加入此列表（git add 忽略路径会报错中断）
-if [ -n "$(git status --porcelain -- reports/ memory/ data/)" ]; then
-  git add reports/ memory/ data/
-  git commit -m "daily: $(date +%Y-%m-%d) AI日报源文件（reports/memory/data）"
+# 只提交生成的日报资料。保留其他文件的暂存状态，资料有手工暂存时停止。
+sources=('reports/????-??.md' 'reports/????-??-summary.md' memory/ai-news-tracker.md
+         'data/items/????-??-??.jsonl' data/ongoing-highlights.json)
+pages=(docs/index.html docs/404.html docs/.nojekyll)
+if [ "$(git symbolic-ref --short HEAD)" != main ] ||
+   ! git diff --cached --quiet -- "${sources[@]}" "${pages[@]}"; then
+  echo "ERROR: 当前分支不是 main，或日报资料已手工暂存，跳过自动提交" >&2
+  exit 1
 fi
 
-# 2. 提交 docs/ 及脚本变更（如果有）
-if [ -n "$(git status --porcelain -- docs/ README.md AGENTS.md .gitignore scripts/)" ]; then
-  git add docs/ README.md AGENTS.md .gitignore scripts/sync-to-github.sh scripts/sync-to-server.sh scripts/build-site.py scripts/site_template.py scripts/fetch-rss.py scripts/rss-feeds.txt scripts/update-github-pages.py scripts/update-icloud-index.py scripts/ongoing_highlights.py scripts/page_style.py scripts/generate-daily-summary.sh scripts/cron-run.sh scripts/deepseek_daily.py scripts/daily_guard.py scripts/config.example.sh 2>/dev/null || git add docs/
-  if ! git diff --cached --quiet; then
-    git commit -m "chore: sync daily reports and site scripts ($YEAR_MONTH)"
+commit_generated() {
+  local message=$1
+  shift
+  local paths=() file
+  while IFS= read -r -d '' file; do
+    paths+=("$file")
+  done < <(git ls-files --modified --others --exclude-standard -z -- "$@")
+  if [ "${#paths[@]}" -gt 0 ]; then
+    git add -- "${paths[@]}"
+    git commit --only -m "$message" -- "${paths[@]}"
   fi
-fi
+}
+
+.venv/bin/python3 "$PROJECT_DIR/scripts/update-github-pages.py"
+commit_generated "daily: $(date +%Y-%m-%d) AI日报源文件" "${sources[@]}"
+commit_generated "chore: sync migration pages ($YEAR_MONTH)" "${pages[@]}"
 
 # 3. push 到 GitHub（使用 token 避免交互式密码输入）
 # 网络抖动（SSL_ERROR_SYSCALL 等）常见且多为瞬时，带间隔重试后再走 API 兜底
@@ -82,8 +91,8 @@ if [ "$PUSH_OK" -eq 0 ]; then
        .venv/bin/python3 "$PROJECT_DIR/scripts/github-api-push.py"; then
       echo "INFO: GitHub Pages docs/ 已通过 API 更新" >&2
       # 尝试同步远程变更到本地，避免下次 push 冲突
-      if github_git fetch "$REPO_URL" main; then
-        git rebase FETCH_HEAD || git rebase --abort || true
+      if git diff --quiet && git diff --cached --quiet && github_git fetch "$REPO_URL" main; then
+        git rebase FETCH_HEAD || { git rebase --abort; exit 1; }
       fi
       # 再次尝试 git push（网络可能已恢复）
       if try_push; then

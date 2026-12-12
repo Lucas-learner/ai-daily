@@ -14,7 +14,7 @@ def quota(root, started, prompt):
         if file.stat().st_mtime < started:
             continue
         data = file.read_text(errors="replace")
-        if prompt not in data:
+        if prompt not in data and json.dumps(prompt,ensure_ascii=False)[1:-1] not in data:
             continue
         for line in data.splitlines():
             try:
@@ -57,15 +57,12 @@ if __name__=="__main__":
             sys.exit(75)
         sys.exit(0)
     if mode=="check":
-        day=args[0]
-        report=Path(f"reports/{day[:7]}.md").read_text()
-        if report.count(f"## 【{day}】") != 1:
-            sys.exit(1)
-        block=report.split(f"## 【{day}】")[1].split("\n## 【")[0]
-        entries=Path(f"data/items/{day}.jsonl").read_text().splitlines()
-        selected=[json.loads(s) for s in entries if json.loads(s)["selected"]]
-        ok=selected and all(s in block for s in ("### 🔥 头条","### 💡 今日洞察")) and all(a["url"] in block for a in selected)
-        sys.exit(0 if ok and f"## {day}" in Path("memory/ai-news-tracker.md").read_text() else 1)
+        from daily_stage import check
+        try:
+            check(Path.cwd(), args[0])
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            sys.exit(str(exc))
+        sys.exit(0)
     start=time.time()
     rc=run(int(args[0]),args[1:])
     if rc and mode=="kimi":

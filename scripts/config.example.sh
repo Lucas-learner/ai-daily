@@ -10,6 +10,8 @@ NOTIFY_TO=""
 # 成功时是否也发送一行简报：1 发送 / 0 不发送
 NOTIFY_ON_SUCCESS=0
 
+DEEPSEEK_MODEL="deepseek-flash"
+DEEPSEEK_LOW_CNY=10  # 仅在备用调用时查询余额，设 0 关闭
 # 默认直连 DeepSeek API，从 OpenCode 仅读取已保存的 DeepSeek 密钥。
 # 如需完全脱离 OpenCode，可在本机 config.sh 设置 DEEPSEEK_API_KEY。
 # 自定义备用 CLI 时同时设置以下两项（prompt 追加在末尾）。

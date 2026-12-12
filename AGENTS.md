@@ -20,7 +20,7 @@
 12. **通知配置**：`scripts/config.sh`（已 gitignore，含 iMessage 接收人 `NOTIFY_TO`；模板见 `scripts/config.example.sh`）；iMessage 发送走本机共享通道 `~/projects/tools/macos-notify/send-imessage.sh`，项目内不再保留发送脚本
 13. **本地检索**：`scripts/query-items.sh --q 关键词 [--days N | --month YYYY-MM] [--category 五类之一] [--all] [--stats]`
 14. **RSS 固定源采集**：`scripts/fetch-rss.py`（源清单 `scripts/rss-feeds.txt`，增删来源只改清单；聚合站黑名单 `scripts/aggregator-blacklist.txt`）
-15. **备用流程**：scripts/deepseek_daily.py 使用 RSS 和论文摘要直连 DeepSeek V4 Pro 写稿和复审，不运行 OpenCode agent。优先使用 DEEPSEEK_API_KEY，否则从 OpenCode 本机认证读取。可在 scripts/config.sh 用 FALLBACK_AGENT_BIN 和 FALLBACK_AGENT_ARGS 指定其他 CLI。
+15. **备用流程**：scripts/deepseek_daily.py 使用 RSS 和论文摘要直连 DeepSeek Flash（DEEPSEEK_MODEL 可配）写稿，只有校验失败才修复一次，不运行 OpenCode agent。优先使用 DEEPSEEK_API_KEY，否则从 OpenCode 本机认证读取。可在 scripts/config.sh 用 FALLBACK_AGENT_BIN 和 FALLBACK_AGENT_ARGS 指定其他 CLI。
 16. **跨日持续关注**：`data/ongoing-highlights.json` 存储首页展示的事件线；`scripts/ongoing_highlights.py` 在 GitHub Pages 与 iCloud 首页渲染时自动筛除超过 7 天未更新的事件，最多显示 4 条。
 
 ## 执行原则
@@ -37,11 +37,14 @@
 - 失败必通知：`cron-run.sh` 在 kimi 失败、GitHub 同步失败、昨日缺席、锁文件残留时会发 iMessage 告警（需配置 `scripts/config.sh` 的 `NOTIFY_TO`）；不要删除这些告警调用。
 - Kimi 普通失败重试 3 次，确认额度耗尽立即切换备用。单次 CLI 上限 20 分钟，直连备用上限 12 分钟。运行锁由系统自动释放，锁文件可长期存在。补发布用 scripts/cron-run.sh --publish-only。
 
+- cron 在独立副本内运行各模型，禁止跨目录修改原项目。由 daily_stage.py 校验历史、恢复中断提交，再由 cron 统一同步。不要手动清除 .daily-pending。运行 `python3 scripts/daily_stage.py audit` 可列出历史缺项，发现问题时退出码为 1。离线回归用 `python3 -m unittest discover -s scripts`。
+- 站点发布在站点目录内依次交换完整 data 目录和首页，验证公网内容，失败则回滚，上一版位于 .aidaily-previous。Git 自动同步仅提交日报资料及迁移页，代码需单独提交。
+
 ## 配额控制（199 套餐）
 
 订阅额度有限（单次任务实测曾吃掉 5h 窗口的 40%），采集与写作必须按以下约束执行，目标单次任务 ≤ 20% 窗口配额：
 
-- **混合采集（先 RSS+论文 API 后搜索）**：主 agent 先跑 `python3 scripts/fetch-rss.py --hours 25 > /tmp/ai-daily-rss-$(date +%Y%m%d).jsonl` 生成高信噪比候选池（20 个固定 RSS 源 + Hugging Face Daily Papers 当日高赞 Top 8 论文，Python 侧已完成泛科技源 AI 关键词过滤、单源上限与近 30 天历史 URL 前置去重），再派子 agent；子 agent 优先用 Read/Grep 从候选池挑选本方向条目（不耗搜索预算），搜索仅补充候选池未覆盖的重大突发、财经/政策与一手报道。
+- **混合采集（先 RSS+论文 API 后搜索）**：cron 已提供 tmp/pool.jsonl 时直接读取；手动运行时主 agent 先跑 `python3 scripts/fetch-rss.py --day "$(date +%F)" > /tmp/ai-daily-rss-$(date +%Y%m%d).jsonl` 生成高信噪比候选池（20 个固定 RSS 源 + Hugging Face Daily Papers 当日高赞 Top 8 论文，Python 侧已完成泛科技源 AI 关键词过滤、单源上限与近 30 天历史 URL 前置去重），再派子 agent；子 agent 优先用 Read/Grep 从候选池挑选本方向条目（不耗搜索预算），搜索仅补充候选池未覆盖的重大突发、财经/政策与一手报道。
 - **子 agent 固定 4 个**，用 AgentSwarm 一次并行发出，不再按 7 个方向拆分：
   1. 【前沿模型与产品·机器人科研】OpenAI / Anthropic / Google / Meta / xAI 等的模型发布、产品、API/价格、故障争议 + 人形机器人、自动驾驶、AI for Science。**须显式覆盖论文/研究类候选（paper）**（优先从候选池 `kind=paper` 挑选），长期缺 paper 类即视为采集遗漏。
   2. 【产业商业·国际】融资、IPO、并购、财报、估值、重磅合作、高管变动 + 日韩欧中东（Mistral、软银、ASML、HUMAIN、G42 等）动态。
@@ -76,7 +79,7 @@
    - 注意：cron 环境请使用 `-p` 单条 prompt 模式；`-y`/`--yolo` 与 `-p`/`--prompt` 在 CLI 中不可同时使用
    - 默认时间：`0 8 * * *`（每天 08:00，Asia/Shanghai）
    - 日志：`logs/ai-daily-YYYYMMDD.log`
-   - `cron-run.sh` 内置保障：失败重试（最多 3 次、间隔 20 分钟；检测到 usage limit 配额耗尽则直接判失败不重试）；上月归档兜底（上月 `reports/YYYY-MM.md` 存在但缺月度总结时，自动在 prompt 中要求 kimi 先补归档再写今日日报）；过期清理（`tmp/` 保留 30 天、`logs/` 保留 60 天）
+   - `cron-run.sh` 内置保障：失败重试（普通错误共尝试 3 次，间隔 30 和 60 秒；配额耗尽、超时或产物异常立即切换备用）；上月归档兜底（上月 `reports/YYYY-MM.md` 存在但缺月度总结时，自动在 prompt 中要求 kimi 先补归档再写今日日报）；过期清理（`tmp/` 保留 30 天、`logs/` 保留 60 天）
 
 新增或迁移机器后，优先确保系统 crontab 存在；kimi-code 内置 cron 仅用于临时调试。
 
