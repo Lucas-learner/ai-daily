@@ -1,5 +1,18 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-12
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| OpenAI 开始推出 GPT-6.3 Astra，原生处理音频和视频 | 2026-12-12 | https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra | 比如分析一场访谈，模型能否把停顿、语调和表情对到同一时刻，比单独识别一句话更能检验这次升级。 |
+| 智源与北大发布 StreamDLM，尝试让模型边看视频边回答 | 2026-12-12 | https://www.leiphone.com/category/industrynews/KQJfVNKO4tbigD84.html | 首字延迟只衡量一次响应。连续观看几十分钟后，模型能否记住前情、减少误插话，还需要长视频实测。 |
+| AWS 开放 Bedrock 版 Claude Managed Agents 预览 | 2026-12-12 | https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/ | 企业试点时可以分别审查模型调用和工具执行权限，尤其要确认哪些操作能写入内部系统。 |
+| Zyphra 发布扩散语言模型 ZAYA1.5，在一次前向计算中完成起草与验证 | 2026-12-12 | https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/ | 部署方还要看不同批量下的实际吞吐，以及生成质量相同时每个请求的成本。 |
+| Sakana AI 开源 AutoSim，让编程智能体从数据生成物理模拟器 | 2026-12-12 | https://www.marktechpost.com/2026/12/10/sakana-ai-autosim-agents-write-simulators-from-data/ | 代码形式方便研究者逐项检查物理假设。换一组初始条件后能否保持精度，是判断模型有没有学到规律的关键。 |
+| 华南理工博士团队创立类颜科技，研发仿生人脸控制技术 | 2026-12-12 | https://www.leiphone.com/category/robot/TFDNSGnJWR7GfgOj.html | 据雷峰网报道，团队从面部表情切入机器人情感交互，表情与对话的同步程度将影响使用体验。 |
+| SpaceX 在 Colossus 数据中心周边修建 64 英尺高墙 | 2026-12-12 | https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/ | 当地噪声争议已引发诉讼，隔音墙的效果还要看居民区实测。 |
+| Mozilla 披露使用 GPT-6 Cyber 测试 Firefox 的结果 | 2026-12-12 | https://openai.com/business/customer-stories/mozilla-firefox-security | 据 OpenAI 博客，Mozilla 称约三周内发现 146 个缺陷，修复上线前仍由浏览器工程师审核。 |
+| MiniMax 内部模型 MIM 向科研机构分级开放 | 2026-12-12 | https://www.qbitai.com/2026/12/516558.html | 外部研究者能获得哪些实验权限，将决定可复现的研究范围。 |
+
 ## 2026-12-11
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -583,33 +596,3 @@
 | FlinnAI-Patent-Suit-OpenAI-Anthropic | 2026-11-13 | https://www.ithome.com/1/026/464.htm | Flinn AI同时起诉OpenAI与Anthropic侵犯五项注意力机制专利（特拉华联邦法院）——NPE专利簇围猎头部实验室 |
 | Fireworks-AI-Notion-Breach | 2026-11-13 | https://techcrunch.com/2026/11/12/cyberattack-on-fireworks-ai-allowed-hackers-to-access-notion-customers-chat-transcripts/ | Fireworks AI遭入侵致客户账单/数据集/部分模型权重及Notion AI聊天转录外泄——第三方AI供应商成企业数据面新攻击向量 |
 | Nvidia-Chip-Tracking-MIT-TR | 2026-11-13 | https://www.technologyreview.com/2026/11/12/1148483/nvidia-chip-tracking/ | MIT科技评论：英伟达私下向政府确认具备芯片追踪定位能力打击走私，与公开质疑口径相悖——出口管制执法能力与国会听证追问点 |
-
-## 2026-11-12
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| NVIDIA-Board-Oust-Huang | 2026-11-12 | https://techcrunch.com/2026/11/11/nvidias-stock-drops-as-board-reportedly-preps-to-oust-ceo-jensen-huang/ | 据报董事会已讨论罢免黄仁勋方案、再曝与英伟达高管婚外情，股价盘后大跌；国会宣布将就"中国间谍"传闻传唤其闭门听证——事件升级为"换帅预期+政治化听证"双重决战 |
-| AlphaGenome-2 | 2026-11-12 | https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/ | DeepMind发布AlphaGenome 2：条件式单细胞级预测、训练于68种组织超1亿单细胞图谱，致病变异识别能力近乎翻倍，随API开放——AI for Science旗舰线再进一步 |
-| OpenAI-Quarterly-Revenue-10B | 2026-11-12 | https://techcrunch.com/2026/11/11/openais-quarterly-revenue-reportedly-crosses-10b-for-the-first-time/ | The Information称OpenAI季度收入首破100亿美元，上周刚以1.25万亿美元估值完成110亿融资——商业化增速提供估值收入锚 |
-| TSMC-Invests-Anthropic-OpenAI | 2026-11-12 | https://arstechnica.com/ai/2026/11/taiwans-chipmaking-giant-tsmc-to-invest-1b-in-anthropic-openai/ | 台积电董事会批准至多10亿美元投Anthropic（按IPO发行价认购）与OpenAI各约5亿——晶圆代工龙头系统性布局模型层 |
-| Fractile-720M-SeriesC | 2026-11-12 | https://techcrunch.com/2026/11/11/with-720m-round-britains-fractile-gets-a-leg-up-in-the-race-for-ai-chips/ | 英国AI芯片创企Fractile完成7.2亿美元C轮、估值约70亿美元，英国主权AI基金参投，主打DRAM堆叠/内存内计算推理芯片——主权基金对冲英伟达第二赛道 |
-| xAI-CSAM-Lawsuits | 2026-11-12 | https://www.ithome.com/1/025/809.htm | 彭博：多名受害者以Masha's Law起诉xAI指Grok生成CSAM，SpaceX S-1披露相关诉讼、35州检察长联名致函——§230能否覆盖模型自生成内容成分水岭 |
-| EU-Digital-Fairness-Act | 2026-11-12 | https://www.theverge.com/policy/1031575/digital-fairness-act-eu-dfa-consumer-protection | 欧盟《数字公平法案》草案泄露：禁未成年人付费开箱/pay-to-win、打击暗黑模式，罚款上限全球营收6%，涉AI年龄估算——消费者保护包抄平台成瘾设计 |
-
-## 2026-11-11
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| Anthropic-IPO-Price-Range | 2026-11-11 | https://techcrunch.com/2026/11/10/anthropic-sets-ipo-price-range-of-70-to-78-per-share-to-reach-an-implied-valuation-of-1-404-trillion/ | Anthropic定价区间70-78美元/股、募资最高643.5亿、估值上限1.404万亿美元，挂牌推迟至约11/19（CNBC），披露10月底run-rate收入810亿、算力承诺9009亿——史上最大IPO定价冲刺 |
-| Anthropic-IPO-Strategic-Placement | 2026-11-11 | https://techcrunch.com/2026/11/10/all-7-anthropic-founders-will-each-cash-out-about-250m-in-ipo/ | Anthropic同步向AMD/博通/谷歌/美光/微软/英伟达/台积电私募配售260亿美元N类股，谷歌英伟达各100亿；七位创始人各套现约2.5亿美元——"客户+供应商+股东"三位一体结构成型 |
-| NVIDIA-Board-Probes-Huang | 2026-11-11 | https://www.cbsnews.com/news/nvidia-jensen-huang-stock-board-investigation-spy/ | 英伟达董事会聘前联邦检察官独立调查黄仁勋，股价单日跌4.3%、市值蒸发约1930亿美元，"无继任者"治理难题浮现——事件进入法律风险定价阶段 |
-| Gemini-4-Carbon-GA | 2026-11-11 | https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/ | 谷歌Gemini 4 Carbon全面开放API/AI Studio/Ultra订阅，定价$2/$10每百万token；MKA基准列第二、成本为第一名六分之一（官方称）——"发布即全量"+价格锚定 |
-| Gemini-Robotics-2-5 | 2026-11-11 | https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/ | DeepMind发布Gemini Robotics 2.5，官方称任务成功率提升30%-100%，奔驰产线分拣准确率96%，开源机器人越狱安全基准ASIMOV-Jailbreak——VLA进入产线实证 |
-| OpenAI-Businesses-ChatGPT | 2026-11-11 | https://openai.com/index/introducing-businesses-chatgpt | ChatGPT上线企业主页+认证Business Agent+广告位，资料→对话→广告→交易闭环成型——与Google搜索核心商业正面开战 |
-| NY-AI-Safety-Law-Effective | 2026-11-11 | https://techcrunch.com/2026/11/10/openai-anthropic-face-new-oversight-as-new-yorks-ai-safety-law-takes-effect/ | 纽约州AI安全法生效，OpenAI/Anthropic纳入州级安全监管框架，须履行安全评估与事件报告义务——州级监管拼图续成形 |
-| TSMC-Oct-Revenue-Record | 2026-11-11 | https://pr.tsmc.com/english/news/3349 | 台积电10月营收NT$5868.9亿创新高、同比+59.7%，归因AI芯片需求强劲（公司口径）——上游基本面未受英伟达风波动摇 |
-| MSFT-OpticalModule-Lobby | 2026-11-11 | https://www.ithome.com/1/025/218.htm | 微软游说特朗普政府放弃中国光模块进口禁令，担忧拖慢AI数据中心建设（路透）——供应链现实反向约束对华管制 |
-| GrokBuild-Data-Leak | 2026-11-11 | https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/ | xAI Grok Build编程agent泄露大量用户机密含SpaceX内部数据——编码Agent仓库级权限成新数据外泄面 |
-| Alibaba-Pingtouge-IPO | 2026-11-11 | https://www.leiphone.com/category/industrynews/dew7AYBxkGAYilZj.html | 阿里巴巴正式申请平头哥独立上市——大厂芯片分拆上市潮开启，国产AI芯片获独立融资通道 |
-| OpenAI-Odessia-Acquisition | 2026-11-11 | https://techcrunch.com/2026/11/10/openai-acquires-odessia-travel-startup-created-by-sonder-founder/ | OpenAI收购旅游初创Odessia（Sonder创始人创办）加码旅行智能体，金额未披露——并购补垂直场景能力 |
-| Claude-Meetings | 2026-11-11 | https://techcrunch.com/2026/11/10/anthropic-launches-claude-meetings-to-turn-workplace-discussions-into-plans-and-tasks/ | Anthropic推出Claude Meetings将会议讨论转为计划与任务，紧贴IPO路演展示企业产品纵深 |
-| CoreWeave-Q3-Loss | 2026-11-11 | https://www.ithome.com/1/025/200.htm | CoreWeave前三季度归母净亏20.75亿美元同比扩大178.9%——GPU云租赁高增长高亏损模式接受实测 |
-| LingBot-Touch-OpenSource | 2026-11-11 | https://www.qbitai.com/2026/11/508996.html | 蚂蚁灵波开源触觉基础模型LingBot-Touch，官方称近5000小时触觉数据预训练、真机成功率提升14-26个百分点——触觉Token化补齐机器人感知闭环 |
