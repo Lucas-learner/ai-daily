@@ -3,11 +3,11 @@
 ## 2026-12-12
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
-| OpenAI 开始推出 GPT-6.3 Astra，原生处理音频和视频 | 2026-12-12 | https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra | 比如分析一场访谈，模型能否把停顿、语调和表情对到同一时刻，比单独识别一句话更能检验这次升级。 |
-| 智源与北大发布 StreamDLM，尝试让模型边看视频边回答 | 2026-12-12 | https://www.leiphone.com/category/industrynews/KQJfVNKO4tbigD84.html | 首字延迟只衡量一次响应。连续观看几十分钟后，模型能否记住前情、减少误插话，还需要长视频实测。 |
-| AWS 开放 Bedrock 版 Claude Managed Agents 预览 | 2026-12-12 | https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/ | 企业试点时可以分别审查模型调用和工具执行权限，尤其要确认哪些操作能写入内部系统。 |
-| Zyphra 发布扩散语言模型 ZAYA1.5，在一次前向计算中完成起草与验证 | 2026-12-12 | https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/ | 部署方还要看不同批量下的实际吞吐，以及生成质量相同时每个请求的成本。 |
-| Sakana AI 开源 AutoSim，让编程智能体从数据生成物理模拟器 | 2026-12-12 | https://www.marktechpost.com/2026/12/10/sakana-ai-autosim-agents-write-simulators-from-data/ | 代码形式方便研究者逐项检查物理假设。换一组初始条件后能否保持精度，是判断模型有没有学到规律的关键。 |
+| OpenAI 开始推出 GPT-6.3 Astra，原生处理音频和视频 | 2026-12-12 | https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra | 对需要检索长视频的团队，直接输入音视频有望减少转写和抽帧时丢失的线索。例如在多人访谈中，仅凭文字很难判断一句回应指向哪位发言者。可以用同一批有重叠发言的片段，对比两种流程识别说话人、定位时间点的准确率，再计入处理整段视频的费用和人工复核时间。 |
+| 智源与北大发布 StreamDLM，尝试让模型边看视频边回答 | 2026-12-12 | https://www.leiphone.com/category/industrynews/KQJfVNKO4tbigD84.html | 实时助手要在画面变化时及时回应，也要知道何时保持沉默。首字延迟无法衡量插话是否恰当，连续运行半小时后的误触发次数、遗漏提醒次数和显存占用更能反映使用体验。 |
+| AWS 开放 Bedrock 版 Claude Managed Agents 预览 | 2026-12-12 | https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/ | 企业可以把模型调用和工具执行交给不同团队审核。试点时应检查只有读取权限的员工能否通过智能体修改记录，以及审计日志能否追溯到发起操作的人。 |
+| Zyphra 发布扩散语言模型 ZAYA1.5，在一次前向计算中完成起草与验证 | 2026-12-12 | https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/ | 起草的词元被接受得越少，一次计算能输出的有效内容就越少。部署团队需用自己的代码和对话请求分别测试，在相同质量和并发量下比较每千个输出词元的成本。 |
+| Sakana AI 开源 AutoSim，让编程智能体从数据生成物理模拟器 | 2026-12-12 | https://www.marktechpost.com/2026/12/10/sakana-ai-autosim-agents-write-simulators-from-data/ | 研究者能直接检查模拟器采用了哪些方程和边界条件。若用同一套代码改变初始条件后，预测误差随时间迅速放大，原有测试中的领先就很难推广到新的实验。 |
 | 华南理工博士团队创立类颜科技，研发仿生人脸控制技术 | 2026-12-12 | https://www.leiphone.com/category/robot/TFDNSGnJWR7GfgOj.html | 据雷峰网报道，团队从面部表情切入机器人情感交互，表情与对话的同步程度将影响使用体验。 |
 | SpaceX 在 Colossus 数据中心周边修建 64 英尺高墙 | 2026-12-12 | https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/ | 当地噪声争议已引发诉讼，隔音墙的效果还要看居民区实测。 |
 | Mozilla 披露使用 GPT-6 Cyber 测试 Firefox 的结果 | 2026-12-12 | https://openai.com/business/customer-stories/mozilla-firefox-security | 据 OpenAI 博客，Mozilla 称约三周内发现 146 个缺陷，修复上线前仍由浏览器工程师审核。 |
