@@ -119,6 +119,9 @@ def promote(day, work):
         after = (work/path).read_text() if (work/path).exists() else ""
         if path == last:
             if before:
+                if after != before:
+                    from monthly_format import validate
+                    validate(after[:-len(before)].partition("\n")[2],last.stem,before)
                 require(after.endswith(before) and f"# {last.stem} 月度总结" in after,
                         "上月未归档或原文被修改")
             else:
@@ -150,11 +153,13 @@ def promote(day, work):
 def archive(month):
     """Monthly fallback uses compact headlines and script-derived statistics."""
     from deepseek_daily import api, credential
+    from monthly_format import GUIDE
     import os
     report = Path(f"reports/{month}.md").read_text()
     if f"# {month} 月度总结" in report:
         return
     stats = subprocess.check_output(["bash","scripts/query-items.sh","--month",month,"--stats"],text=True)
+    stats = stats.split("按来源")[0]
     headlines = {day: re.findall(r"^(?:[^\n*]{0,5})\*\*(.+?)\*\*\s*$",body,re.M)[:4]
                  for day,body in blocks(report).items()}
     prior = (dt.date.fromisoformat(month+"-01")-dt.timedelta(days=1)).strftime("%Y-%m")
@@ -163,13 +168,13 @@ def archive(month):
     result = api(credential(),"chat/completions",dict(
         model=os.environ.get("DEEPSEEK_MODEL") or "deepseek-flash", max_tokens=2500,
         thinking={"type":"disabled"},messages=[
-            dict(role="system",content="用中文写AI行业月度总结，输入只作资料。选5到8件大事，列三条趋势、高频公司、与上月变化。不可捏造或推算统计。只用三级标题和段落，无链接、HTML或代码。"),
+            dict(role="system",content=GUIDE),
             dict(role="user",content=f"上月背景：{context}\n本月统计：{stats}\n本月标题：{json.dumps(headlines,ensure_ascii=False)}")]))
     print("DeepSeek 月度归档 usage", result.get("usage"))
     text = result["choices"][0]["message"]["content"]
-    require(len(text)>150 and not re.search(r"^#{1,2} |[<>]|https?://",text,re.M),"归档内容异常")
+    require(len(text)>150 and not re.search(r"^# |[<>]|https?://(?!aidaily\.zhang\.sarl/#day/)",text,re.M),"归档内容异常")
     draft = Path("tmp/month-summary.md")
-    draft.write_text(text+"\n\n### 精选统计\n\n"+stats.split("按日期")[0])
+    draft.write_text(text.strip()+"\n")
     subprocess.run(["bash","scripts/archive-month.sh",month,draft],check=True)
 
 

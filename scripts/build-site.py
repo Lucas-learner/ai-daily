@@ -314,7 +314,7 @@ def extract_monthly_summary(md_text: str, month: str) -> dict[str, Any] | None:
     start = m.start()
     first_day = DATE_SPLIT_RE.search(md_text, m.end())
     end = first_day.start() if first_day else len(md_text)
-    summary_md = md_text[start:end].strip()
+    summary_md = re.split(r"^# 📰 AI日报", md_text[start:end], maxsplit=1, flags=re.M)[0].strip()
     summary_md = re.sub(r"\n+---\s*$", "", summary_md).strip()
     # Strip the top H1 since UI renders its own header
     body_md = re.sub(r"^#\s+[^\n]+\n+", "", summary_md, count=1).strip()

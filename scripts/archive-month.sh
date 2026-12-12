@@ -26,6 +26,11 @@ if [ ! -f "$REPORT" ]; then
   exit 1
 fi
 
+if grep -q "^# $YEAR_MONTH 月度总结" "$REPORT"; then
+  echo "$YEAR_MONTH 已归档，跳过重复写入"
+  exit 0
+fi
+python3 "$PROJECT_DIR/scripts/monthly_format.py" "$YEAR_MONTH" "$SUMMARY_FILE" "$REPORT"
 TMP=$(mktemp)
 {
   echo "# $YEAR_MONTH 月度总结"

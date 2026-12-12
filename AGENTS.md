@@ -30,7 +30,7 @@
 - 写完日报后检查 `data/ongoing-highlights.json`：按事件线而非新闻篇数维护，常态 3 条、最多 4 条，宁缺毋滥。入选须有独立信源或可核对的一手文件，并且有持续行业影响或明确后续；仅官方性能/规模宣称不入选。`grade=S` 只作候选提示，不能自动入选。新增事件填写稳定 `id`、`title`、简短分析 `reason`、`first_date`、`updated_date`、`report_date`（均为 YYYY-MM-DD）、`status=active`；实质进展才更新 `updated_date` 和 `report_date`，无进展不续期；同一事件线更新原条目，事实被否定则改 `status=closed` 或删除。不要为凑数量填入普通新闻。 `reason` 用一段 2–3 句交代事件主体、关键进展及总体影响，再指出最值得观察的后续。优先保留 1–2 个能说明变化的事实或数字，通常约 100–140 字，最多 160 字。出现实质进展时重写整段分析，禁止追加原文、逐日进展或「最新」流水账。
 - 时间窗定义：日报的"今日"= 前一日 08:00 至当日 08:00（北京时间），与 08:00 cron 对齐；采集与筛选以此窗口为准。
 - 去重分两层：URL 精确去重由 `add-daily-items.sh` 写入时强制执行（比对 `data/items/` 全量历史，命中即剔除；同时剔除聚合站黑名单来源），采集阶段仍可先用 `grep -F` 粗查 `data/items/` 与 tracker 避免无效写作；再 LLM 语义去重（同公司同事件线跳过）。
-- 每月 1 日先执行上个月归档（生成月度总结 + HTML），再开始当月日报；月度统计（分类/来源分布）用 `query-items.sh --month YYYY-MM --stats` 出数，LLM 只做解读。
+- 每月 1 日先执行上个月归档（生成月度总结 + HTML），再开始当月日报；先读 `python3 scripts/monthly_format.py --guide`，按月度全景、本月大事、三条主线、延续与变化、下月关注五栏写作。月度统计仅用 `query-items.sh --month YYYY-MM --stats` 内部核对，不列媒体及使用次数、来源排名或采集统计。
 - 自动化过程中遇到外部服务阻塞（如 iCloud 访问失败、GitHub push 超时、网络异常），应主动尝试多种方法解决，而不是直接跳过或放弃。常见手段包括：重试、使用备用同步路径、改用 API 直接更新、记录错误并继续后续步骤等。
 - 源文件随同步自动提交：`sync-to-github.sh` 在提交 `docs/` 前会自动 commit `reports/`、`memory/`、`data/` 的变更并一起 push，日报源数据不依赖手动提交（`backups/`、`reports/*.html` 在 .gitignore 中，不在自动提交范围内）。
 - 本机 shell 与系统代理（Clash 127.0.0.1:7897）上游可能失效，表现为所有 HTTPS 走代理报 `SSL_ERROR_SYSCALL` 但 `--noproxy '*'` 直连畅通。sync-to-github.sh 已内置「先绕代理直连、再走默认代理」的降级；手动排查网络时先用 `curl --noproxy '*' -I https://github.com` 判断是代理问题还是 GitHub 本身不可达。

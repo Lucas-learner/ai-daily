@@ -21,15 +21,7 @@
 
 1. 确定上个月：`YYYY-MM-prev`（例如今天是 2026-07-01，则处理 2026-06）。
 2. 读取 `reports/YYYY-MM-prev.md`。
-3. 基于整月内容，生成月度总结，需包含：
-   - 本月 Top 5-8 重大事件
-   - 3 条关键趋势
-   - 高频公司/技术标签：**先跑统计脚本拿确定性计数，LLM 只做解读不做计数**：
-     ```bash
-     bash /Users/macmini/projects/skills/ai-daily/scripts/query-items.sh --month YYYY-MM-prev --stats
-     ```
-     （统计该月 `data/items/*.jsonl` 的分类分布、来源分布与条目总量；公司/技术标签的归纳在此数据之上进行）
-   - 与上月的延续或变化
+3. 执行 `python3 scripts/monthly_format.py --guide`，依照五栏格式写作。月度全景给判断，本月大事按日期链接原日报，三条主线解释影响，延续与变化比较前期，下月关注给可验证的问题。`bash scripts/query-items.sh --month YYYY-MM --stats` 仅供内部核对，不在月报列媒体及来源使用次数、分类统计或采集量。
 4. 将总结写入临时文件 `/tmp/ai-daily-summary-YYYY-MM-prev.md`。
 5. 调用脚本归档：
    ```bash
