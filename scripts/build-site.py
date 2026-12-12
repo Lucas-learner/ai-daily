@@ -482,6 +482,7 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
     all_dates: list[str] = []
     date_to_month: dict[str, str] = {}
     date_meta: dict[str, dict[str, Any]] = {}
+    static_days = {}
     months_info: list[dict[str, Any]] = []
     summaries_list: list[dict[str, Any]] = []
 
@@ -502,6 +503,7 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
             end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
             raw_block = text[start:end]
             parsed = parse_day_block(day_date, ym, raw_block)
+            static_days[day_date] = parsed["raw_md"]
             if day_date in per_day_items:
                 parsed["item_stats"] = per_day_items[day_date]
             else:
@@ -650,6 +652,25 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
     try:
         import site_template
         html_content = site_template.render_index_html(manifest)
+        if latest_date:
+            # Keep the newest issue readable even when JS or JSON requests are blocked.
+            import html as escape_module
+            for day, raw in static_days.items():
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+                    continue
+                body = md_to_html(raw)
+                if day == latest_date:
+                    html_content = html_content.replace(
+                        '<div class="empty-state">正在加载最新日报…</div>',
+                        '<article style="line-height:1.85;overflow-wrap:anywhere">' + body + '</article>')
+                page = ('<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
+                        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+                        '<meta http-equiv="Content-Security-Policy" content="script-src &apos;none&apos;">'
+                        f'<title>AI 日报 · {escape_module.escape(day)}</title>'
+                        '<style>:root{color-scheme:light dark}body{max-width:44rem;margin:3rem auto;padding:0 1.2rem;'
+                        'font:17px/1.85 system-ui;overflow-wrap:anywhere}a{color:inherit}hr{opacity:.25}h3{margin-top:2rem}</style>'
+                        '<a href="/">返回最新日报</a><main>' + body + '</main></html>')
+                (days_dir / f"{day}.html").write_text(page, encoding="utf-8")
         (dist_dir / "index.html").write_text(html_content, encoding="utf-8")
     except ImportError:
         (dist_dir / "index.html").write_text("<!-- site_template.py pending -->", encoding="utf-8")

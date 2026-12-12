@@ -671,6 +671,10 @@ SITE_JS = r"""
     dark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
   };
 
+  const storage = {
+    getItem(key) { try { return window.localStorage.getItem(key); } catch { return null; } },
+    setItem(key, value) { try { window.localStorage.setItem(key, value); } catch {} }
+  };
   const state = {
     manifest: null,
     monthCache: {},
@@ -678,7 +682,7 @@ SITE_JS = r"""
     summariesCache: null,
     view: 'daily',
     currentDate: '',
-    skimMode: localStorage.getItem('aidaily-skim') === '1',
+    skimMode: storage.getItem('aidaily-skim') === '1',
     summaryMonth: '',
     archive: {
       q: '',
@@ -704,13 +708,13 @@ SITE_JS = r"""
   }
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
-      const cur = localStorage.getItem('aidaily-theme') || 'auto';
+      const cur = storage.getItem('aidaily-theme') || 'auto';
       const next = cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto';
-      localStorage.setItem('aidaily-theme', next);
+      storage.setItem('aidaily-theme', next);
       applyTheme(next);
       showToast(next === 'dark' ? '已切换至深色主题' : next === 'light' ? '已切换至浅色主题' : '已设为跟随系统主题');
     });
-    applyTheme(localStorage.getItem('aidaily-theme') || 'auto');
+    applyTheme(storage.getItem('aidaily-theme') || 'auto');
   }
 
   let toastTimer = null;
@@ -735,7 +739,7 @@ SITE_JS = r"""
     return { text: `${y} 年 ${m} 月 ${d} 日`, weekday: WEEKDAYS[dt.getDay()] || '' };
   }
   async function fetchJson(url) {
-    const res = await fetch(url);
+    const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.json();
   }
@@ -776,7 +780,11 @@ SITE_JS = r"""
     if (view === 'daily') {
       const target = opts.date || state.currentDate || state.manifest.latest_date;
       state.currentDate = state.manifest.dates.includes(target) ? target : state.manifest.latest_date;
-      updateHash(`#day/${state.currentDate}`);
+      if (opts.latest) {
+        history.replaceState(null, '', location.pathname + location.search);
+      } else {
+        updateHash(`#day/${state.currentDate}`);
+      }
       await renderDailyView(state.currentDate);
     } else if (view === 'archive') {
       if (opts.q !== undefined) state.archive.q = opts.q;
@@ -800,7 +808,7 @@ SITE_JS = r"""
     const raw = (location.hash || '').replace(/^#/, '');
     if (!raw || raw.startsWith('day/')) {
       const d = raw.startsWith('day/') ? raw.slice(4) : state.manifest.latest_date;
-      await navigate('daily', { date: d });
+      await navigate('daily', { date: d, latest: !raw });
     } else if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
       await navigate('daily', { date: raw });
     } else if (raw.startsWith('archive')) {
@@ -919,6 +927,7 @@ SITE_JS = r"""
     main.innerHTML = `<div class="empty-state">正在加载 ${esc(dayDate)} 日报…</div>`;
 
     const monthData = await loadMonth(meta.month);
+    if (state.currentDate !== dayDate) return;
     const day = monthData.days[dayDate];
     if (!day) {
       main.innerHTML = `<div class="empty-state">未找到 ${esc(dayDate)} 的日报内容。</div>`;
@@ -1273,7 +1282,7 @@ SITE_JS = r"""
     document.querySelectorAll('[data-nav-view]').forEach(el => {
       el.addEventListener('click', () => navigate(el.dataset.navView));
     });
-    document.getElementById('brand-home').addEventListener('click', () => navigate('daily', { date: state.manifest.latest_date }));
+    document.getElementById('brand-home').addEventListener('click', () => navigate('daily', { date: state.manifest.latest_date, latest: true }));
     document.getElementById('top-search-btn').addEventListener('click', () => {
       navigate('archive').then(() => {
         const inp = document.getElementById('archive-search');
@@ -1289,7 +1298,7 @@ SITE_JS = r"""
       const idx = state.manifest.dates.indexOf(state.currentDate);
       if (idx > 0) navigate('daily', { date: state.manifest.dates[idx - 1] });
     });
-    document.getElementById('btn-latest-day').addEventListener('click', () => navigate('daily', { date: state.manifest.latest_date }));
+    document.getElementById('btn-latest-day').addEventListener('click', () => navigate('daily', { date: state.manifest.latest_date, latest: true }));
 
     const popBtn = document.getElementById('btn-date-picker');
     const pop = document.getElementById('date-popover');
@@ -1304,12 +1313,12 @@ SITE_JS = r"""
 
     document.getElementById('seg-full').addEventListener('click', () => {
       state.skimMode = false;
-      localStorage.setItem('aidaily-skim', '0');
+      storage.setItem('aidaily-skim', '0');
       syncSkimUI();
     });
     document.getElementById('seg-signal').addEventListener('click', () => {
       state.skimMode = true;
-      localStorage.setItem('aidaily-skim', '1');
+      storage.setItem('aidaily-skim', '1');
       syncSkimUI();
     });
 
@@ -1371,15 +1380,38 @@ SITE_JS = r"""
     window.addEventListener('hashchange', handleHash);
   }
 
-  async function boot() {
-    bindEvents();
+  // Long-lived tabs must recheck the manifest after a new edition is published.
+  let checked = Date.now();
+  async function refreshEdition() {
+    if (!state.manifest || document.hidden || Date.now() - checked < 60000) return;
+    checked = Date.now();
     try {
+      const next = await fetchJson('data/manifest.json');
+      if (next.generated_at === state.manifest.generated_at && next.latest_date === state.manifest.latest_date) return;
+      state.manifest = next;
+      state.monthCache = {};
+      state.itemsCache = state.summariesCache = null;
+      document.getElementById('brand-edition').textContent = '最新 ' + next.latest_date;
+      if (state.view === 'daily') {
+        if (!location.hash) await handleHash();
+        else document.getElementById('btn-latest-day').hidden = state.currentDate === next.latest_date;
+      }
+    } catch (e) { console.warn('无法检查新一期', e); }
+  }
+  document.addEventListener('visibilitychange', refreshEdition);
+  window.addEventListener('pageshow', refreshEdition);
+  setInterval(refreshEdition, 300000);
+
+  async function boot() {
+    const fallback = document.getElementById("daily-main").innerHTML;
+    try {
+      bindEvents();
       state.manifest = await fetchJson('data/manifest.json');
       const edEl = document.getElementById('brand-edition');
       if (edEl) edEl.textContent = `最新 ${state.manifest.latest_date}`;
       await handleHash();
     } catch (err) {
-      document.getElementById('daily-main').innerHTML = `<div class="empty-state">数据加载失败：${esc(err.message)}</div>`;
+      document.getElementById('daily-main').innerHTML = `<div class="empty-state">互动数据加载失败，以下是最新一期静态正文。</div>${fallback}`;
     }
   }
 
