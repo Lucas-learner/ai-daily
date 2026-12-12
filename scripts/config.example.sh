@@ -10,8 +10,8 @@ NOTIFY_TO=""
 # 成功时是否也发送一行简报：1 发送 / 0 不发送
 NOTIFY_ON_SUCCESS=0
 
-# 备用 CLI agent。默认使用 OpenCode + DeepSeek Flash。
-# 可替换为其他支持非交互执行、并接受末尾 prompt 参数的 CLI；参数用空格分隔。
-# 示例：FALLBACK_AGENT_BIN="/usr/local/bin/claude"，FALLBACK_AGENT_ARGS="-p"
-FALLBACK_AGENT_BIN="/Users/macmini/.opencode/bin/opencode"
-FALLBACK_AGENT_ARGS="run --standalone --auto --model deepseek/deepseek-flash"
+# 默认直连 DeepSeek API，从 OpenCode 仅读取已保存的 DeepSeek 密钥。
+# 如需完全脱离 OpenCode，可在本机 config.sh 设置 DEEPSEEK_API_KEY。
+# 自定义备用 CLI 时同时设置以下两项（prompt 追加在末尾）。
+# FALLBACK_AGENT_BIN="/Users/macmini/.opencode/bin/opencode"
+# FALLBACK_AGENT_ARGS="run --standalone --auto --model deepseek/deepseek-flash"

@@ -150,9 +150,9 @@ def text_of(el) -> str:
     return (el.text or "").strip() if el is not None else ""
 
 
-def parse_feed(data: bytes) -> list[tuple[str, str, str]]:
+def parse_feed(data: bytes) -> list[tuple[str, str, str, str]]:
     root = ET.fromstring(data)
-    items: list[tuple[str, str, str]] = []
+    items: list[tuple[str, str, str, str]] = []
 
     if root.tag == f"{ATOM_NS}feed":
         for entry in root.findall(f"{ATOM_NS}entry"):
@@ -165,7 +165,7 @@ def parse_feed(data: bytes) -> list[tuple[str, str, str]]:
             date = text_of(entry.find(f"{ATOM_NS}published")) or text_of(
                 entry.find(f"{ATOM_NS}updated")
             )
-            items.append((title, link, date))
+            items.append((title, link, date, text_of(entry.find(f"{ATOM_NS}summary"))))
     else:
         for item in root.iter("item"):
             title = text_of(item.find("title"))
@@ -173,7 +173,7 @@ def parse_feed(data: bytes) -> list[tuple[str, str, str]]:
             date = text_of(item.find("pubDate")) or text_of(
                 item.find("{http://purl.org/dc/elements/1.1/}date")
             )
-            items.append((title, link, date))
+            items.append((title, link, date, text_of(item.find("description"))))
     return items
 
 
@@ -188,7 +188,7 @@ def fetch_one_rss(
     cap = CAP_GENERAL if mode == "general" else CAP_AI
     out: list[dict] = []
     filtered_noise = 0
-    for title, link, date_raw in entries:
+    for title, link, date_raw, summary in entries:
         if not title or not link:
             continue
         dt = parse_date(date_raw)
@@ -204,6 +204,7 @@ def fetch_one_rss(
                 "source": name,
                 "publishedAt": dt.isoformat() if dt else None,
                 "kind": "rss",
+                "summary": re.sub(r"<[^>]+>", " ", summary).strip()[:900],
             }
         )
         if len(out) >= cap:
@@ -231,7 +232,7 @@ def fetch_hf_papers() -> tuple[str, list[dict], str | None]:
             continue
         upvotes = int(paper.get("upvotes") or 0)
         pub = item.get("publishedAt") or paper.get("publishedAt")
-        ranked.append((upvotes, title, f"https://huggingface.co/papers/{pid}", pub))
+        ranked.append((upvotes, title, f"https://huggingface.co/papers/{pid}", pub, paper.get("summary") or ""))
 
     ranked.sort(key=lambda x: x[0], reverse=True)
     out = [
@@ -241,8 +242,9 @@ def fetch_hf_papers() -> tuple[str, list[dict], str | None]:
             "source": "Hugging Face Papers",
             "publishedAt": pub,
             "kind": "paper",
+            "summary": summary[:900],
         }
-        for up, title, url, pub in ranked[:HF_PAPERS_TOP_N]
+        for up, title, url, pub, summary in ranked[:HF_PAPERS_TOP_N]
     ]
     return "Hugging Face Papers", out, None
 

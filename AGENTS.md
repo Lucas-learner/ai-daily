@@ -20,7 +20,7 @@
 12. **通知配置**：`scripts/config.sh`（已 gitignore，含 iMessage 接收人 `NOTIFY_TO`；模板见 `scripts/config.example.sh`）；iMessage 发送走本机共享通道 `~/projects/tools/macos-notify/send-imessage.sh`，项目内不再保留发送脚本
 13. **本地检索**：`scripts/query-items.sh --q 关键词 [--days N | --month YYYY-MM] [--category 五类之一] [--all] [--stats]`
 14. **RSS 固定源采集**：`scripts/fetch-rss.py`（源清单 `scripts/rss-feeds.txt`，增删来源只改清单；聚合站黑名单 `scripts/aggregator-blacklist.txt`）
-15. **备用 CLI agent**：`scripts/cron-run.sh` 主 CLI 多次失败后调用备用 agent。默认使用 OpenCode CLI 的 `deepseek/deepseek-flash`；可在被 gitignore 的 `scripts/config.sh` 配置 `FALLBACK_AGENT_BIN` 和 `FALLBACK_AGENT_ARGS` 替换为其他支持非交互执行、并将 prompt 作为末尾参数的 CLI。各 CLI 的认证由其自身配置管理
+15. **备用流程**：scripts/deepseek_daily.py 使用 RSS 和论文摘要直连 DeepSeek V4 Pro 写稿和复审，不运行 OpenCode agent。优先使用 DEEPSEEK_API_KEY，否则从 OpenCode 本机认证读取。可在 scripts/config.sh 用 FALLBACK_AGENT_BIN 和 FALLBACK_AGENT_ARGS 指定其他 CLI。
 16. **跨日持续关注**：`data/ongoing-highlights.json` 存储首页展示的事件线；`scripts/ongoing_highlights.py` 在 GitHub Pages 与 iCloud 首页渲染时自动筛除超过 7 天未更新的事件，最多显示 4 条。
 
 ## 执行原则
@@ -35,7 +35,7 @@
 - 源文件随同步自动提交：`sync-to-github.sh` 在提交 `docs/` 前会自动 commit `reports/`、`memory/`、`data/` 的变更并一起 push，日报源数据不依赖手动提交（`backups/`、`reports/*.html` 在 .gitignore 中，不在自动提交范围内）。
 - 本机 shell 与系统代理（Clash 127.0.0.1:7897）上游可能失效，表现为所有 HTTPS 走代理报 `SSL_ERROR_SYSCALL` 但 `--noproxy '*'` 直连畅通。sync-to-github.sh 已内置「先绕代理直连、再走默认代理」的降级；手动排查网络时先用 `curl --noproxy '*' -I https://github.com` 判断是代理问题还是 GitHub 本身不可达。
 - 失败必通知：`cron-run.sh` 在 kimi 失败、GitHub 同步失败、昨日缺席、锁文件残留时会发 iMessage 告警（需配置 `scripts/config.sh` 的 `NOTIFY_TO`）；不要删除这些告警调用。
-- 备用 CLI agent 仅在主 CLI 3 次执行均失败后调用；默认执行 `opencode run --standalone --auto --model deepseek/deepseek-flash`。cron 环境中所选 agent 的用户配置和 API 认证必须已可用。
+- Kimi 普通失败重试 3 次，确认额度耗尽立即切换备用。单次 CLI 上限 20 分钟，直连备用上限 12 分钟。运行锁由系统自动释放，锁文件可长期存在。补发布用 scripts/cron-run.sh --publish-only。
 
 ## 配额控制（199 套餐）
 

@@ -14,6 +14,9 @@ LOCK_FILE="$PROJECT_DIR/.ai-daily-cron.lock"
 
 mkdir -p "$LOG_DIR"
 cd "$PROJECT_DIR"
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+guard() { python3 scripts/daily_guard.py "$@"; }
+valid() { guard check "$DATE"; }
 
 # 加载本地配置（NOTIFY_TO / NOTIFY_ON_SUCCESS），不存在则静默跳过通知
 if [ -f "$PROJECT_DIR/scripts/config.sh" ]; then
@@ -22,8 +25,9 @@ if [ -f "$PROJECT_DIR/scripts/config.sh" ]; then
 fi
 NOTIFY_TO="${NOTIFY_TO:-}"
 NOTIFY_ON_SUCCESS="${NOTIFY_ON_SUCCESS:-0}"
-FALLBACK_AGENT_BIN="${FALLBACK_AGENT_BIN:-/Users/macmini/.opencode/bin/opencode}"
+FALLBACK_AGENT_BIN="${FALLBACK_AGENT_BIN:-}"
 FALLBACK_AGENT_ARGS="${FALLBACK_AGENT_ARGS:-run --standalone --auto --model deepseek/deepseek-flash}"
+if [ -n "${DEEPSEEK_API_KEY:-}" ]; then export DEEPSEEK_API_KEY; fi
 
 # 通知：始终写日志；配置了 NOTIFY_TO 时同时发 iMessage
 # 发送走本机共享通道 macos-notify（~/projects/tools/macos-notify/send-imessage.sh）
@@ -35,7 +39,7 @@ send_feishu_card() {
   local title="$2"
   local body="$3"
   if [ -x "$FEISHU_NOTIFY_BIN" ]; then
-    "$FEISHU_NOTIFY_BIN" --channel aidaily --level "$level" --source "AI日报" --allow-unconfigured \
+    guard run 30 "$FEISHU_NOTIFY_BIN" --channel aidaily --level "$level" --source "AI日报" --allow-unconfigured \
       --title "$title" --body "$body" >> "$LOG_FILE" 2>&1 || true
   fi
 }
@@ -44,7 +48,7 @@ notify() {
   local msg="$1"
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] NOTIFY: $msg" >> "$LOG_FILE"
   if [ -n "$NOTIFY_TO" ]; then
-    "$NOTIFY_SCRIPT" "$NOTIFY_TO" "$msg" >> "$LOG_FILE" 2>&1 || true
+    guard run 30 "$NOTIFY_SCRIPT" "$NOTIFY_TO" "$msg" >> "$LOG_FILE" 2>&1 || true
   fi
   local level="info"
   local ftitle="AI日报 ${DATE} 通知"
@@ -57,13 +61,12 @@ notify() {
 }
 
 # 防止 cron 任务重叠执行（如果前一天任务未结束，跳过当天）
-if [ -e "$LOCK_FILE" ]; then
+exec 9>>"$LOCK_FILE"
+if ! guard lock; then
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARN: 检测到锁文件 $LOCK_FILE，跳过本次执行" >> "$LOG_FILE"
-  notify "⚠️ AI日报 $DATE 跳过：检测到残留锁文件（可能昨日任务未正常结束）"
+  notify "⚠️ AI日报 $DATE 跳过：无法取得运行锁（可能昨日任务未正常结束）"
   exit 0
 fi
-trap 'rm -f "$LOCK_FILE"' EXIT
-touch "$LOCK_FILE"
 
 {
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] 系统 cron 触发 AI 日报任务"
@@ -95,47 +98,53 @@ touch "$LOCK_FILE"
   # 失败重试：网络/OAuth 瞬时故障常见（2026-08 曾因此连挂 14 天），最多 3 次、间隔 20 分钟；
   # 配额耗尽（usage limit）重试无意义，直接判失败
   RC=0
-  for ATTEMPT in 1 2 3; do
-    KIMI_MODEL_THINKING_EFFORT=low "$KIMI_BIN" -p "$PROMPT" -m "kimi-code/kimi-for-coding" 2>&1 && RC=0 || RC=$?
-    if [ "$RC" -eq 0 ]; then
-      break
-    fi
-    echo "[$(date '+%Y-%m-%d %H:%M:%S')] ERROR: kimi 日报任务第 ${ATTEMPT}/3 次执行失败，退出码 $RC"
-    if tail -n 20 "$LOG_FILE" | grep -qi "usage limit"; then
-      echo "[$(date '+%Y-%m-%d %H:%M:%S')] 检测到配额耗尽（usage limit），重试无意义，直接判失败"
-      break
-    fi
-    if [ "$ATTEMPT" -lt 3 ]; then
-      echo "[$(date '+%Y-%m-%d %H:%M:%S')] 20 分钟后重试（第 $((ATTEMPT+1))/3 次）..."
-      sleep 1200
-    fi
-  done
-  if [ "$RC" -ne 0 ]; then
-    PRIMARY_RC="$RC"
-    if [ -x "$FALLBACK_AGENT_BIN" ]; then
-      echo "[$(date '+%Y-%m-%d %H:%M:%S')] 主 CLI 失败，切换到备用 agent：$FALLBACK_AGENT_BIN"
-      # 各 CLI 的非交互参数由 config.sh 配置；日报 prompt 始终作为最后一个参数传入。
-      read -r -a FALLBACK_AGENT_ARGV <<< "$FALLBACK_AGENT_ARGS"
-      "$FALLBACK_AGENT_BIN" "${FALLBACK_AGENT_ARGV[@]}" "$PROMPT" 2>&1 && RC=0 || RC=$?
-      if [ "$RC" -ne 0 ]; then
-        notify "❌ AI日报 ${DATE} 失败：主 CLI 与备用 agent 均失败（退出码 ${PRIMARY_RC}/${RC}，备用：${FALLBACK_AGENT_BIN}）。最后日志：$(tail -n 3 "$LOG_FILE" | tr '\n' ' ' | cut -c1-200)"
-        exit "$RC"
+  if [ "${1:-}" = "--publish-only" ]; then
+    valid || { notify "❌ AI日报 $DATE 发布前校验失败"; exit 1; }
+  else
+    for ATTEMPT in 1 2 3; do
+      KIMI_MODEL_THINKING_EFFORT=low guard kimi 1200 "$KIMI_BIN" -p "$PROMPT" -m "kimi-code/kimi-for-coding" 2>&1 && RC=0 || RC=$?
+      if [ "$RC" -eq 0 ]; then
+        valid && break
+        RC=65
       fi
-    else
-      notify "❌ AI日报 ${DATE} 失败：主 CLI 退出码 ${RC}（已重试 ${ATTEMPT} 次），未找到可执行的备用 agent（${FALLBACK_AGENT_BIN}）。最后日志：$(tail -n 3 "$LOG_FILE" | tr '\n' ' ' | cut -c1-200)"
-      exit "$RC"
+      echo "[$(date '+%Y-%m-%d %H:%M:%S')] ERROR: kimi 日报任务第 ${ATTEMPT}/3 次执行失败，退出码 $RC"
+      if [ "$RC" = 78 ]; then
+        echo "[$(date '+%Y-%m-%d %H:%M:%S')] 检测到配额耗尽（usage limit），重试无意义，直接判失败"
+        break
+      fi
+      if [ "$ATTEMPT" -lt 3 ]; then
+        echo "[$(date '+%Y-%m-%d %H:%M:%S')] 20 分钟后重试（第 $((ATTEMPT+1))/3 次）..."
+        sleep 1200
+      fi
+    done
+    if [ "$RC" -ne 0 ]; then
+      PRIMARY_RC="$RC"
+      if [ -z "$FALLBACK_AGENT_BIN" ]; then
+        echo "主 CLI 失败，直接调用 DeepSeek API"
+        guard run 720 python3 scripts/deepseek_daily.py "$DATE" && RC=0 || RC=$?
+      else
+        read -r -a FALLBACK_AGENT_ARGV <<< "$FALLBACK_AGENT_ARGS"
+        guard run 1200 "$FALLBACK_AGENT_BIN" "${FALLBACK_AGENT_ARGV[@]}" "$PROMPT" && RC=0 || RC=$?
+      fi
+      if [ "$RC" -ne 0 ] || ! valid; then
+        notify "❌ AI日报 $DATE 主备失败或产物不完整（$PRIMARY_RC/$RC）。$(tail -n 2 "$LOG_FILE" | cut -c1-160)"
+        exit 1
+      fi
     fi
   fi
 
+  guard run 180 scripts/sync-to-icloud.sh "$YEAR_MONTH" || notify "⚠️ AI日报 $DATE iCloud 同步失败"
+  PUBLISHED=1
   # 部署新版静态站点到 https://aidaily.zhang.sarl/
-  "$PROJECT_DIR/scripts/sync-to-server.sh" 2>&1 || {
+  guard run 300 "$PROJECT_DIR/scripts/sync-to-server.sh" 2>&1 || {
     rc=$?
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARN: aidaily.zhang.sarl 部署退出码 $rc"
+    PUBLISHED=0
     notify "⚠️ AI日报 ${DATE}：日报已生成，但 aidaily.zhang.sarl 部署失败（退出码 ${rc}）"
   }
 
   # 同步源文件与迁移提示页到 GitHub（备份 reports/memory/data）
-  "$PROJECT_DIR/scripts/sync-to-github.sh" "$YEAR_MONTH" 2>&1 || {
+  guard run 300 "$PROJECT_DIR/scripts/sync-to-github.sh" "$YEAR_MONTH" 2>&1 || {
     rc=$?
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARN: GitHub 同步退出码 $rc"
     notify "⚠️ AI日报 ${DATE}：日报已生成，但 GitHub 同步失败（退出码 ${rc}）"
@@ -143,6 +152,7 @@ touch "$LOCK_FILE"
 
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] 系统 cron AI 日报任务完成"
 
+  [ "$PUBLISHED" = 1 ] || exit 1
   # 统计当月文件最新有效日期区块（第一个含头条小节的区块）的条目数，空区块自动跳过
   COUNT=$(awk '
     /^## 【/ { if (in_target) exit; in_target=0 }
