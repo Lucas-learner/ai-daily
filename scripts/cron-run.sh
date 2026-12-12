@@ -153,13 +153,8 @@ fi
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] 系统 cron AI 日报任务完成"
 
   [ "$PUBLISHED" = 1 ] || exit 1
-  # 统计当月文件最新有效日期区块（第一个含头条小节的区块）的条目数，空区块自动跳过
-  COUNT=$(awk '
-    /^## 【/ { if (in_target) exit; in_target=0 }
-    /### 🔥 (Breaking|头条)/ { in_target=1 }
-    in_target && /- \*\*来源\*\*/ { n++ }
-    END { print n+0 }
-  ' "$PROJECT_DIR/reports/$YEAR_MONTH.md" 2>/dev/null || echo "?")
+  # 以结构化记录计数，包含没有独立来源行的其他要闻。
+  COUNT=$(python3 -c 'import json,sys; print(sum(json.loads(line)["selected"] for line in open(sys.argv[1])))' "data/items/$DATE.jsonl")
   # 提取最新有效日期区块（跳过空区块）头条小节的前 2 条标题（兼容三种格式："🔥 **标题**" emoji 前缀行 / "**标题**" 独立加粗行 / "- **标题**" 列表行；小节标题兼容旧 Breaking 与新 头条）
   BREAKING=$(REPORT="$PROJECT_DIR/reports/$YEAR_MONTH.md" python3 - <<'PYEOF'
 import os, re
