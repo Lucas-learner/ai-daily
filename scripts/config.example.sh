@@ -17,3 +17,6 @@ DEEPSEEK_LOW_CNY=10  # 仅在备用调用时查询余额，设 0 关闭
 # 自定义备用 CLI 时同时设置以下两项（prompt 追加在末尾）。
 # FALLBACK_AGENT_BIN="/Users/macmini/.opencode/bin/opencode"
 # FALLBACK_AGENT_ARGS="run --standalone --auto --model deepseek/deepseek-flash"
+
+# AIHOT 仅作非商业项目的发现入口，0 关闭。
+AIHOT_ENABLED=1

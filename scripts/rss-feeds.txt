@@ -1,12 +1,12 @@
 # AI日报 RSS 固定源清单（fetch-rss.py 读取）
-# 格式：来源名 | Feed URL | 模式（ai=纯AI源全量放行；general=泛科技源走AI关键词过滤+单源上限）
+# 格式：来源名 | Feed URL | 模式（ai=纯AI源全量放行；general=泛科技源走AI关键词过滤+单源上限）| 可选的单源条数上限
 # 增删来源只改本文件，无需改代码。
 
 # 国内垂直与泛科技（general 自动走零 Token AI 关键词过滤）
 量子位 | https://www.qbitai.com/feed | ai
 InfoQ中文 | https://www.infoq.cn/feed | general
 雷峰网 | https://www.leiphone.com/feed | general
-36氪 | https://36kr.com/feed | general
+36氪 | https://www.36kr.com/feed | general
 IT之家 | https://www.ithome.com/rss/ | general
 
 # 一线实验室与芯片/云官方（一手源）
@@ -27,3 +27,15 @@ Simon Willison | https://simonwillison.net/atom/everything/ | ai
 MarkTechPost | https://www.marktechpost.com/feed/ | ai
 Ars Technica | https://feeds.arstechnica.com/arstechnica/index | general
 MIT Technology Review | https://www.technologyreview.com/feed/ | general
+
+# 海外研究、开发工具、政策与芯片（每源最多 3 条）
+Microsoft Research | https://www.microsoft.com/en-us/research/feed/ | general | 3
+Microsoft Blog | https://blogs.microsoft.com/feed/ | general | 3
+GitHub Blog | https://github.blog/ai-and-ml/feed/ | general | 3
+AWS What's New | https://aws.amazon.com/about-aws/whats-new/recent/feed/ | general | 3
+Cloudflare Blog | https://blog.cloudflare.com/rss/ | general | 3
+FTC | https://www.ftc.gov/feeds/press-release.xml | general | 3
+NIST | https://www.nist.gov/news-events/news/rss.xml | general | 3
+IEEE Spectrum | https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss | general | 3
+EE Times | https://www.eetimes.com/feed/ | general | 3
+Tom's Hardware | https://www.tomshardware.com/feeds/all | general | 3

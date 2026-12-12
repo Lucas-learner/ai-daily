@@ -8,3 +8,6 @@ readaitime.com
 aidapted.ro
 aitoolsrecap.com
 smzdm.com
+# 仅作发现线索，不引用聚合页
+aihot.news
+aihot.space

@@ -33,11 +33,19 @@ class StageTests(unittest.TestCase):
         self.work = Path(out.getvalue().strip())
         self.assertFalse((self.work/self.items).exists())
         (self.work/self.items).write_text(json.dumps(dict(
-            title="新闻",selected=True,source="媒体",url="https://example.com")))
+            title="新闻",selected=True,publishedAt="2026-12-11",source="媒体",url="https://theverge.com/test")) + "\n" + json.dumps(dict(
+            title="研究",selected=True,publishedAt="2026-12-11",source="论文",url="https://arxiv.org/abs/2601.12345")))
         (self.work/stage.TRACK).write_text("## 2026-12-12\n")
         (self.work/self.report).write_text(self.report.read_text().replace(
-            "## 【2026-12-11】","## 【2026-12-12】\n### 🔥 头条\n[媒体](https://example.com)\n"
-            "### 📌 核心动态\n### 💡 今日洞察\n## 【2026-12-11】"))
+            "## 【2026-12-11】","## 【2026-12-12】\n### 🔥 头条\n**新闻**\n- **来源**：[媒体](https://theverge.com/test)\n详情\n信号：若集群交付延后，云客户在迁移时可能需要额外购买其他算力服务，应关注临时租约的时长、价格及运维成本。\n"
+            "### 📌 核心动态\n**研究**\n- **来源**：[论文](https://arxiv.org/abs/2601.12345)\n内容\n信号：仍需要在不同任务难度和相同成本的前提下比较人工复核时间。\n### 💡 今日洞察\n## 【2026-12-11】"))
+
+    def test_missing_date_blocks_promotion(self):
+        p = self.work/self.items
+        p.write_text(p.read_text().replace("publishedAt","unknownDate"))
+        with self.assertRaisesRegex(ValueError,"原文发布日期"):
+            stage.promote(self.day,self.work)
+        self.assertEqual(self.items.read_text(),"incomplete")
 
     def test_history(self):
         p = self.work/self.report

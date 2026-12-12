@@ -5,7 +5,7 @@
   python3 scripts/fetch-rss.py [--day YYYY-MM-DD | --hours N | --all] [--feeds PATH] [--no-dedup]
 
 特性（全部在 Python 侧零 LLM Token 完成）：
-1. 并发抓取 rss-feeds.txt 中的 20 个固定 RSS/Atom 源（先绕代理直连，失败自动降级代理）
+1. 并发抓取 rss-feeds.txt 中的 30 个固定 RSS/Atom 源（先绕代理直连，失败自动降级代理）
 2. 自动拉取 Hugging Face Daily Papers API 当日高赞论文 Top 8（补齐 paper 类候选）
 3. 分层过滤：mode=ai 源全量放行；mode=general 泛科技源须命中 AI/芯片/机器人关键词才进池
 4. 前置去重：自动剔除 aggregator-blacklist.txt 聚合站，以及最近 30 天 data/items/ 已入库 URL
@@ -45,11 +45,11 @@ CAP_AI = 15
 # 泛科技源（IT之家、36氪、The Verge、Ars 等）零 Token AI/芯片/机器人关键词过滤器
 AI_KEYWORD_RE = re.compile(
     r"("
-    r"\bai\b|aigc|agi|llm|vlm|moe|rag|mcp|rlhf|sft|cot|lora|transformer|diffusion|"
+    r"(?<![a-z])ai(?![a-z])|artificial intelligence|machine learning|semiconductors?|data cent(?:er|re)s?|bedrock|aigc|(?<![a-z])(?:agi|llms?|vlms?|moe|rag|mcp|rlhf|sft|cot|lora)(?![a-z])|transformer|diffusion|"
     r"openai|chatgpt|gpt-?\d|sora|codex|anthropic|claude|deepmind|gemini|veo|imagen|"
     r"deepseek|深度求索|kimi|月之暗面|qwen|通义|千问|豆包|智谱|glm|minimax|阶跃|百川|混元|文心|盘古|昇腾|cann|"
     r"meta\s*ai|llama|mistral|xai|grok|perplexity|cursor|windsurf|copilot|midjourney|runway|suno|hugging\s*face|"
-    r"nvidia|英伟达|黄仁勋|blackwell|rubin|hopper|cuda|tpu|npu|asic|xpu|hbm|gpu|算力|智算|数据中心|芯片|晶圆|光刻|台积电|博通|broadcom|amd|asml|"
+    r"nvidia|英伟达|黄仁勋|blackwell|rubin|hopper|cuda|(?<![a-z])(?:tpu|npu|asic|xpu|hbm|gpu)s?(?![a-z])|算力|智算|数据中心|芯片|晶圆|光刻|台积电|博通|broadcom|amd|asml|"
     r"大模型|语言模型|多模态|智能体|agent|agentic|人工智能|机器学习|深度学习|神经网络|强化学习|推理模型|开源模型|权重|微调|蒸馏|token|"
     r"机器人|具身|人形|robot|humanoid|optimus|figure\s*ai|宇树|自动驾驶|fsd|waymo|robotaxi|"
     r"脑机|量子计算|后量子|蛋白质|alphafold|ai\s*for\s*science|科研\s*ai|ai\s*安全|对齐|监管"
@@ -121,7 +121,7 @@ def is_blacklisted(url: str, blacklist: set[str]) -> bool:
 
 def fetch_bytes(url: str) -> bytes:
     """先绕代理直连，失败则走默认代理。"""
-    base = ["curl", "-fsSL", "-m", str(TIMEOUT), "-A", UA]
+    base = ["curl", "--compressed", "-H", "Accept-Encoding: gzip", "-fsSL", "-m", str(TIMEOUT), "-A", UA]
     try:
         return subprocess.run(
             [*base, "--noproxy", "*", url], check=True, capture_output=True
@@ -141,6 +141,7 @@ def parse_date(raw: str | None) -> datetime | None:
     except (TypeError, ValueError):
         pass
     try:
+        raw = re.sub(r"\s+([+-]\d{2}:?\d{2})$", r"\1", raw)
         dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
         return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
     except ValueError:
@@ -335,6 +336,10 @@ def main():
     total = 0
     dedup_skipped = 0
     caps = {name: CAP_GENERAL if mode == "general" else CAP_AI for name, _, mode in feeds}
+    for line in Path(args.feeds).read_text().splitlines():
+        fields = [f.strip() for f in line.split("|")]
+        if len(fields) == 4 and fields[3].isdigit() and fields[0] in caps:
+            caps[fields[0]] = min(caps[fields[0]],int(fields[3]))
     counts = {}
     for name, items, info, paper in results:
         if not items and info and not info.startswith("过滤"):

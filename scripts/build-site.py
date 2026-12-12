@@ -452,13 +452,13 @@ def load_rss_feeds() -> dict[str, list[dict[str, str]]]:
         if not s:
             continue
         if s.startswith("#"):
-            if "海外" in s:
+            if "海外" in s or "一线实验室" in s:
                 current = "international"
             elif "国内" in s:
                 current = "domestic"
             continue
         if "|" in s:
-            name, url = [p.strip() for p in s.split("|", 1)]
+            name, url = [p.strip() for p in s.split("|")[:2]]
             groups[current].append({"name": name, "url": url})
     return groups
 

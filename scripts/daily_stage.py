@@ -110,6 +110,9 @@ def recover():
 
 def promote(day, work):
     check(work,day)
+    from evidence import gate, attach_sources
+    groups = gate(day,blocks((work/paths(day)[0]).read_text())[day])
+    attach_sources(work/paths(day)[1], groups)
     base = json.loads((work.parent/"base.json").read_text())
     report, _, _, _, last = paths(day)
     for path in paths(day):

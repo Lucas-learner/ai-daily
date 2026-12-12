@@ -25,12 +25,12 @@ class EditorTests(unittest.TestCase):
         Path("memory/ai-news-tracker.md").write_text(
             "# 历史\n" + "x"*7000 + "\n## 2026-11-13\n| Example | 2026-11-13 | https://example.com | 有关事件 |\n")
         self.day = dt.date(2026, 12, 12)
-        self.rows = [dict(url=f"https://example.com/{i}", source=source, kind="rss",
-                          title=f"Example {i}", publishedAt="2026-12-11T08:00:00Z")
-                     for i, source in enumerate(["The Verge", "OpenAI Blog", "TechCrunch"])]
+        self.rows = [dict(url=f"https://{domain}/{i}", source=source, kind="rss",
+                          title=f"Example headline {i}", publishedAt="2026-12-11T08:00:00Z")
+                     for i, (source,domain) in enumerate([("The Verge","theverge.com"),("OpenAI Blog","openai.com"),("TechCrunch","techcrunch.com")])]
         self.draft = dict(insight="首句。第二句。", items=[
-            dict(id=0, title="产业变动", category="industry", section="头条", signal="影响", detail="详情"),
-            dict(id=1, title="模型发布", category="ai-models", section="头条", signal="观察", detail="事实")])
+            dict(id=0, title="产业变动", category="industry", section="头条", role="报道",evidence="Example headline 0",signal="如果资源供应继续收紧，已经签约的云客户可能需要提前预订下一批设备，并承担机房尚未交付的等待成本。", detail="详情"),
+            dict(id=1, title="模型发布", category="ai-models", section="头条", signal="企业需要比较相同质量要求下的调用成本和失败重试带来的额外开支。", detail="事实")])
         Path("pool").write_text("\n".join(map(json.dumps, self.rows)))
 
     def run_editor(self, responses):
@@ -49,6 +49,19 @@ class EditorTests(unittest.TestCase):
         items = list(map(json.loads, Path("data/items/2026-12-12.jsonl").read_text().splitlines()))
         self.assertEqual([x["selected"] for x in items], [True,True,False])
         self.assertEqual(items[1]["grade"], "A")
+
+    def test_combined_sources(self):
+        self.draft["items"][0]["also"] = [2]
+        daily.install(self.day, self.run_editor([json.dumps(self.draft)]))
+        items = list(map(json.loads, Path("data/items/2026-12-12.jsonl").read_text().splitlines()))
+        self.assertFalse(items[2]["selected"])
+        self.assertEqual(items[0]["sources"][1]["url"],items[2]["url"])
+        self.assertIn("[TechCrunch](https://techcrunch.com/2)",Path("reports/2026-12.md").read_text())
+
+    def test_duplicate_evidence(self):
+        self.draft["items"][0]["also"] = [1]
+        with self.assertRaises(ValueError):
+            daily.validate(self.rows,self.draft)
 
     def test_one_repair(self):
         self.run_editor(["{}", json.dumps(self.draft)])
