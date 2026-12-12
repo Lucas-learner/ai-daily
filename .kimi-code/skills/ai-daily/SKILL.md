@@ -21,7 +21,7 @@
 
 1. 确定上个月：`YYYY-MM-prev`（例如今天是 2026-07-01，则处理 2026-06）。
 2. 读取 `reports/YYYY-MM-prev.md`。
-3. 执行 `python3 scripts/monthly_format.py --guide`，依照五栏格式写作。月度全景给判断，本月大事按日期链接原日报，三条主线解释影响，延续与变化比较前期，下月关注给可验证的问题。`bash scripts/query-items.sh --month YYYY-MM --stats` 仅供内部核对，不在月报列媒体及来源使用次数、分类统计或采集量。
+3. 执行 `python3 scripts/monthly_format.py --guide`，依照五栏格式写作。月度全景给判断，本月大事按日期链接原日报，核心主线分 4–6 条解释原因和影响，延续与变化比较前期，下月关注给可验证的问题。`bash scripts/query-items.sh --month YYYY-MM --stats` 仅供内部核对，不在月报列媒体及来源使用次数、分类统计或采集量。
 4. 将总结写入临时文件 `/tmp/ai-daily-summary-YYYY-MM-prev.md`。
 5. 调用脚本归档：
    ```bash

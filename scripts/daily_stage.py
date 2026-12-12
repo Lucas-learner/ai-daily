@@ -160,16 +160,22 @@ def archive(month):
         return
     stats = subprocess.check_output(["bash","scripts/query-items.sh","--month",month,"--stats"],text=True)
     stats = stats.split("按来源")[0]
-    headlines = {day: re.findall(r"^(?:[^\n*]{0,5})\*\*(.+?)\*\*\s*$",body,re.M)[:4]
-                 for day,body in blocks(report).items()}
+    headlines = {}
+    for day, body in blocks(report).items():
+        titles = re.findall(r"^(?:[^\n*]{0,5})\*\*(.+?)\*\*[ \t]*$",body,re.M)
+        insight = body.partition("### 💡 今日洞察")[2].strip().split("\n")[0]
+        headlines[day] = {"标题":titles[:6], "当日研判":insight[:160]}
     prior = (dt.date.fromisoformat(month+"-01")-dt.timedelta(days=1)).strftime("%Y-%m")
     last = Path(f"reports/{prior}.md")
-    context = last.read_text()[:1400] if last.exists() else ""
+    context = ""
+    if last.exists():
+        previous = last.read_text().partition("# 📰")[0]
+        context = previous[:450] + previous.partition("## 延续与变化")[2][:900]
     result = api(credential(),"chat/completions",dict(
-        model=os.environ.get("DEEPSEEK_MODEL") or "deepseek-flash", max_tokens=2500,
+        model=os.environ.get("DEEPSEEK_MODEL") or "deepseek-flash", max_tokens=6000,
         thinking={"type":"disabled"},messages=[
             dict(role="system",content=GUIDE),
-            dict(role="user",content=f"上月背景：{context}\n本月统计：{stats}\n本月标题：{json.dumps(headlines,ensure_ascii=False)}")]))
+            dict(role="user",content=f"上月背景：{context}\n本月统计：{stats}\n本月日报摘录：{json.dumps(headlines,ensure_ascii=False)}")]))
     print("DeepSeek 月度归档 usage", result.get("usage"))
     text = result["choices"][0]["message"]["content"]
     require(len(text)>150 and not re.search(r"^# |[<>]|https?://(?!aidaily\.zhang\.sarl/#day/)",text,re.M),"归档内容异常")
