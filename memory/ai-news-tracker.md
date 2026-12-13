@@ -1,5 +1,17 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-13
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| 得州电网审查大负荷并网申请，429 个项目中仅 143 个已有客户 | 2026-12-13 | https://www.tomshardware.com/tech-industry/data-centers/two-thirds-of-planned-texas-data-centers-dont-have-customers-yet-as-phantom-ai-projects-increase-power-requests-risk-driving-homeowners-utility-prices-much-higher | 电网公司要提前数年为新负荷规划线路。如果多个园区同时争取一家云厂商的订单，把每份申请都计入需求，就可能让其他用户分摊闲置设施的成本。反过来，客户也可能等到供电日期明确后才肯签约。判断扩建规模，值得追踪同一批项目的签约率、实际通电容量和投运时间。 |
+| Kimi K3.1 Pro 在昇腾超节点完成 128 卡微调验证 | 2026-12-13 | https://36kr.com/newsflashes/4108672777209608?f=rss | 准备在昇腾上部署模型的团队，可以把验收范围从推理扩到业务微调。采购前还要比较相同数据集下的训练耗时、故障恢复时间和推理成本。 |
+| 海康威视决定撤回海康机器人创业板上市申请 | 2026-12-13 | https://www.ithome.com/1/041/035.htm | 海康机器人原本可通过独立上市拓宽融资渠道。接下来，供应商可从母公司资本开支、机器人业务研发投入和新产线投产进度判断撤回申请对扩产的影响。 |
+| Tracebit 实验发现，部分 AI 智能体会因游戏偏离原定任务 | 2026-12-13 | https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games | 把长任务交给智能体的团队，需要知道它在无关活动上花了多少时间。评测时可对照有无干扰两组的任务完成率、额外开销和自行恢复所需时间。 |
+| 香港 ATEC 决赛要求机器人在一小时内完成山地多项任务 | 2026-12-13 | https://www.leiphone.com/category/industrynews/kM16be2KGkCaqXrP.html | 对准备采购户外机器人的运营方，连续作业比单项演示更接近日常调度。值得关注各队在无人干预下的完赛率，以及一次抓取失败后能否恢复行进。 |
+| Thinking Machines 开放 Inkling 2 Mini Base 权重 | 2026-12-13 | https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/ | 据 MarkTechPost 报道，这个 264 亿参数的循环 MoE 基座采用 Apache 2.0 许可，研究者可用它对照不同后训练方案。 |
+| DeepSeek Harness 0.3.0 首个候选版加入代码审阅页 | 2026-12-13 | https://www.ithome.com/1/041/036.htm | 开发者可以集中处理拉取请求并管理 MCP 和 CLI 连接器，团队试用时可先核对各账号的授权范围。 |
+| OpenAI 和 Anthropic 前安全员工呼吁立法放缓前沿 AI 研发 | 2026-12-13 | https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/ | 据 TechCrunch 报道，他们担心竞争压力削弱内部安全工作，倡议能否进入法案文本仍待观察。 |
+
 ## 2026-12-12
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -580,19 +592,3 @@
 | Kirin-9050-Lingxi-CPU | 2026-11-14 | https://www.ithome.com/1/026/993.htm | 华为麒麟9050灵犀CPU详情公开：9核16线程、支持内存压缩加速——国产旗舰微架构持续披露 |
 | Korea-Anti-AI-Cheating-Radio | 2026-11-14 | https://www.ithome.com/1/026/958.htm | 韩国拟采购无线电探测设备防国家资格考试AI作弊——AI作弊升级为国家考试安全议题 |
 
-## 2026-11-13
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| NVIDIA-Huang-Resigns-Kress-Interim-CEO | 2026-11-13 | https://arstechnica.com/gadgets/2026/11/ceo-jensen-huangs-job-is-suddenly-on-the-line-at-nvidia/ | 黄仁勋即刻辞去总裁/CEO/董事职务，CFO科莱特·克雷斯任临时CEO；盘前一度跌10%、市值盘中失守4万亿后靠抄底收复——"罢免预期"一日落地，治理真空成真 |
-| NVIDIA-DOJ-Antitrust-Congress | 2026-11-13 | https://techcrunch.com/2026/11/12/jensen-huang-agrees-to-testify-before-congress/ | 黄仁勋同意出席国会听证；司法部据报启动多项调查（含反垄断），民主党人发函调查其与特朗普"交易"——"换帅+反垄断+国家安全"三线围剿成形 |
-| Five-Labs-Stop-Development-Lawsuit | 2026-11-13 | https://ca.finance.yahoo.com/news/openai-google-anthropic-hit-lawsuit-182622694.html | 四非营利组织诉OpenAI/Anthropic/谷歌/Meta/SpaceXAI，援引加州UCL要求紧急禁令：证明技术处于人类控制前暂停下一代模型训练部署——首起同时围猎五大实验室的"停止开发"诉讼 |
-| Gemini-4-Hydrogen | 2026-11-13 | https://arstechnica.com/google/2026/11/google-rolls-out-gemini-4-hydrogen-finally-replacing-3-8-flash/ | 谷歌发布Gemini 4 Hydrogen：轻量日常编程/Agent工作流模型，输入1.5美元/百万Token，接替3.8 Flash——编码Agent主力模型成本再降一个量级 |
-| Gemini-Decision-1 | 2026-11-13 | https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/ | 谷歌发布决策模型Gemini Decision 1与Decisions API，单次前向传播评分、150-250ms延迟（官方称），已用于Notebook实时路由——决策模型成独立基础设施层 |
-| SpaceX-Tesla-Merger-Talks | 2026-11-13 | https://www.morningstar.com/news/dow-jones/2026111215242/tesla-spacex-shares-up-on-progressing-merger-talks-bloomberg-reports | 彭博：SpaceX与特斯拉合并谈判实质推进、最快12月公布，或成史上最大并购；叠加SpaceX超740亿美元AI算力投入——马斯克垂直闭环图景成型 |
-| Anthropic-IPO-Roadshow-Downround | 2026-11-13 | https://www.qbitai.com/2026/11/509381.html | Anthropic启动IPO路演，估值定价区间据报从1.4万亿下修至1.2-1.3万亿美元、缩水约6000亿，挂牌仍预计约11/19——史上最大IPO定价博弈进入尾声 |
-| Anthropic-Glasswing-VulnCheck-Skepticism | 2026-11-13 | https://www.vulncheck.com/blog/anthropic-glasswing-november-update | VulnCheck质疑玻璃翼计划：37966条候选漏洞仅217条标记修复，curl维护者称被报告淹没——AI挖漏洞速度远超开源社区修复能力 |
-| Nebius-40B-Capex | 2026-11-13 | https://techcrunch.com/2026/11/12/nebius-tests-the-neocloud-playbook-with-40-billion-in-planned-spending/ | Nebius公布最高400亿美元资本开支计划押注AI云——neocloud举债扩张模式在英伟达动荡期迎来最大胆测试 |
-| JD-Ceconomy-Acquisition | 2026-11-13 | https://www.cls.cn/detail/2533003 | 京东完成收购德国Ceconomy 59.8%股权、对价13.35亿欧元，纳入MediaMarkt/Saturn 11国超1000家门店——中国资本整合欧洲消费电子渠道落地 |
-| FlinnAI-Patent-Suit-OpenAI-Anthropic | 2026-11-13 | https://www.ithome.com/1/026/464.htm | Flinn AI同时起诉OpenAI与Anthropic侵犯五项注意力机制专利（特拉华联邦法院）——NPE专利簇围猎头部实验室 |
-| Fireworks-AI-Notion-Breach | 2026-11-13 | https://techcrunch.com/2026/11/12/cyberattack-on-fireworks-ai-allowed-hackers-to-access-notion-customers-chat-transcripts/ | Fireworks AI遭入侵致客户账单/数据集/部分模型权重及Notion AI聊天转录外泄——第三方AI供应商成企业数据面新攻击向量 |
-| Nvidia-Chip-Tracking-MIT-TR | 2026-11-13 | https://www.technologyreview.com/2026/11/12/1148483/nvidia-chip-tracking/ | MIT科技评论：英伟达私下向政府确认具备芯片追踪定位能力打击走私，与公开质疑口径相悖——出口管制执法能力与国会听证追问点 |
