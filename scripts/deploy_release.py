@@ -51,7 +51,7 @@ def publish(live, stage, date, digest):
             raise ValueError("站点结构异常")
     manifest = json.loads((stage / "data/manifest.json").read_bytes())
     days = json.loads((stage / f"data/days/{date[:7]}.json").read_bytes())["days"]
-    if (manifest["latest_date"] != date or not days[date]["headlines"]
+    if (manifest["latest_date"] != date or not any(days[date].get(k) for k in ("headlines","core","briefs"))
             or date not in (stage / "index.html").read_text()):
         raise ValueError("待发布版本缺少当期日报或头条")
     # The deployment user owns the document root but cannot rename it.

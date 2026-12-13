@@ -84,7 +84,7 @@ SECTION_H3_RE = re.compile(r"^###\s+(.+)$", re.MULTILINE)
 SOURCE_LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)]+)\)")
 BOLD_TITLE_LINE_RE = re.compile(
     r"^(?:(?P<pre_emoji>[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f]+)\s+)?"
-    r"\*\*(?P<title>.+?)\*\*\s*$"
+    r"\*\*(?P<title>.+?)\*\*\s*(?P<note>（官方口径）)?\s*$"
 )
 LEADING_EMOJI_RE = re.compile(
     r"^(?P<emoji>[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f]+(?:\u200d[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f]+)*)\s+(?P<rest>.+)$"
@@ -158,7 +158,7 @@ def parse_story_cards(section_md: str) -> list[dict[str, Any]]:
         m_title = BOLD_TITLE_LINE_RE.match(first)
         if m_title:
             emoji = (m_title.group("pre_emoji") or "").strip()
-            raw_title = m_title.group("title").strip()
+            raw_title = m_title.group("title").strip() + (m_title.group("note") or "")
             if not emoji:
                 em = LEADING_EMOJI_RE.match(raw_title)
                 if em:
@@ -281,7 +281,7 @@ def parse_day_block(day_date: str, month: str, raw_block: str) -> dict[str, Any]
         if any(k in heading for k in ("头条", "Breaking")):
             headlines = parse_story_cards(sec_body)
             recognized += 1
-        elif "核心动态" in heading:
+        elif "核心动态" in heading or "今日重点" in heading:
             core = parse_story_cards(sec_body)
             recognized += 1
         elif "其他要闻" in heading or "速览" in heading:
@@ -291,7 +291,7 @@ def parse_day_block(day_date: str, month: str, raw_block: str) -> dict[str, Any]
             insight = parse_insight(sec_body)
             recognized += 1
 
-    is_structured = recognized >= 2 and (bool(headlines) or bool(core))
+    is_structured = recognized >= 2 and bool(headlines or core or briefs)
     return {
         "date": day_date,
         "month": month,
@@ -364,9 +364,9 @@ def load_all_items() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
                 day_stat["total"] += 1
                 if selected:
                     day_stat["selected"] += 1
-                if grade == "S":
+                if grade == "S" and not obj.get("related_to"):
                     day_stat["s_count"] += 1
-                elif grade == "A":
+                elif grade == "A" and not obj.get("related_to"):
                     day_stat["a_count"] += 1
                 day_stat["categories"][cat] += 1
 
@@ -383,6 +383,8 @@ def load_all_items() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
                     "c": cat,
                     "g": grade,
                     "sel": 1 if selected else 0,
+                    "score": obj.get("score"), "why": obj.get("reason",""),
+                    "role": obj.get("role",""), "related": bool(obj.get("related_to")),
                 })
         per_day[day_date] = {
             "total": day_stat["total"],
@@ -551,7 +553,8 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
     selected_count = 0
     for it in all_items:
         cat_counter[it["c"]] += 1
-        grade_counter[it["g"]] += 1
+        if not it["related"]:
+            grade_counter[it["g"]] += 1
         if it["sel"]:
             selected_count += 1
 
@@ -624,6 +627,7 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
             "s_items": grade_counter.get("S", 0),
             "a_items": grade_counter.get("A", 0),
             "b_items": grade_counter.get("B", 0),
+            "c_items": grade_counter.get("C", 0),
             "categories": dict(cat_counter.most_common()),
             "grades": dict(grade_counter.most_common()),
             "hot_entities": entity_counts[:10],

@@ -46,9 +46,13 @@ def check(root, day):
     sections = blocks(report.read_text())
     require(next(iter(sections), None) == day, "最新日期不匹配")
     body = sections[day]
-    for heading in ("### 🔥 头条", "### 📌 核心动态", "### 💡 今日洞察"):
-        require(body.count(heading)==1, f"缺失或重复 {heading}")
+    headings = ("### 🔥 头条","### 📌 核心动态","### 📌 今日重点","### 📎 其他要闻")
+    require(body.count("### 💡 今日洞察")==1 and any(h in body for h in headings)
+            and all(body.count(h)<=1 for h in headings), "缺失或重复精选栏目或洞察")
     rows = [json.loads(line) for line in items.read_text().splitlines() if line.strip()]
+    if any("scores" in r for r in rows):
+        from editorial import check_records
+        check_records(dt.date.fromisoformat(day),rows)
     urls = set()
     for row in rows:
         url = row["url"]

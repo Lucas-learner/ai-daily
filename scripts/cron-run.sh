@@ -108,7 +108,7 @@ fi
   attempt() {
     local mode="$1" work rc=0
     work=$(stage prepare "$DATE") || return 65
-    if [ "$mode" = kimi ] && [ "${AIHOT_ENABLED:-1}" = 1 ] && [ -s "tmp/leads-$DATE.jsonl" ]; then
+    if [ "${AIHOT_ENABLED:-1}" = 1 ] && [ -s "tmp/leads-$DATE.jsonl" ]; then
       cp "tmp/leads-$DATE.jsonl" "$work/tmp/leads.jsonl" || return 65
     fi
     if [ -s "$POOL" ]; then
@@ -116,17 +116,28 @@ fi
     fi
     (
       cd "$work" || exit 65
+      if [ -s tmp/pool.jsonl ]; then export AI_DAILY_POOL="$work/tmp/pool.jsonl"; fi
+      if [ "$mode" != deepseek ]; then
+        if [ -s tmp/pool.jsonl ]; then
+          python3 scripts/deepseek_daily.py "$DATE" brief || exit 65
+        fi
+        PROMPT="$PROMPT 本次由统一编辑程序落盘。只提交 tmp/editor.json，禁止直接写当日日报、条目、追踪器及持续关注。优先阅读 tmp/editor-brief.txt 并严格按其中 JSON 评分。补充原文写 tmp/extra.jsonl（title,url,source,kind,summary,publishedAt 含时区），再运行 python3 scripts/deepseek_daily.py $DATE brief 取得更新编号。若无池，先补采到 tmp/pool.jsonl 并设置 AI_DAILY_POOL=tmp/pool.jsonl。"
+      fi
       case "$mode" in
         kimi) KIMI_MODEL_THINKING_EFFORT=low guard kimi 1200 "$KIMI_BIN" -p "$PROMPT" -m "kimi-code/kimi-for-coding" --skills-dir "$work/.kimi-code/skills" </dev/null ;;
         custom) guard run 1200 "$FALLBACK_AGENT_BIN" "${FALLBACK_AGENT_ARGV[@]}" "$PROMPT" ;;
         deepseek)
           export DEEPSEEK_API_KEY DEEPSEEK_LOW_CNY
-          if [ -s tmp/pool.jsonl ]; then export AI_DAILY_POOL="$work/tmp/pool.jsonl"; fi
+          guard run 35 python3 scripts/verify_leads.py "$DATE" || echo "原文补采不可用，继续使用固定源"
           if [ "$ARCHIVE" = 1 ]; then
             guard run 240 python3 scripts/daily_stage.py archive "$LAST_MONTH" || exit 65
           fi
           guard run 720 python3 scripts/deepseek_daily.py "$DATE" ;;
-      esac
+      esac || exit $?
+      if [ "$mode" != deepseek ]; then
+        export AI_DAILY_POOL="$work/tmp/pool.jsonl"
+        python3 scripts/deepseek_daily.py "$DATE" render || exit 65
+      fi
     ) || rc=$?
     if [ "$mode" = deepseek ] && [ -f "$work/tmp/low-balance" ]; then
       notify "⚠️ DeepSeek 余额低于 ${DEEPSEEK_LOW_CNY:-10} 元，请及时补充额度"
@@ -170,12 +181,14 @@ fi
         notify "❌ AI日报 $DATE 提交中断，保留待恢复数据"
         exit 1
       fi
-      if [ -z "$FALLBACK_AGENT_BIN" ]; then
-        echo "主 CLI 失败，切换到 $DEEPSEEK_MODEL"
-        attempt deepseek && RC=0 || RC=$?
-      else
+      if [ -n "$FALLBACK_AGENT_BIN" ]; then
+        echo "主 CLI 失败，切换到备用 CLI: $FALLBACK_AGENT_BIN"
         read -r -a FALLBACK_AGENT_ARGV <<< "$FALLBACK_AGENT_ARGS"
         attempt custom && RC=0 || RC=$?
+      fi
+      if [ "$RC" != 0 ]; then
+        echo "CLI 均失败，切换到直连备用 $DEEPSEEK_MODEL"
+        attempt deepseek && RC=0 || RC=$?
       fi
       if [ "$RC" != 0 ]; then
         notify "❌ AI日报 $DATE 主备失败或产物不完整（$PRIMARY_RC/${RC}）。$(tail -n 2 "$LOG_FILE" | cut -c1-160)"
@@ -218,9 +231,8 @@ import os, re
 try:
     text = open(os.environ["REPORT"], encoding="utf-8").read()
     blocks = re.split(r'^## 【', text, flags=re.M)[1:]
-    pat = re.compile(r'### 🔥 (?:Breaking|头条)')
-    sec = next(pat.split(b)[1].split('### ')[0]
-               for b in blocks if pat.search(b))
+    pat = re.compile(r'### (?:🔥 (?:Breaking|头条)|📌 (?:今日重点|核心动态)|📎 其他要闻)')
+    sec = pat.split(blocks[0],1)[1].split('### ')[0]
     titles = []
     for line in sec.splitlines():
         m = re.match(r'^[-•]\s*\*\*(.+?)\*\*', line) or re.match(r'^(?:\S{1,4}\s+)?\*\*(.+?)\*\*\s*$', line.strip())
@@ -234,7 +246,7 @@ PYEOF
   if [ -n "$BREAKING" ]; then
     SUMMARY_MSG="✅ AI日报 ${DATE} 完成，最新一期精选 ${COUNT} 条，已发布至 https://aidaily.zhang.sarl/
 
-今日头条：
+今日重点：
 ${BREAKING}"
   else
     SUMMARY_MSG="✅ AI日报 ${DATE} 完成，最新一期精选 ${COUNT} 条，已发布至 https://aidaily.zhang.sarl/"

@@ -94,14 +94,14 @@ def gate(day, body):
     import runpy
     parser=runpy.run_path(str(Path(__file__).with_name("build-site.py")))
     parsed=parser["parse_day_block"](day,day[:7],body)
-    if not parsed["headlines"] or not parsed["core"]:
-        raise ValueError("缺可解析的头条或核心动态")
+    if not any(parsed[k] for k in ("headlines","core","briefs")):
+        raise ValueError("缺可解析的精选事件")
     seen=set()
     groups=[]
     for url in re.findall(r'\]\(([^)]+)',body):
         if not eligible(url):
             raise ValueError("正文出现无效或聚合链接 "+url[:90])
-    for group in ("headlines","core"):
+    for group in ("headlines","core","briefs"):
         for card in parsed[group]:
             refs=card["sources"]
             headline=group=="headlines"
@@ -114,7 +114,8 @@ def gate(day, body):
                 raise ValueError("同一报道重复引用，请按事件合并")
             seen.update(keys)
             groups.append([dict(source=r["name"],url=r["url"]) for r in refs])
-            check_signal(card["signal_html"],card["title"],card["body_html"],headline)
+            if group != "briefs":
+                check_signal(card["signal_html"],card["title"],card["body_html"],headline)
             if headline and len({family(r["url"]) for r in refs})<2:
                 print("WARN: 头条仅一组来源，不能视为交叉验证",card["title"])
 
@@ -137,7 +138,7 @@ def attach_sources(path, groups):
     for refs in groups:
         matches = [selected[url_key(r["url"])] for r in refs if url_key(r["url"]) in selected]
         if len(matches) != 1:
-            raise ValueError("每个头条或核心事件必须对应一个精选主链接 "+refs[0]["url"])
+            raise ValueError("每个精选事件必须对应一个精选主链接 "+refs[0]["url"])
         matches[0]["sources"] = refs
     path.write_text("".join(json.dumps(r,ensure_ascii=False)+"\n" for r in rows))
 

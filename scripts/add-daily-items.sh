@@ -6,7 +6,7 @@ set -euo pipefail
 #
 # 每行一条 JSON，字段约定：
 #   必有：title / url / source / selected
-#   可空：publishedAt / category（ai-models|ai-products|industry|paper|tip|null）/ grade（S|A|B|null）
+#   可空：publishedAt / category（ai-models|ai-products|industry|paper|tip|null）/ grade（S|A|B|C|null）
 #
 # 校验分两级：
 #   致命（整批拒绝，退出码 1）：JSON 非法、必填字段缺失/类型错误、category/grade 非法
@@ -46,7 +46,7 @@ items_path, target_dir, blacklist_path, filtered_path = sys.argv[1:5]
 errors = []
 
 valid_categories = {"ai-models", "ai-products", "industry", "paper", "tip", None}
-valid_grades = {"S", "A", "B", None}
+valid_grades = {"S", "A", "B", "C", None}
 
 # 聚合站黑名单（域名，子域名后缀匹配）
 blacklist = set()
@@ -100,7 +100,7 @@ for i, line in enumerate(lines, 1):
     if obj.get("category") not in valid_categories:
         errors.append(f"line {i}: invalid category {obj.get('category')!r} (must be one of ai-models/ai-products/industry/paper/tip)")
     if obj.get("grade") not in valid_grades:
-        errors.append(f"line {i}: invalid grade {obj.get('grade')!r} (must be S/A/B)")
+        errors.append(f"line {i}: invalid grade {obj.get('grade')!r} (must be S/A/B/C)")
     if errors and errors[-1].startswith(f"line {i}:"):
         continue  # 本行已有致命错误，不再做丢弃级检查
     url = obj["url"].strip()

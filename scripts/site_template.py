@@ -973,7 +973,7 @@ SITE_JS = r"""
       if (day.core.length) {
         html += `
           <div class="sec-head" id="sec-core">
-            <h2 class="sec-heading">核心动态</h2>
+            <h2 class="sec-heading">${day.headlines.length ? '核心动态' : '今日重点'}</h2>
             <span class="sec-count">${day.core.length} 条</span>
           </div>
           <div class="core-list">
@@ -984,7 +984,7 @@ SITE_JS = r"""
       if (day.briefs.length) {
         html += `
           <div class="sec-head" id="sec-briefs">
-            <h2 class="sec-heading">其他要闻</h2>
+            <h2 class="sec-heading">${day.headlines.length || day.core.length ? '其他要闻' : '今日重点'}</h2>
             <span class="sec-count">${day.briefs.length} 条</span>
           </div>
           <div class="brief-list">
@@ -1094,13 +1094,14 @@ SITE_JS = r"""
         : `<span class="view-sub">${esc(it.d)}</span>`;
       return `
         <div class="item-row">
-          <span class="grade-badge grade-${esc(it.g)}">${esc(it.g)}</span>
+          <span class="grade-badge grade-${esc(it.g)}">${esc(it.g)}${it.score == null ? '' : ' ' + esc(it.score)}</span>
           <div class="item-main">
             ${titleHtml}
+            ${it.why ? `<div class="item-meta">${esc(it.role)} · ${esc(it.why)}</div>` : ''}
             <div class="item-meta">
               <span class="cat-tag cat-${esc(it.c)}">${esc(catLabel)}</span>
               <span>${esc(it.s)}</span>
-              ${!it.sel ? `<span class="unsel-tag">采集池遗珠</span>` : ''}
+              ${!it.sel ? `<span class="unsel-tag">未选来源</span>` : ''}
             </div>
           </div>
           <div class="item-side">${jumpBtn}</div>
@@ -1139,12 +1140,12 @@ SITE_JS = r"""
       <div class="kpi-card">
         <div class="kpi-label">结构化信号</div>
         <div class="kpi-val">${st.total_items}</div>
-        <div class="kpi-sub">精选 ${st.selected_items} · 遗珠 ${st.unselected_items}</div>
+        <div class="kpi-sub">精选 ${st.selected_items} · 未选 ${st.unselected_items}</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">S 级重磅</div>
         <div class="kpi-val">${st.s_items}</div>
-        <div class="kpi-sub">A 级 ${st.a_items} · B 级 ${st.b_items}</div>
+        <div class="kpi-sub">A 级 ${st.a_items} · B 级 ${st.b_items} · C 级 ${st.c_items || 0}</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">月度复盘</div>
@@ -1542,12 +1543,13 @@ def render_index_html(manifest: dict[str, Any]) -> str:
     <div class="chip-bar">
       <button type="button" class="chip" data-filter-scope="selected" aria-pressed="true">精选入选</button>
       <button type="button" class="chip" data-filter-scope="all" aria-pressed="false">全部采集池</button>
-      <button type="button" class="chip" data-filter-scope="unselected" aria-pressed="false">未入选遗珠</button>
+      <button type="button" class="chip" data-filter-scope="unselected" aria-pressed="false">未入选</button>
       <span class="chip-sep"></span>
       <button type="button" class="chip" data-filter-grade="all" aria-pressed="true">全部评级</button>
       <button type="button" class="chip" data-filter-grade="S" aria-pressed="false">S 级</button>
       <button type="button" class="chip" data-filter-grade="A" aria-pressed="false">A 级</button>
       <button type="button" class="chip" data-filter-grade="B" aria-pressed="false">B 级</button>
+      <button type="button" class="chip" data-filter-grade="C" aria-pressed="false">C 级</button>
       <span class="chip-sep"></span>
       <button type="button" class="chip" data-filter-range="7" aria-pressed="false">近 7 天</button>
       <button type="button" class="chip" data-filter-range="30" aria-pressed="true">近 30 天</button>
