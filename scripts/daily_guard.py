@@ -9,13 +9,21 @@ import sys
 import time
 
 
-def quota(root, started, prompt):
+def matching_logs(root, started, prompt):
     for file in root.glob("session_*/agents/main/wire.jsonl"):
-        if file.stat().st_mtime < started:
+        try:
+            if file.stat().st_mtime < started:
+                continue
+            data = file.read_text(errors="replace")
+        except OSError:
             continue
-        data = file.read_text(errors="replace")
         if prompt not in data and json.dumps(prompt,ensure_ascii=False)[1:-1] not in data:
             continue
+        yield data
+
+
+def quota(root, started, prompt):
+    for data in matching_logs(root, started, prompt):
         for line in data.splitlines():
             try:
                 event = json.loads(line)
@@ -26,7 +34,7 @@ def quota(root, started, prompt):
     return False
 
 
-def run(seconds, cmd):
+def run(seconds, cmd, startup=None):
     child = subprocess.Popen(cmd,start_new_session=True)
     def stop(*_):
         for sig in (signal.SIGTERM,signal.SIGKILL):
@@ -41,6 +49,14 @@ def run(seconds, cmd):
         child.wait()
         sys.exit(124)
     signal.signal(signal.SIGTERM,stop)
+    if startup and seconds > 90:
+        try:
+            return child.wait(timeout=90)
+        except subprocess.TimeoutExpired:
+            if not startup():
+                print("Kimi 90 秒内未记录本次请求，终止并切换备用", flush=True)
+                stop()
+            seconds -= 90
     try:
         return child.wait(timeout=seconds)
     except subprocess.TimeoutExpired:
@@ -64,9 +80,12 @@ if __name__=="__main__":
             sys.exit(str(exc))
         sys.exit(0)
     start=time.time()
-    rc=run(int(args[0]),args[1:])
+    root=Path.home()/".kimi-code/sessions"
+    def started():
+        return any(data for p in root.glob("wd_ai-daily_*")
+                   for data in matching_logs(p,start,args[3]))
+    rc=run(int(args[0]),args[1:],started if mode=="kimi" else None)
     if rc and mode=="kimi":
-        root=Path.home()/".kimi-code/sessions"
         if any(quota(p,start,args[3]) for p in root.glob("wd_ai-daily_*")):
             sys.exit(78)
     sys.exit(rc)

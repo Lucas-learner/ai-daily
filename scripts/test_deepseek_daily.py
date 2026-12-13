@@ -60,11 +60,44 @@ class EditorTests(unittest.TestCase):
 
     def test_duplicate_evidence(self):
         self.draft["items"][0]["also"] = [1]
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "id=1 与 id=0"):
             daily.validate(self.rows,self.draft)
+
+    def test_shared_roundup_is_archive_only(self):
+        self.rows[2]["title"] = "IT早报 1213：甲公司；乙公司"
+        for item in self.draft["items"]:
+            item["also"] = [2]
+        daily.consolidate(self.rows, self.draft)
+        daily.validate(self.rows, self.draft)
+        self.assertEqual([x["also"] for x in self.draft["items"]], [[], []])
+
+    def test_primary_wins_over_cross_reference(self):
+        first, second = self.draft["items"]
+        first["also"], second["also"] = [1,2], [2]
+        daily.consolidate(self.rows, self.draft)
+        daily.validate(self.rows, self.draft)
+        self.assertEqual((first["also"], second["also"]), ([], []))
+
+    def test_merge_event_keeps_primary_and_pool(self):
+        first = self.draft["items"][0]
+        first.update(event="甲公司发布新模型", also=[0,2,2])
+        self.draft["items"].insert(0,dict(first, id=2, section="核心动态", also=[0]))
+        daily.install(self.day, self.run_editor([json.dumps(self.draft)]))
+        rows = list(map(json.loads,Path("data/items/2026-12-12.jsonl").read_text().splitlines()))
+        self.assertEqual(len(rows), 3)
+        self.assertFalse(rows[0]["selected"])
+        self.assertEqual(len(rows[1]["sources"]), 2)
 
     def test_one_repair(self):
         self.run_editor(["{}", json.dumps(self.draft)])
+
+    def test_prior_release_does_not_hide_new_variant(self):
+        Path("data/items/2026-12-11.jsonl").write_text(json.dumps(
+            dict(title="OpenAI 开始推出 GPT-6.3 Astra，原生处理音频", selected=True)))
+        keys = daily.recent_releases(self.day)
+        self.assertIn(daily.release_key("OpenAI时隔24天发布GPT-6.3，CEO致歉"), keys)
+        for title in ("发布 GPT-6.3 Mini", "推出 GPT-6.3 API", "GPT-6.3 降价", "发布 GPT-6.4"):
+            self.assertNotIn(daily.release_key(title), keys)
 
     def test_highlight_requires_evidence(self):
         event = dict(id="abc", status="active", updated_date="2026-12-10", title="产业变动", reason="待追踪")

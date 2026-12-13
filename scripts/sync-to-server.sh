@@ -61,16 +61,19 @@ RELEASE_DATE=$(date +%Y-%m-%d)
 upload_once() {
   local host="${SSH_USER}@${SERVER_IP}"
   local target="python3 -c \"import base64;exec(base64.b64decode('$REMOTE_CODE'))\" '$DIGEST' '$RELEASE_DATE'"
-  if ssh "${SSH_BASE_OPTS[@]}" "$host" "true" 2>/dev/null; then
-    ssh "${SSH_BASE_OPTS[@]}" "$host" "$target" < "$ARCHIVE"
-  else
-    ssh "${SSH_BASE_OPTS[@]}" -o "ProxyCommand=nc -X connect -x ${SSH_PROXY} %h %p" "$host" "$target" < "$ARCHIVE"
+  local route="$1" options=("${SSH_BASE_OPTS[@]}")
+  if [ "$route" = proxy ]; then
+    options+=(-o "ProxyCommand=nc -X connect -x ${SSH_PROXY} %h %p")
   fi
+  echo "上传站点，线路 $route"
+  python3 "$PROJECT_DIR/scripts/daily_guard.py" run 285 ssh "${options[@]}" "$host" "$target" < "$ARCHIVE"
 }
 
 DEPLOY_OK=0
+routes=(direct proxy)
+if [ "${AI_DAILY_PROXY_FIRST:-0}" = 1 ]; then routes=(proxy direct); fi
 for _attempt in 1 2; do
-  if upload_once; then
+  if upload_once "${routes[$((_attempt-1))]}"; then
     DEPLOY_OK=1
     break
   fi

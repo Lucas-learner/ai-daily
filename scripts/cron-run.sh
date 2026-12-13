@@ -117,7 +117,7 @@ fi
     (
       cd "$work" || exit 65
       case "$mode" in
-        kimi) KIMI_MODEL_THINKING_EFFORT=low guard kimi 1200 "$KIMI_BIN" -p "$PROMPT" -m "kimi-code/kimi-for-coding" ;;
+        kimi) KIMI_MODEL_THINKING_EFFORT=low guard kimi 1200 "$KIMI_BIN" -p "$PROMPT" -m "kimi-code/kimi-for-coding" --skills-dir "$work/.kimi-code/skills" </dev/null ;;
         custom) guard run 1200 "$FALLBACK_AGENT_BIN" "${FALLBACK_AGENT_ARGV[@]}" "$PROMPT" ;;
         deepseek)
           export DEEPSEEK_API_KEY DEEPSEEK_LOW_CNY
@@ -192,7 +192,7 @@ fi
   guard run 180 scripts/sync-to-icloud.sh "$YEAR_MONTH" || { PARTIAL=1; notify "⚠️ AI日报 $DATE iCloud 同步失败"; }
   PUBLISHED=1
   # 部署新版静态站点到 https://aidaily.zhang.sarl/
-  guard run 300 "$PROJECT_DIR/scripts/sync-to-server.sh" 2>&1 || {
+  guard run 600 "$PROJECT_DIR/scripts/sync-to-server.sh" 2>&1 || {
     rc=$?
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARN: aidaily.zhang.sarl 部署退出码 $rc"
     PUBLISHED=0
