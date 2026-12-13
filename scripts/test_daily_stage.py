@@ -69,6 +69,18 @@ class StageTests(unittest.TestCase):
             stage.promote(self.day,self.work)
         self.assertEqual(self.report.read_text(),"其他编辑")
 
+    @patch("deploy_release.signal.signal")
+    @patch("deploy_release.signal.alarm")
+    def test_broken_upload_does_not_take_release_lock(self, alarm, _signal):
+        live = Path("site")
+        (live/"data").mkdir(parents=True)
+        with patch("deploy_release.sys.stdin") as stream:
+            stream.buffer = io.BytesIO(b"truncated")
+            with self.assertRaisesRegex(ValueError, "上传包校验失败"):
+                release.main(live, "invalid", self.day)
+        alarm.assert_called_with(0)
+        self.assertEqual(list(live.iterdir()), [live/"data"])
+
     def test_deployment(self):
         live = Path("site")
         new = live/".stage/site"

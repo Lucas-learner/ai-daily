@@ -84,29 +84,41 @@ def interrupted(*_):
 def main(live, digest, date):
     signal.signal(signal.SIGHUP, interrupted)
     signal.signal(signal.SIGTERM, interrupted)
-    with (live / ".aidaily-release.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        # Stage on the same filesystem. Only delete this run's own temporary files.
-        temp = Path(tempfile.mkdtemp(prefix=".aidaily-stage-", dir=live))
-        archive = temp / "upload.tar.gz"
-        stage = temp / "site"
-        stage.mkdir()
-        with archive.open("wb") as output:
-            shutil.copyfileobj(sys.stdin.buffer, output)
-        if hashlib.sha256(archive.read_bytes()).hexdigest() != digest:
-            shutil.rmtree(temp)
-            raise ValueError("上传包校验失败")
-        inode = (live/"data").stat().st_ino
+    signal.signal(signal.SIGALRM, interrupted)
+    original = (live/"data").stat().st_ino
+    # Uploads have private directories. A stalled connection must not hold the
+    # publication lock while a retry is transferring a complete release.
+    temp = Path(tempfile.mkdtemp(prefix=".aidaily-stage-", dir=live))
+    archive = temp / "upload.tar.gz"
+    stage = temp / "site"
+    stage.mkdir()
+    inode = None
+    try:
+        signal.alarm(270)
         try:
-            subprocess.run(["tar", "-xzf", archive, "-C", stage], check=True)
+            with archive.open("wb") as output:
+                shutil.copyfileobj(sys.stdin.buffer, output)
+        finally:
+            signal.alarm(0)
+        if hashlib.sha256(archive.read_bytes()).hexdigest() != digest:
+            raise ValueError("上传包校验失败")
+        subprocess.run(["tar", "-xzf", archive, "-C", stage], check=True)
+        with (live / ".aidaily-release.lock").open("a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise SystemExit("另一次发布正在切换站点") from None
+            if (live/"data").stat().st_ino != original:
+                raise SystemExit("上传期间站点已更新，拒绝覆盖")
+            inode = original
             publish(live, stage, date, digest)
-        except BaseException:
-            # If rollback itself failed the old website may still be in stage.
-            if (live/"data").stat().st_ino == inode:
-                shutil.rmtree(temp)
-            raise
-        else:
+    except BaseException:
+        # Keep recovery data if rollback itself failed.
+        if inode is None or (live/"data").stat().st_ino == inode:
             shutil.rmtree(temp)
+        raise
+    else:
+        shutil.rmtree(temp)
 
 
 if __name__ == "__main__":

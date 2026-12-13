@@ -71,7 +71,7 @@ upload_once() {
 
 DEPLOY_OK=0
 routes=(direct proxy)
-if [ "${AI_DAILY_PROXY_FIRST:-0}" = 1 ]; then routes=(proxy direct); fi
+if [ "${AI_DAILY_PROXY_FIRST:-1}" = 1 ]; then routes=(proxy direct); fi
 for _attempt in 1 2; do
   if upload_once "${routes[$((_attempt-1))]}"; then
     DEPLOY_OK=1
