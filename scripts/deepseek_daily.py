@@ -140,7 +140,7 @@ def consolidate(rows, draft):
                 raise ValueError(f"第{i}条佐证编号 {j} 越界")
             if j != i and j not in extra and not DIGEST.search(rows[j]["title"]):
                 extra.append(j)
-        a["also"] = extra if a["section"] != "其他要闻" else []
+        a["also"] = extra[:3] if a["section"] != "其他要闻" else []
         key = event_key(a)
         if not key:
             a["event"] = a["title"]
@@ -292,6 +292,8 @@ def load_pool(day):
             and valid_url(r["url"]) and evidence.eligible(r["url"])]
     known = set()
     for f in Path("data/items").glob("*.jsonl"):
+        if f.stem == str(day):
+            continue
         for line in f.read_text().splitlines():
             if line.strip():
                 known.add(evidence.url_key(json.loads(line)["url"]))

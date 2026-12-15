@@ -121,11 +121,11 @@ fi
         if [ -s tmp/pool.jsonl ]; then
           python3 scripts/deepseek_daily.py "$DATE" brief || exit 65
         fi
-        PROMPT="$PROMPT 本次由统一编辑程序落盘。只提交 tmp/editor.json，禁止直接写当日日报、条目、追踪器及持续关注。优先阅读 tmp/editor-brief.txt 并严格按其中 JSON 评分。补充原文写 tmp/extra.jsonl（title,url,source,kind,summary,publishedAt 含时区），再运行 python3 scripts/deepseek_daily.py $DATE brief 取得更新编号。若无池，先补采到 tmp/pool.jsonl 并设置 AI_DAILY_POOL=tmp/pool.jsonl。"
+        PROMPT="$PROMPT 覆盖前文落盘要求：本次由外层统一编辑程序自动落盘，你只需产出 tmp/editor.json，禁止调用 render 或直接修改 reports/、data/、memory/。优先阅读 tmp/editor-brief.txt 并严格按其中 JSON 评分。补充原文写 tmp/extra.jsonl（title,url,source,kind,summary,publishedAt 含时区），再运行 python3 scripts/deepseek_daily.py $DATE brief 取得更新编号。若无池，先补采到 tmp/pool.jsonl 并设置 AI_DAILY_POOL=tmp/pool.jsonl。"
       fi
       case "$mode" in
         kimi) KIMI_MODEL_THINKING_EFFORT=low guard kimi 1200 "$KIMI_BIN" -p "$PROMPT" -m "kimi-code/kimi-for-coding" --skills-dir "$work/.kimi-code/skills" </dev/null ;;
-        custom) guard run 1200 "$FALLBACK_AGENT_BIN" "${FALLBACK_AGENT_ARGV[@]}" "$PROMPT" ;;
+        custom) OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1 OPENCODE_DISABLE_FILEWATCHER=1 OPENCODE_DISABLE_AUTOUPDATE=1 guard run 1200 "$FALLBACK_AGENT_BIN" "${FALLBACK_AGENT_ARGV[@]}" "$PROMPT" </dev/null ;;
         deepseek)
           export DEEPSEEK_API_KEY DEEPSEEK_LOW_CNY
           guard run 35 python3 scripts/verify_leads.py "$DATE" || echo "原文补采不可用，继续使用固定源"
@@ -135,8 +135,12 @@ fi
           guard run 720 python3 scripts/deepseek_daily.py "$DATE" ;;
       esac || exit $?
       if [ "$mode" != deepseek ]; then
-        export AI_DAILY_POOL="$work/tmp/pool.jsonl"
-        python3 scripts/deepseek_daily.py "$DATE" render || exit 65
+        if [ -f "data/items/$DATE.jsonl" ] && guard check "$DATE" 2>/dev/null; then
+          echo "代理已落盘并通过基础校验，跳过重复 render"
+        else
+          export AI_DAILY_POOL="$work/tmp/pool.jsonl"
+          python3 scripts/deepseek_daily.py "$DATE" render || exit 65
+        fi
       fi
     ) || rc=$?
     if [ "$mode" = deepseek ] && [ -f "$work/tmp/low-balance" ]; then

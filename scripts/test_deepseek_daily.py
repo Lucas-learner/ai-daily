@@ -241,6 +241,30 @@ class EditorTests(unittest.TestCase):
         self.assertEqual(len(parsed["headlines"]), 1)
         self.assertIn("某公司发布重大模型更新", parsed["headlines"][0]["title"])
 
+    def test_consolidate_caps_also_at_three(self):
+        extra_rows = [
+            dict(url=f"https://example{i}.com/story", source=f"Media{i}", kind="rss",
+                 title=f"Followup {i}", publishedAt="2026-12-11T08:00:00Z")
+            for i in range(3, 7)
+        ]
+        self.rows.extend(extra_rows)
+        for i in range(3, 7):
+            self.draft["reviews"][str(i)] = [15, 10, 10, 8, 5, "转述", "同事件转述"]
+        self.draft["items"] = [dict(self.draft["items"][0], also=[2, 3, 4, 5, 6])]
+        editorial.assess(self.rows, self.draft, {})
+        daily.consolidate(self.rows, self.draft)
+        daily.validate(self.rows, self.draft)
+        self.assertEqual(len(self.draft["items"][0]["also"]), 3)
+        self.assertEqual(self.draft["items"][0]["also"][0], 2)
+
+    def test_load_pool_ignores_same_day_items(self):
+        Path(f"data/items/{self.day}.jsonl").write_text(
+            "\n".join(json.dumps(dict(url=r["url"])) for r in self.rows) + "\n"
+        )
+        with patch.dict(os.environ, {"AI_DAILY_POOL": "pool"}):
+            loaded = daily.load_pool(self.day)
+        self.assertEqual(len(loaded), len(self.rows))
+
 
 if __name__ == "__main__":
     unittest.main()
