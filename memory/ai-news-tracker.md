@@ -1,5 +1,18 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-15
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| OpenAI发布Skydive：语音实时操控Mac，任务速度提升十倍以上 | 2026-12-15 | https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/ | 对知识工作者和Agent产品团队，语音级延迟的computer use把'人监督AI干活'变成可交互流程，将挤压RPA与外包录入市场。检验指标是Windows版本落地时间、企业版权限审计功能，以及事故率数据是否公开。 |
+| 谷歌发布Gemini Agent：单一对话线程购物订票致电，直接对标Muse与Instinct | 2026-12-15 | https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/ | 对OpenAI、Meta与谷歌的竞争格局，消费级智能体从'回答问题'转入'代办事'阶段，入口之争决定下一代分发权。检验指标是实际任务完成率、购买类事故投诉，以及是否向更多国家与Android系统层扩展。 |
+| 苹果Apple智能正式登陆中国：iOS 27.3推送首批功能，阿里千问深度接入 | 2026-12-15 | https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability | 对中国数亿苹果设备用户和国产大模型厂商，这是海外消费级AI首次规模入华，千问获得系统级入口将改变国内模型竞争位势。检验指标是功能实际开放范围与排队情况、数据合规安排，以及国行Siri AI上线进度。 |
+| AI辅助黑客借微软IIS漏洞攻击NASA等近80家美国政府机构，行动速度可达百倍 | 2026-12-15 | https://www.ithome.com/1/041/828.htm | 对政企安全团队，单个IIS漏洞叠加AI自动化即可放大为大规模事件，补丁窗口从周级压缩到小时级。检验指标是微软补丁覆盖率、CISA应急指令范围，以及同类存量软件漏洞的连锁利用报告。 |
+| Perplexity以350亿美元估值完成融资，英伟达参投，企业转型获资本确认 | 2026-12-15 | https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/ | 对AI应用层融资市场，头部问答公司估值锚进一步上移，将抬升同类创业公司定价并加剧企业搜索竞争。检验指标是企业客户收入披露、ARR增速，以及谷歌与OpenAI同类产品的对位反击。 |
+| 苹果无限期推迟手表AI对话功能Siri Recap与Live Rewind，隐私争议未平 | 2026-12-15 | https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind | 对计划推出常驻监听AI功能的厂商，苹果退则说明'默认开启的音频AI'在监管与用户接受度上仍是红线，将影响安卓阵营同类功能排期。检验指标是后续功能重发时的默认开关设计与各国隐私评估。 |
+| 台积电目标2029年实现AI内存带宽830倍跃升：3D堆叠SRAM与超大CoWoS | 2026-12-15 | https://www.tomshardware.com/tech-industry/artificial-intelligence/tsmc-targets-830x-ai-memory-bandwidth-leap-by-2029-with-3d-stacked-sram-cowos-roadmap-scales-to-24-hbm5e-stacks-on-massive-interposers-over-12-000-mm2 | 对AI芯片与HBM供应链，带宽路线若兑现将重塑加速器架构设计与存储厂商格局，竞争焦点从晶体管转向封装集成。检验指标是各年ISSCC与台积电技术 symposium 的实测样品数据，以及HBM4E量产节奏。 |
+| DeepSeek V4.1-Flash-1214开源更新：新增computer use与并行工具调用，Terminal-Bench达61.1 | 2026-12-15 | https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/ | 对Agent开发者，开源模型以原价提供computer use将压低该类能力采购成本，加剧与闭源API在工具调用场景的价差竞争。检验指标是第三方基准复现、实际任务成功率，以及后续是否进入更多开源推理框架默认支持。 |
+| 法院文件曝光Meta'Vellum项目'：拟购入扫描2000万册图书训练AI，或致珍本书被毁 | 2026-12-15 | https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning | 对AI公司与出版界，证据进入法院文件意味着训练数据来源争议从舆论转入司法举证阶段，可能实质抬高大模型数据成本。检验指标是案件判决对'购买实体书'抗辩的认定，以及其他 labs 是否披露类似项目。 |
+
 ## 2026-12-14
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -564,19 +577,4 @@
 | Congress-Tighten-AI-Chip-Export-Rules | 2026-11-16 | https://www.theverge.com/ai-artificial-intelligence/1033984/congress-export-rules-ai-chips-china | 美国会拟在NDAA附加条款收紧对华AI芯片出口，动因为黄仁勋间谍风波；中方已警告反对——个人丑闻正变成立法燃料 |
 | OpenAI-Science-Blog-Lattice-Standard-Model | 2026-11-16 | https://openai.com/index/step-toward-defining-the-standard-model/ | OpenAI上线科学博客，首发用Astra模型在格点上定义量子场论标准模型、直面费米子倍增难题——AI for Science进入组织化竞争 |
 | Google-ProjectZero-30Day-Disclosure | 2026-11-16 | https://www.ithome.com/1/027/262.htm | 谷歌Project Zero将逐步把漏洞披露宽限期缩至30天，因AI辅助漏洞挖掘加快发现速度——行业惯例按AI速度重新校准 |
-
-## 2026-11-15
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| DeepSeek-Fullstack-App-API | 2026-11-15 | https://www.qbitai.com/2026/11/510003.html | DeepSeek开放全家桶应用API：Search/Fetch/OCR/ASR/TTS独立计费，语音五折（ASR 0.39元/小时），官方称可1:1复刻DeepSeek App并开源前端Demo——放弃自营超级应用、争夺AI应用底座定价权 |
-| Nvidia-Reinstate-Petition-120k | 2026-11-15 | https://techcrunch.com/2026/11/14/elon-musk-other-tech-execs-sign-petition-calling-on-nvidia-to-reinstate-jensen-huang/ | 要求恢复黄仁勋职务的请愿超12万人（含5965名在职员工、6.3万股东），马斯克/Sweeney/Garry Tan联署；副总裁Catanzaro表态支持董事会与临时CEO克雷斯——治理危机进入员工股东公开施压的拉锯阶段 |
-| SPU-Wetlab-Prediction-Benchmark | 2026-11-15 | https://www.qbitai.com/2026/11/510232.html | UniPat AI牵头湿实验预测基准SPU：116任务4207实验，Opus 5.5最高仅0.486分；GPT-6 Astra推理拉满成本翻5.3倍得分几乎不变——堆推理算力≠科研判断更好 |
-| White-House-Superintelligence-Workgroup-Liability | 2026-11-15 | https://www.ithome.com/1/027/229.htm | 白宫超级智能工作组建议12个月内限制AI企业安全事件监管责任、鼓励主动报告，立场从处罚威慑转向豁免换透明——美国AI安全治理路线转向 |
-| Cursor-Malicious-Claude-Code-Ext | 2026-11-15 | https://www.ithome.com/1/027/215.htm | Cursor披露安全事件调查：恶意Claude Code扩展最多波及5000用户——AI编程工具扩展生态成供应链攻击新面 |
-| Tesla-Cybercab-Personal-Preorder | 2026-11-15 | https://techcrunch.com/2026/11/14/tesla-opens-cybercab-pre-orders-for-personal-use-with-geo-restrictions-and-a-299-monthly-fee/ | Tesla Cybercab开放个人预购：月费299美元+地理围栏限制——Robotaxi订阅制商业化试水 |
-| Meta-Italy-GDPR-805M-Fine | 2026-11-15 | https://www.ithome.com/1/027/227.htm | Meta因Facebook擅自读取意大利用户相册被罚8.05亿欧元——欧洲数据监管对头部平台持续高压 |
-| Mercury-Research-AMD-Q3-Share-Drop | 2026-11-15 | https://www.ithome.com/1/027/185.htm | Mercury Research：AMD Q3桌面CPU份额跌破30%，Intel收复失地——消费端CPU格局阶段性 reversal |
-| Huada-Jiutian-EDA-Xinyusi | 2026-11-15 | https://www.ithome.com/1/027/230.htm | 华大九天联合大湾区基金完成国产数字前端EDA整合，新公司新禹思成立——国产EDA从点工具走向整合 |
-| Kirin-9050-Maliang-GPU | 2026-11-15 | https://www.ithome.com/1/027/181.htm | 麒麟9050新马良GPU公开：二代硬件光追、2亿像素融合拍照——国产SoC图形影像IP迭代 |
-| Cloudflare-Kitesurf-Agent-Browser | 2026-11-15 | https://www.ithome.com/1/027/197.htm | Cloudflare开源AI智能体浏览器Kitesurf，资源消耗低于Chromium——Agent基础设施轻量化开源选项 |
 
