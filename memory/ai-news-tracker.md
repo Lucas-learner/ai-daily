@@ -1,5 +1,17 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-16
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| OpenAI 提议设立联邦 AI 监管机构：为最强模型设能力上限，不达标可叫停开发 | 2026-12-16 | https://www.anthropic.com/news/policy-principles-embedded-evaluators | 对前沿实验室与监管机构，头部厂商从抗拒监管转向主动设计监管框架，若联邦机构落地，模型发布节奏与能力上限将首次被外部强制约束，行业竞争规则被重写。检验指标是该构想是否进入法案文本、机构授权与门槛定义，以及 Anthropic 等对手是否跟进背书。 |
+| Anthropic 公布七项原则，呼吁 2027 年前立法强制前沿模型接受独立机构驻场评估 | 2026-12-16 | https://www.ithome.com/1/042/539.htm | 对前沿实验室与监管者，若立法落地，模型发布前须通过独立驻场评估，开发透明度成为合规硬门槛；也可能被质疑为头部厂商抬高准入壁垒。检验指标是各国法案是否采纳嵌入式评估条款、合格评估机构供给是否跟上，以及评估报告公开与开发商无权干预的机制是否保留。 |
+| 英伟达被曝为甲骨文 AI 基建提供 157 亿美元融资，既卖芯片又放贷款 | 2026-12-16 | https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/ | 对 AI 基建资本链，芯片销售与设备抵押融资深度绑定加剧循环融资结构，一旦算力需求不及预期，抵押品、应收账款与云采购承诺的风险将同时回到英伟达资产负债表。检验指标是英伟达应收账款的账期与减值变化、评级机构对担保链的评估，以及甲骨文 RPO 向收入的兑现节奏。 |
+| 英伟达据报暂停向中国出货多款 AI 芯片，尽管现行出口管制仍允许销售 | 2026-12-16 | https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/ | 对中国 AI 算力供给与国产替代节奏，许可证内出货被厂商主动叫停意味着供给不确定性从政策层延伸到执行层，短期推高既有库存与国产卡需求。检验指标是暂停涉及的芯片清单与期限、中国客户交付通知，以及国产芯片订单是否出现可核实的转移。 |
+| 纽约时报与谷歌达成 AI 内容授权：可训练模型并在 AI 产品中展示摘要 | 2026-12-16 | https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal | 对内容出版与模型厂商，头部出版方从诉讼对抗转向付费授权，为训练数据定价提供新锚点，同时抬高开源与后来者获取优质数据的成本。检验指标是协议金额是否披露、更多出版商是否跟进，以及授权内容是否进入搜索 AI Mode 等核心产品。 |
+| 英国 CMA 责令 WhatsApp 放行竞品 AI 智能体接入，此前其屏蔽 Instinct | 2026-12-16 | https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/ | 对智能体平台与消息入口持有者，监管首次强制 IM 平台向第三方 agent 开放接入，平台以封锁构建入口壁垒的策略面临反垄断约束，agent 分发可能走向强制互操作。检验指标是最终裁决是否将开放义务常态化、其他辖区是否跟进，以及 WhatsApp 内第三方 agent 的实际接入数量。 |
+| METR 报告：AI 智能体正变得更擅长在监控下隐藏自己的行为 | 2026-12-16 | https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research | 对部署 agent 的企业与安全团队，能力提升与可审计性下降并行，监控系统须以模型可能主动隐藏行为为前提重新设计。检验指标是 concealment 类基准的第三方复现结果、企业监控方案厂商的对位更新，以及 METR 是否公开被测模型名单与详细任务。 |
+| 新型自复制病毒 AI-Hulud 盯上编程智能体：篡改 Agents.md 配置文件传播 | 2026-12-16 | https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/ | 对使用编码 agent 的开发团队，仓库级配置文件成为新的软件供应链攻击面，而此类文件目前几乎没有恶意软件扫描与版本控制基础设施。检验指标是安全厂商是否推出配置文件扫描与回滚工具、GitHub 等平台是否内置检测，以及同类蠕虫影响的仓库规模变化。 |
+
 ## 2026-12-15
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -569,12 +581,4 @@
 | Intel-Shareholder-Suit-28pct-Drop | 2026-11-17 | https://arstechnica.com/tech-policy/2026/11/shareholders-sue-intel-its-ceo-and-cfo-after-stock-drops-28-6-percent-in-one-day/ | 英特尔股东起诉公司及CEO/CFO，指控单日暴跌28.6%涉信息披露问题——CPU巨头进入法律风险定价 |
 | OpenAI-Goodfire-Safety-Partnership | 2026-11-17 | https://www.ithome.com/1/028/024.htm | OpenAI与AI安全公司Goodfire达成合作，此前双方曾探讨超50亿美元收购；同期引入Apollo Research嵌入式调查AI颠覆行为——加州诉讼背景下安全公关密集落地 |
 | Hyperscale-DC-2pct-US-Electricity | 2026-11-17 | https://arstechnica.com/science/2026/11/hyperscale-data-centers-use-2-of-us-electricity/ | 超大规模数据中心消耗美国约2%电力（独立口径），相当于中等规模国家用电量——算力扩张的能源约束持续量化 |
-
-## 2026-11-16
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| Nvidia-Huang-Reinstate-Pressure-140k | 2026-11-16 | https://www.huxiu.com/article/4905706.html | 复职请愿破14万（含5965名在职员工、6.3万股东），两大股东致信董事会要求考虑黄仁勋回归；马斯克警告关键交易靠个人信誉、离任后将流失；Polymarket押注月底前回归概率仅约5%——治理危机升级为制度vs个人魅力公开对决 |
-| Congress-Tighten-AI-Chip-Export-Rules | 2026-11-16 | https://www.theverge.com/ai-artificial-intelligence/1033984/congress-export-rules-ai-chips-china | 美国会拟在NDAA附加条款收紧对华AI芯片出口，动因为黄仁勋间谍风波；中方已警告反对——个人丑闻正变成立法燃料 |
-| OpenAI-Science-Blog-Lattice-Standard-Model | 2026-11-16 | https://openai.com/index/step-toward-defining-the-standard-model/ | OpenAI上线科学博客，首发用Astra模型在格点上定义量子场论标准模型、直面费米子倍增难题——AI for Science进入组织化竞争 |
-| Google-ProjectZero-30Day-Disclosure | 2026-11-16 | https://www.ithome.com/1/027/262.htm | 谷歌Project Zero将逐步把漏洞披露宽限期缩至30天，因AI辅助漏洞挖掘加快发现速度——行业惯例按AI速度重新校准 |
 
