@@ -245,39 +245,61 @@ def update_events(day, items, draft, rows):
             i = int(proposal["id"])
             record, row = items[i], rows[i]
             quote, reason = proposal["quote"].strip(), clean(proposal["reason"])
-            if (key in changed or not re.fullmatch(r"[a-z0-9-]{3,90}",key)
-                    or not record["selected"] or record["role"] not in editorial.INDEPENDENT | {"官方原件"}
-                    or len(quote)<12 or quote not in (row.get("summary") or "")[:500]
-                    or not 2<=reason.count("。")<=3 or len(reason)>160 or "\n" in reason):
+            authoritative_media = (
+                record["role"] == "转述"
+                and record.get("grade") in ("S", "A")
+                and evidence.reporting(row["url"], row["title"])
+                and not evidence.belongs(evidence.host(row["url"]), editorial.CN_MEDIA)
+            )
+            role_ok = record["role"] in editorial.INDEPENDENT | {"官方原件"} or authoritative_media
+            if key in changed or not re.fullmatch(r"[a-z0-9-]{3,90}", key):
+                print(f"SKIP ongoing update {key!r}: 重复或 id 格式无效", flush=True)
                 continue
-            if record["role"]=="官方原件" and not re.search(
-                    r"财报|监管|公告|法案|生效|判决|裁定|禁令|filing|quarterly|regulation|court|order",row["title"]+" "+quote,re.I):
+            if not record["selected"] or not role_ok:
+                print(f"SKIP ongoing update {key}: 关联条目未入选或信源角色不符 ({record.get('role')})", flush=True)
                 continue
-            if action=="add" and key not in existing:
+            if len(quote) < 12 or quote not in (row.get("summary") or "")[:500]:
+                print(f"SKIP ongoing update {key}: quote 未在主来源摘要中逐字匹配", flush=True)
+                continue
+            if not 2 <= reason.count("。") <= 3 or len(reason) > 160 or "\n" in reason:
+                print(f"SKIP ongoing update {key}: reason 须 2–3 句且不超过 160 字（当前 {len(reason)} 字 / {reason.count('。')} 句）", flush=True)
+                continue
+            if record["role"] == "官方原件" and not re.search(
+                    r"财报|监管|公告|法案|生效|判决|裁定|禁令|filing|quarterly|regulation|court|order", row["title"] + " " + quote, re.I):
+                print(f"SKIP ongoing update {key}: 官方原件非公告/监管/财报类文件", flush=True)
+                continue
+            if action == "add" and key not in existing:
                 title = clean(proposal["title"])
-                if not terms(record["title"]) & terms(title+reason):
+                if not terms(record["title"]) & terms(title + reason):
+                    print(f"SKIP ongoing add {key}: 标题/分析与主条目无词汇交集", flush=True)
                     continue
-                active = [e for e in events if e["status"]=="active" and
-                          (day-dt.date.fromisoformat(e["updated_date"])).days < 7]
-                if len(active)>=4 or any(e["title"]==title for e in active):
+                active = [e for e in events if e["status"] == "active" and
+                          (day - dt.date.fromisoformat(e["updated_date"])).days < 7]
+                if len(active) >= 4 or any(e["title"] == title for e in active):
+                    print(f"SKIP ongoing add {key}: 已达 4 条上限或标题重复", flush=True)
                     continue
-                event = dict(id=key,title=title,first_date=str(day))
+                event = dict(id=key, title=title, first_date=str(day))
                 events.append(event)
-                existing[key]=event
-            elif action in ("update","close") and key in existing:
+                existing[key] = event
+            elif action in ("update", "close") and key in existing:
                 event = existing[key]
-                if (event["status"]!="active" or event["reason"]==reason
-                        or not terms(record["title"]) & terms(event["title"]+event["reason"])):
+                if event["status"] != "active" or event["reason"] == reason:
+                    print(f"SKIP ongoing {action} {key}: 事件未处于 active 或无实质改写", flush=True)
+                    continue
+                if not terms(record["title"]) & terms(event["title"] + event["reason"]):
+                    print(f"SKIP ongoing {action} {key}: 与原事件线无词汇交集", flush=True)
                     continue
             else:
+                print(f"SKIP ongoing {action} {key}: 动作与现有事件状态不匹配", flush=True)
                 continue
-            event.update(reason=reason,updated_date=str(day),report_date=str(day),
-                         status="closed" if action=="close" else "active",source_url=record["url"])
+            event.update(reason=reason, updated_date=str(day), report_date=str(day),
+                         status="closed" if action == "close" else "active", source_url=record["url"])
             changed.add(key)
-        except (KeyError,TypeError,ValueError,AttributeError):
+        except (KeyError, TypeError, ValueError, AttributeError) as exc:
+            print(f"SKIP ongoing update: 字段异常 ({exc})", flush=True)
             continue
     if changed:
-        HIGHLIGHTS.write_text(json.dumps(events,ensure_ascii=False,indent=2)+"\n")
+        HIGHLIGHTS.write_text(json.dumps(events, ensure_ascii=False, indent=2) + "\n")
 
 
 def load_pool(day):
@@ -390,6 +412,37 @@ def category(row, label):
     return "industry"
 
 
+def format_insight(raw):
+    text = clean(raw)
+    if "\n" not in text:
+        m = re.match(r"^([^。]{1,59}。)\s*(.+)$", text)
+        if m:
+            return f"{m.group(1)}\n\n{m.group(2)}"
+    return text
+
+
+def format_emoji(raw, fallback):
+    s = (raw or "").strip()
+    if s and len(s) <= 4 and not re.search(r"[\sA-Za-z0-9*_#<>[\]()]", s):
+        return s
+    return fallback
+
+
+def format_brief(entry):
+    if isinstance(entry.get("brief"), str) and entry["brief"].strip():
+        return clean(entry["brief"])
+    detail = clean(entry["detail"]) if (entry.get("detail") or "").strip() else ""
+    signal = clean(entry["signal"]) if (entry.get("signal") or "").strip() else ""
+    if not detail:
+        return signal
+    if not signal or signal in detail:
+        return detail
+    if detail in signal:
+        return signal
+    sep = "" if detail[-1] in "。！？；" else "。"
+    return f"{detail}{sep}{signal}"
+
+
 def install(day,out):
     rows,draft = json.loads(out.with_suffix(".json").read_text())
     validate(rows, draft)
@@ -421,14 +474,17 @@ def install(day,out):
         if sec != "其他要闻":
             items[i]["sources"] = refs
         signal = clean(a["signal"])
-        lines.append(f"| {title} | {day} | {url} | {signal} |")
+        detail_clean = clean(a["detail"]) if (a.get("detail") or "").strip() else signal
+        tracker_topic = clean(a.get("event") or title)[:55]
+        tracker_desc = re.sub(r"\s+", " ", detail_clean)[:95]
+        lines.append(f"| {tracker_topic} | {day} | {url} | {tracker_desc} |")
         if sec == "其他要闻":
-            entry = f"- **[{title}]({url})**：{signal}"
+            entry = f"- **[{title}]({url})**：{format_brief(a)}"
         else:
-            icon = "🔥" if sec=="头条" else "📌"
+            icon = format_emoji(a.get("emoji"), "🔥" if sec=="头条" else "📌")
             published = dt.datetime.fromisoformat(r["publishedAt"].replace("Z","+00:00")).astimezone(dt.timezone(dt.timedelta(hours=8)))
             sources = " / ".join("[{}]({})".format(v["source"], v["url"]) for v in refs)
-            entry = f"{icon} **{title}**\n\n- **来源**：{sources} | **时间**：{published.month}月{published.day}日\n\n{clean(a['detail'])}\n\n信号：{signal}"
+            entry = f"{icon} **{title}**\n\n- **来源**：{sources} | **时间**：{published.month}月{published.day}日\n\n{detail_clean}\n\n信号：{signal}"
         sections[sec].append(entry)
     editorial.check_records(day,list(items.values()))
     for icon, (name, entries) in zip("🔥📌📎",sections.items()):
@@ -437,7 +493,7 @@ def install(day,out):
         if not sections["头条"] and name == "核心动态":
             name = "今日重点"
         body += [f"### {icon} {name}", ("\n" if name=="其他要闻" else "\n\n---\n\n").join(entries)]
-    body += ["### 💡 今日洞察", clean(draft["insight"])]
+    body += ["### 💡 今日洞察", format_insight(draft["insight"])]
     out.with_suffix(".md").write_text("\n\n".join(body)+"\n")
     out.with_suffix(".jsonl").write_text("".join(json.dumps(a,ensure_ascii=False)+"\n" for a in items.values()))
     report = Path(f"reports/{str(day)[:7]}.md")

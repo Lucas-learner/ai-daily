@@ -32,39 +32,31 @@ fi
 
 mkdir -p "$TARGET_DIR"
 
-# 提取首页摘要卡片内容：
-# - TL;DR：今日洞察首句（去掉行内加粗后整句加粗）
-# - 重点清单：头条全部 + 核心动态补足，合计最多 5 条，链接到当日锚点，不显示分类/标题 emoji
+# 提取首页摘要卡片内容（复用 build-site.py 解析器，保证与公网 aidaily.zhang.sarl 100% 一致）：
+# - TL;DR：今日洞察首句（整句加粗）
+# - 重点清单：头条全部 + 核心动态补足，合计最多 5 条
 TMP_BODY=$(mktemp)
-awk -v date="$DATE" -v ym="$YEAR_MONTH" '
-  BEGIN { in_section=0; in_insight=0; n=0; tldr="" }
-  $0 ~ ("^## 【" date "】") { in_section=1; next }
-  in_section && /^## 【/ { exit }
-  in_section && /^### 💡 今日洞察/ { in_insight=1; next }
-  in_section && /^### / { in_insight=0 }
-  in_insight && /^$/ { next }
-  # 跳过旧格式引言行 "今日 AI 行业呈现三大主题："
-  in_insight && /^今日 AI 行业呈现.*主题：$/ { next }
-  in_insight && tldr=="" {
-    line=$0
-    sub(/。.*$/, "。", line)
-    tldr = line
-    gsub(/\*\*/, "", tldr)
-    next
-  }
-  # 新闻标题可能使用 🚀/💰/🤖 等不同 emoji；从独立加粗标题行提取正文，不限定 emoji 类型。
-  in_section && !in_insight && /^[^*]*\*\*.*\*\*[[:space:]]*$/ && n<5 {
-    line=$0
-    sub(/^[^*]*\*\*/, "", line)
-    sub(/\*\*[[:space:]]*$/, "", line)
-    items[++n] = "- " line
-  }
-  END {
-    if (tldr != "") print "**" tldr "**\n"
-    for (i=1; i<=n; i++) print items[i]
-    if (n>0) print "……"
-  }
-' "$REPORT" > "$TMP_BODY"
+REPORT="$REPORT" TARGET_DATE="$DATE" PROJECT_DIR="$PROJECT_DIR" python3 - <<'PYEOF' > "$TMP_BODY"
+import os, re, runpy
+from pathlib import Path
+
+project = Path(os.environ["PROJECT_DIR"])
+report = Path(os.environ["REPORT"]).read_text(encoding="utf-8")
+day = os.environ["TARGET_DATE"]
+m = re.search(rf"^## 【{re.escape(day)}】[^\n]*\n(.*?)(?=^## 【|\Z)", report, re.M | re.S)
+if not m:
+    raise SystemExit(0)
+mod = runpy.run_path(str(project / "scripts" / "build-site.py"))
+parsed = mod["parse_day_block"](day, day[:7], m.group(1))
+tldr = (parsed["insight"].get("tldr") or "").replace("**", "").strip()
+picks = parsed["headlines"] + parsed["core"]
+if tldr:
+    print(f"**{tldr}**\n")
+for st in picks[:5]:
+    print(f"- {st['title']}")
+if picks:
+    print("……")
+PYEOF
 
 if [ ! -s "$TMP_BODY" ]; then
   echo "No insight found for $DATE in $REPORT" >&2

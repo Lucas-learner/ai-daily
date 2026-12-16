@@ -247,6 +247,12 @@ def parse_insight(section_md: str) -> dict[str, str]:
     tldr_clean = re.sub(r"^(?:[-•]\s*)?(?:\*\*)?TL;?DR(?:\*\*)?[：:]\s*", "", first, flags=re.IGNORECASE)
     tldr_clean = re.sub(r"^\*\*(.+)\*\*$", r"\1", tldr_clean).strip()
     rest = "\n\n".join(lines[1:]) if len(lines) > 1 else ""
+    # Fallback for single-paragraph insights: split first sentence (ending at 。) as TL;DR
+    if not rest:
+        m = re.match(r"^([^。]{1,80}。)\s*(.+)$", tldr_clean)
+        if m:
+            tldr_clean = m.group(1).strip()
+            rest = m.group(2).strip()
     return {
         "tldr": tldr_clean,
         "body_html": md_to_html(rest) if rest else "",
@@ -667,9 +673,14 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
                     html_content = html_content.replace(
                         '<div class="empty-state">正在加载最新日报…</div>',
                         '<article style="line-height:1.85;overflow-wrap:anywhere">' + body + '</article>')
+                page_desc = html.escape((date_meta.get(day, {}).get("tldr") or f"AI日报 {day} 每日行业信号与洞察")[:160])
                 page = ('<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
                         '<meta name="viewport" content="width=device-width, initial-scale=1">'
                         '<meta http-equiv="Content-Security-Policy" content="script-src &apos;none&apos;">'
+                        f'<meta name="description" content="{page_desc}">'
+                        f'<meta property="og:title" content="AI 日报 · {escape_module.escape(day)}">'
+                        f'<meta property="og:description" content="{page_desc}">'
+                        '<meta property="og:type" content="article">'
                         f'<title>AI 日报 · {escape_module.escape(day)}</title>'
                         '<style>:root{color-scheme:light dark}body{max-width:44rem;margin:3rem auto;padding:0 1.2rem;'
                         'font:17px/1.85 system-ui;overflow-wrap:anywhere}a{color:inherit}hr{opacity:.25}h3{margin-top:2rem}</style>'
@@ -678,6 +689,52 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
         (dist_dir / "index.html").write_text(html_content, encoding="utf-8")
     except ImportError:
         (dist_dir / "index.html").write_text("<!-- site_template.py pending -->", encoding="utf-8")
+
+    # 6. Generate RSS 2.0 feed (last 30 editions) & sitemap.xml
+    site_url = "https://aidaily.zhang.sarl"
+    rss_items = []
+    for day in all_dates[:30]:
+        meta_d = date_meta.get(day) or {}
+        tldr = meta_d.get("tldr") or f"{day} AI 行业日报"
+        pub_dt = datetime.strptime(day, "%Y-%m-%d").strftime("%a, %d %b %Y 00:00:00 +0000")
+        raw_md = static_days.get(day, "")
+        desc_html = html.escape(md_to_html(raw_md)[:12000])
+        rss_items.append(
+            f"  <item>\n"
+            f"    <title>{html.escape(f'AI日报 {day}：{tldr}')}</title>\n"
+            f"    <link>{site_url}/#day/{day}</link>\n"
+            f"    <guid isPermaLink=\"false\">aidaily-{day}</guid>\n"
+            f"    <pubDate>{pub_dt}</pubDate>\n"
+            f"    <description>{desc_html}</description>\n"
+            f"  </item>"
+        )
+    build_pub = datetime.now().strftime("%a, %d %b %Y %H:%M:%S +0800")
+    rss_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        '<channel>\n'
+        '  <title>AI日报 · 每日行业信号与洞察</title>\n'
+        f'  <link>{site_url}/</link>\n'
+        f'  <atom:link href="{site_url}/feed.xml" rel="self" type="application/rss+xml"/>\n'
+        '  <description>每日 08:00 更新：AI 行业头条信号、核心动态与持续事件追踪。</description>\n'
+        '  <language>zh-CN</language>\n'
+        f'  <lastBuildDate>{build_pub}</lastBuildDate>\n'
+        + "\n".join(rss_items)
+        + "\n</channel>\n</rss>\n"
+    )
+    (dist_dir / "feed.xml").write_text(rss_xml, encoding="utf-8")
+
+    sitemap_urls = [f"  <url><loc>{site_url}/</loc><lastmod>{latest_date}</lastmod></url>"] if latest_date else []
+    for day in all_dates:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+            sitemap_urls.append(f"  <url><loc>{site_url}/data/days/{day}.html</loc><lastmod>{day}</lastmod></url>")
+    sitemap_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(sitemap_urls)
+        + "\n</urlset>\n"
+    )
+    (dist_dir / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
 
     return {
         "days": len(all_dates),

@@ -42,8 +42,18 @@ def main(day):
         return
     pool = Path(f'tmp/pool-{day}.jsonl')
     known = {url_key(json.loads(x)['url']) for x in pool.read_text().splitlines()} if pool.exists() else set()
-    raw = subprocess.check_output(['curl','--noproxy','*','--max-time','12','-fsS','--compressed',
-        '-A','ai-daily/1.0 (+https://aidaily.zhang.sarl/)',ENDPOINT],text=True)
+    raw = None
+    for extra in (['--noproxy', '*'], []):
+        try:
+            raw = subprocess.check_output(
+                ['curl', *extra, '--max-time', '12', '-fsS', '--compressed',
+                 '-A', 'ai-daily/1.0 (+https://aidaily.zhang.sarl/)', ENDPOINT],
+                text=True, stderr=subprocess.DEVNULL)
+            break
+        except subprocess.SubprocessError:
+            continue
+    if raw is None:
+        raise RuntimeError('AIHOT 线索拉取失败')
     leads=list(extract(raw,day,known))
     dest.write_text(''.join(json.dumps(r)+'\n' for r in leads))
     print('AIHOT 原文待核线索',len(leads))

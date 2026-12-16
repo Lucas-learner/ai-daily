@@ -105,10 +105,17 @@ def load_recent_urls(days: int = 30) -> set[str]:
 def normalize_url(url: str) -> str:
     url = url.strip()
     p = urlparse(url)
+    host = (p.hostname or "").lower().removeprefix("www.")
+    netloc = f"{host}:{p.port}" if p.port else host
     if p.query:
-        kept = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True) if not k.lower().startswith("utm_")]
+        kept = sorted(
+            (k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
+            if not k.lower().startswith("utm_")
+            and k.lower() not in ("fbclid", "gclid")
+            and not (k.lower() == "f" and v.lower() == "rss")
+        )
         p = p._replace(query=urlencode(kept))
-    cleaned = urlunparse(p._replace(fragment=""))
+    cleaned = urlunparse(p._replace(scheme="https", netloc=netloc, fragment=""))
     return cleaned[:-1] if cleaned.endswith("/") else cleaned
 
 
@@ -178,7 +185,8 @@ def parse_feed(data: bytes) -> list[tuple[str, str, str, str]]:
             date = text_of(entry.find(f"{ATOM_NS}published")) or text_of(
                 entry.find(f"{ATOM_NS}updated")
             )
-            items.append((title, link, date, text_of(entry.find(f"{ATOM_NS}summary"))))
+            summary = text_of(entry.find(f"{ATOM_NS}summary")) or text_of(entry.find(f"{ATOM_NS}content"))
+            items.append((title, link, date, summary))
     else:
         for item in root.findall(".//{*}item"):
             title = text_of(item.find("{*}title"))
@@ -249,12 +257,19 @@ def fetch_hf_papers(cutoff=None, end=None, day=None) -> tuple[str, list[dict], s
         if not pid or not title:
             continue
         upvotes = int(paper.get("upvotes") or 0)
-        pub = item.get("publishedAt") or paper.get("publishedAt")
+        # HF Daily Papers 按社区收录日（submittedOnDailyAt）入榜，而 arXiv publishedAt 常早 1–4 天。
+        # 当指定 --day 拉取当日榜单时，优先用 submittedOnDailyAt 匹配时间窗。
+        pub = (paper.get("submittedOnDailyAt") or item.get("submittedOnDailyAt")
+               or item.get("publishedAt") or paper.get("publishedAt"))
         dt = parse_date(pub)
         if not in_window(dt, cutoff, end):
-            continue
+            if day and cutoff is not None:
+                dt = cutoff
+            else:
+                continue
+        summary = (paper.get("summary") or item.get("summary") or "").strip()
         ranked.append((upvotes, title, f"https://huggingface.co/papers/{pid}",
-                       dt.isoformat() if dt else None, paper.get("summary") or ""))
+                       dt.isoformat() if dt else None, summary))
 
     ranked.sort(key=lambda x: x[0], reverse=True)
     out = [
@@ -279,8 +294,19 @@ def update_health(counts):
         previous = {}
     state = {}
     for name, count in counts.items():
-        failed = previous.get(name, {}).get("failures", 0) + 1 if count is None else 0
-        state[name] = {"failures": failed, "kept": count, "checked": datetime.now(timezone.utc).isoformat()}
+        prev = previous.get(name) or {}
+        failed = prev.get("failures", 0) + 1 if count is None else 0
+        zero_streak = prev.get("zero_streak", 0) + 1 if count == 0 else (0 if count and count > 0 else prev.get("zero_streak", 0))
+        state[name] = {
+            "failures": failed,
+            "kept": count,
+            "zero_streak": zero_streak,
+            "checked": datetime.now(timezone.utc).isoformat(),
+        }
+        if failed >= 3:
+            print(f"WARN: 订阅源连续 {failed} 次抓取失败: {name}", file=sys.stderr)
+        elif zero_streak >= 14:
+            print(f"WARN: 订阅源连续 {zero_streak} 次无候选，请检查 feed 是否失效: {name}", file=sys.stderr)
         if failed >= 2:
             print(f"WARN: {name} 连续 {failed} 次采集失败，请检查订阅源", file=sys.stderr)
     try:

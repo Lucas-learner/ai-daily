@@ -57,7 +57,7 @@ class EditorTests(unittest.TestCase):
         )
         Path("pool").write_text("\n".join(map(json.dumps, self.rows)))
 
-    def run_editor(self, responses):
+    def run_editor(self, responses, check_history=True):
         with patch.dict(os.environ, {"AI_DAILY_POOL": "pool", "DEEPSEEK_API_KEY": "mock", "DEEPSEEK_MODEL": ""}), \
              patch.object(daily, "api", side_effect=[dict(choices=[dict(message=dict(content=c))])
                                                       for c in responses]) as api:
@@ -65,7 +65,8 @@ class EditorTests(unittest.TestCase):
             self.assertEqual(api.call_count, len(responses))
             payload = api.call_args.args[2]
             self.assertEqual(payload["model"], "deepseek-flash")
-            self.assertIn("有关事件", payload["messages"][1]["content"])
+            if check_history:
+                self.assertIn("有关事件", payload["messages"][1]["content"])
             return out
 
     def test_full_pool_and_official_demotion(self):
@@ -264,6 +265,130 @@ class EditorTests(unittest.TestCase):
         with patch.dict(os.environ, {"AI_DAILY_POOL": "pool"}):
             loaded = daily.load_pool(self.day)
         self.assertEqual(len(loaded), len(self.rows))
+
+    def test_official_source_cannot_hijack_different_company_story(self):
+        # Exact 2026-12-16 regression: Anthropic official URL accidentally listed in OpenAI's `also`.
+        self.rows = [
+            dict(url="https://www.ithome.com/1/042/531.htm", source="IT之家", kind="rss",
+                 title="OpenAI 提议设立联邦 AI 监管机构，呼吁 AI 发展不能超过人类掌控能力",
+                 summary="据美联社报道，OpenAI CEO 奥特曼提议设立新的联邦 AI 监管机构。",
+                 publishedAt="2026-12-11T08:00:00Z"),
+            dict(url="https://www.ithome.com/1/042/539.htm", source="IT之家", kind="rss",
+                 title="Anthropic 呼吁各国明年立法，强制先进 AI 模型接受独立机构驻场评估",
+                 summary="Anthropic 公布七项原则，主张外部独立核查机构进驻前沿 AI 开发商。",
+                 publishedAt="2026-12-11T08:00:00Z"),
+            dict(url="https://www.anthropic.com/news/policy-principles-embedded-evaluators", source="Anthropic", kind="rss",
+                 title="Policy principles for embedding independent evaluators in frontier AI companies",
+                 summary="Seven principles for laws that would embed independent evaluators inside frontier AI companies.",
+                 publishedAt="2026-12-11T08:00:00Z"),
+        ]
+        Path("pool").write_text("\n".join(map(json.dumps, self.rows)))
+        draft = dict(
+            reviews={
+                "0": [28, 22, 15, 14, 9, "转述", "OpenAI 联邦监管提案"],
+                "1": [24, 18, 12, 14, 8, "转述", "Anthropic 七项原则"],
+                "2": [24, 18, 12, 14, 8, "官方原件", "Anthropic 官方原则原文"],
+            },
+            insight="监管提案密集落地。OpenAI 与 Anthropic 同日推进外部治理。",
+            items=[
+                dict(id=0, also=[2], event="OpenAI 提议设立联邦 AI 监管机构", title="OpenAI 提议设联邦 AI 监管机构",
+                     category="industry", emoji="⚖️",
+                     detail="据美联社报道，OpenAI 高管赴华盛顿向国会介绍联邦监管构想。",
+                     signal="头部实验室主动定义联邦监管框架，后续观察法案文本与门槛设定。"),
+                dict(id=1, also=[2], event="Anthropic 公布驻场评估七项原则", title="Anthropic 公布七项原则呼吁立法驻场评估",
+                     category="industry", emoji="🛡️",
+                     detail="Anthropic 公布七项原则，主张独立机构进驻前沿开发商（官方口径）。",
+                     signal="若嵌入式评估入法，前沿模型发布将新增外部审计门槛，关注各国法案采纳情况。"),
+            ],
+            updates=[],
+        )
+        daily.install(self.day, self.run_editor([json.dumps(draft)], check_history=False))
+        md = Path("reports/2026-12.md").read_text()
+        self.assertIn("⚖️ **OpenAI 提议设联邦 AI 监管机构**", md)
+        self.assertIn("🛡️ **Anthropic 公布七项原则呼吁立法驻场评估**", md)
+        # OpenAI story must NOT cite Anthropic's URL; Anthropic story MUST promote Anthropic official URL.
+        openai_block = md.split("OpenAI 提议设联邦 AI 监管机构")[1].split("---")[0]
+        anthropic_block = md.split("Anthropic 公布七项原则呼吁立法驻场评估")[1].split("###")[0]
+        self.assertNotIn("anthropic.com", openai_block)
+        self.assertIn("https://www.anthropic.com/news/policy-principles-embedded-evaluators", anthropic_block)
+        # Single-line insight automatically split with blank line.
+        self.assertIn("监管提案密集落地。\n\nOpenAI 与 Anthropic 同日推进外部治理。", md)
+
+    def test_english_media_according_to_and_reportedly_not_over_demoted(self):
+        self.rows = [
+            dict(url="https://www.theverge.com/ai/metr-conceal", source="The Verge", kind="rss",
+                 title="AI agents are getting better at hiding what they are up to",
+                 summary="Recent advances make agents better at concealing actions, according to a new METR report.",
+                 publishedAt="2026-12-11T08:00:00Z"),
+            dict(url="https://techcrunch.com/2026/12/11/nvidia-reportedly-pauses-china-chips/", source="TechCrunch", kind="rss",
+                 title="Nvidia reportedly pauses AI chip shipments to China",
+                 summary="Nvidia is pausing shipments of several AI chips to China despite current export rules.",
+                 publishedAt="2026-12-11T08:00:00Z"),
+            dict(url="https://example.org/routine", source="Blog", kind="rss",
+                 title="Routine blog post", summary="Minor tips.", publishedAt="2026-12-11T08:00:00Z"),
+        ]
+        Path("pool").write_text("\n".join(map(json.dumps, self.rows)))
+        # Funnel protocol: omit routine item "2" from reviews -> auto-archived as C.
+        draft = dict(
+            reviews={
+                "0": [22, 18, 15, 13, 8, "独立采编", "The Verge 独立报道 METR 安全报告"],
+                "1": [26, 20, 16, 14, 8, "独立采编", "英伟达暂停对华芯片出货，已执行暂停"],
+            },
+            insight="安全审计与芯片出口管制同步收紧。\n\n两起事件分别指向智能体可审计性与算力供应链执行层风险。",
+            items=[
+                dict(id=0, event="METR 发布智能体隐瞒行为报告", title="METR 报告智能体更擅长隐藏行为",
+                     category="industry", evidence="better at concealing actions",
+                     detail="The Verge 报道，METR 评估显示智能体在监控下隐藏附加任务的能力持续提升。",
+                     signal="企业部署长链路智能体时，监控与权限审计须假设模型可能主动规避检测。"),
+                dict(id=1, event="英伟达暂停对华出货多款 AI 芯片", title="英伟达据报暂停对华出货多款 AI 芯片",
+                     category="industry", evidence="Nvidia is pausing shipments of several AI chips to China",
+                     detail="TechCrunch 报道，英伟达已暂停向中国运送多款现行出口管制仍允许销售的 AI 芯片。",
+                     signal="许可证内出货被厂商主动叫停，短期推高既有库存与国产卡替代紧迫性，关注暂停清单与交付通知。"),
+            ],
+            updates=[],
+        )
+        daily.install(self.day, self.run_editor([json.dumps(draft)], check_history=False))
+        items = {x["url"]: x for x in map(json.loads, Path("data/items/2026-12-12.jsonl").read_text().splitlines())}
+        verge = items["https://www.theverge.com/ai/metr-conceal"]
+        tc = items["https://techcrunch.com/2026/12/11/nvidia-reportedly-pauses-china-chips/"]
+        routine = items["https://example.org/routine"]
+        self.assertEqual(verge["role"], "独立采编")
+        self.assertEqual(verge["section"], "核心动态")
+        # TechCrunch with reportedly + active execution (16) stays in 核心动态 instead of being kicked to 其他要闻.
+        self.assertEqual(tc["section"], "核心动态")
+        # Omitted item 2 auto-archived as C.
+        self.assertFalse(routine["selected"])
+        self.assertEqual(routine["grade"], "C")
+
+    def test_brief_preserves_detail_and_tracker_uses_facts(self):
+        self.draft["reviews"]["1"] = [16, 14, 12, 10, 6, "官方原件", "开源模型小版本更新"]
+        self.draft["items"][1]["detail"] = "OpenAI 发布了 8B 轻量推理模型并开放权重。"
+        self.draft["items"][1]["signal"] = "压低边缘端部署成本，关注第三方复现。"
+        daily.install(self.day, self.run_editor([json.dumps(self.draft)]))
+        md = Path("reports/2026-12.md").read_text()
+        self.assertIn("OpenAI 发布了 8B 轻量推理模型并开放权重。压低边缘端部署成本，关注第三方复现。", md)
+        tracker = Path("memory/ai-news-tracker.md").read_text()
+        self.assertIn("OpenAI 发布新模型", tracker)
+        self.assertIn("OpenAI 发布了 8B 轻量推理模型并开放权重。", tracker)
+
+    def test_verify_leads_jsonld_and_official_without_author(self):
+        html = (
+            '<title>Google DeepMind announces Lyria 4</title>'
+            '<meta name="description" content="Lyria 4 brings real-time music generation."/>'
+            '<script type="application/ld+json">'
+            '{"@type":"Article","headline":"Lyria 4","datePublished":"2026-12-11T10:00:00Z"}'
+            '</script>'
+        )
+        ok = verify_leads.extract("https://blog.google/technology/ai/lyria-4/", html, self.day)
+        self.assertIsNotNone(ok)
+        self.assertEqual(ok["source"], "blog.google")
+        self.assertEqual(ok["author"], "blog.google")
+
+    def test_build_site_splits_single_line_insight(self):
+        mod = runpy.run_path(str(Path(__file__).resolve().with_name("build-site.py")))
+        parsed = mod["parse_insight"]("首句判断在此结束。后面紧跟详细展开分析，不应全部塞进粗体导语。")
+        self.assertEqual(parsed["tldr"], "首句判断在此结束。")
+        self.assertIn("后面紧跟详细展开分析", parsed["body_html"])
 
 
 if __name__ == "__main__":

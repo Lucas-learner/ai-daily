@@ -971,15 +971,30 @@ SITE_JS = r"""
         `;
       }
       if (day.core.length) {
-        html += `
-          <div class="sec-head" id="sec-core">
-            <h2 class="sec-heading">${day.headlines.length ? '核心动态' : '今日重点'}</h2>
-            <span class="sec-count">${day.core.length} 条</span>
-          </div>
-          <div class="core-list">
-            ${day.core.map((st, i) => renderCoreEntry(st, i)).join('')}
-          </div>
-        `;
+        if (!day.headlines.length) {
+          const leadCore = day.core.slice(0, 2);
+          const restCore = day.core.slice(2);
+          html += `
+            <div class="sec-head first" id="sec-core">
+              <h2 class="sec-heading">今日重点</h2>
+              <span class="sec-count">${day.core.length} 条 · 本期无 S 级头条</span>
+            </div>
+            <div class="headline-list">
+              ${leadCore.map(renderHeadlineCard).join('')}
+            </div>
+            ${restCore.length ? `<div class="core-list">${restCore.map((st, i) => renderCoreEntry(st, i + leadCore.length)).join('')}</div>` : ''}
+          `;
+        } else {
+          html += `
+            <div class="sec-head" id="sec-core">
+              <h2 class="sec-heading">核心动态</h2>
+              <span class="sec-count">${day.core.length} 条</span>
+            </div>
+            <div class="core-list">
+              ${day.core.map((st, i) => renderCoreEntry(st, i)).join('')}
+            </div>
+          `;
+        }
       }
       if (day.briefs.length) {
         html += `
@@ -1433,6 +1448,7 @@ def render_index_html(manifest: dict[str, Any]) -> str:
 <meta property="og:title" content="AI日报 · 每日行业信号与洞察">
 <meta property="og:description" content="每日 08:00 更新：头条信号、核心动态、跨日事件追踪与可检索 AI 信号库。">
 <meta property="og:type" content="website">
+<link rel="alternate" type="application/rss+xml" title="AI日报 RSS" href="/feed.xml">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%231a1a1c'/%3E%3Cpath d='M8 9.5h12M8 14h8M8 18.5h10' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='19.5' cy='14' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <title>AI日报 · 每日行业信号与洞察</title>
 <script>

@@ -16,12 +16,62 @@ class Metadata(HTMLParser):
     def __init__(self):
         super().__init__()
         self.tags = {}
+        self.jsonld = []
+        self._in_jsonld = False
+        self._in_title = False
+        self._buf = []
+        self.page_title = ""
 
     def handle_starttag(self, tag, attrs):
+        fields = dict(attrs)
         if tag == "meta":
-            fields = dict(attrs)
             key = fields.get("property") or fields.get("name") or ""
-            self.tags[key.lower()] = (fields.get("content") or "").strip()
+            if key:
+                self.tags[key.lower()] = (fields.get("content") or "").strip()
+        elif tag == "script" and "ld+json" in (fields.get("type") or "").lower():
+            self._in_jsonld = True
+            self._buf = []
+        elif tag == "title" and not self.page_title:
+            self._in_title = True
+            self._buf = []
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._in_jsonld:
+            self._in_jsonld = False
+            raw = "".join(self._buf).strip()
+            if raw:
+                try:
+                    self.jsonld.append(json.loads(raw))
+                except ValueError:
+                    pass
+        elif tag == "title" and self._in_title:
+            self._in_title = False
+            self.page_title = " ".join("".join(self._buf).split())
+
+    def handle_data(self, data):
+        if self._in_jsonld or self._in_title:
+            self._buf.append(data)
+
+
+def _walk_jsonld(nodes):
+    for node in nodes:
+        if isinstance(node, list):
+            yield from _walk_jsonld(node)
+        elif isinstance(node, dict):
+            yield node
+            if isinstance(node.get("@graph"), list):
+                yield from _walk_jsonld(node["@graph"])
+
+
+def _jsonld_author(value):
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, dict):
+        return (value.get("name") or "").strip()
+    if isinstance(value, list):
+        names = [_jsonld_author(v) for v in value]
+        return ", ".join(n for n in names if n)
+    return ""
 
 
 def allowed(url):
@@ -34,24 +84,42 @@ def extract(url, page, day):
     parser = Metadata()
     parser.feed(page)
     meta = parser.tags
-    published = meta.get("article:published_time") or meta.get("datepublished")
-    title = meta.get("og:title")
-    summary = meta.get("og:description") or meta.get("description")
-    author = meta.get("author") or meta.get("article:author")
-    if not (allowed(url) and title and summary and author and editorial.in_window(day,published)):
+    ld_title = ld_summary = ld_published = ld_author = ""
+    for obj in _walk_jsonld(parser.jsonld):
+        if not ld_title and isinstance(obj.get("headline"), str):
+            ld_title = obj["headline"].strip()
+        if not ld_summary and isinstance(obj.get("description"), str):
+            ld_summary = obj["description"].strip()
+        if not ld_published and isinstance(obj.get("datePublished"), str):
+            ld_published = obj["datePublished"].strip()
+        if not ld_author and obj.get("author"):
+            ld_author = _jsonld_author(obj["author"])
+    published = (meta.get("article:published_time") or meta.get("datepublished")
+                 or meta.get("og:article:published_time") or ld_published)
+    title = meta.get("og:title") or ld_title or parser.page_title
+    summary = meta.get("og:description") or meta.get("description") or ld_summary
+    author = meta.get("author") or meta.get("article:author") or ld_author
+    host = evidence.host(url)
+    if not author and evidence.belongs(host, evidence.OFFICIAL):
+        author = host
+    if not (allowed(url) and title and summary and author and editorial.in_window(day, published)):
         return None
-    return dict(title=title[:250],url=url,source=evidence.host(url),author=author[:120],
-                publishedAt=published,summary=summary[:900],kind="article")
+    return dict(title=title[:250], url=url, source=host, author=author[:120],
+                publishedAt=published, summary=summary[:900], kind="article")
 
 
 def verify(url, day):
-    try:
-        # No redirects to unreviewed hosts, cookies, or provider credentials.
-        html = subprocess.check_output(["curl","-q","--noproxy","*","-fsS","--max-time","9",
-                 "--max-filesize","3000000","--compressed","--",url],timeout=11)
-        return extract(url,html.decode("utf8",errors="replace"),day)
-    except (OSError,subprocess.SubprocessError,ValueError):
-        return None
+    # Direct first (bypass broken local proxy), then fall back to default proxy.
+    # No redirects to unreviewed hosts, cookies, or provider credentials.
+    base = ["curl", "-q", "-fsS", "--max-time", "9", "--max-filesize", "3000000", "--compressed",
+            "-A", "ai-daily-verifier/2.0 (+https://aidaily.zhang.sarl/)"]
+    for extra in (["--noproxy", "*"], []):
+        try:
+            html = subprocess.check_output(base + extra + ["--", url], timeout=11, stderr=subprocess.DEVNULL)
+            return extract(url, html.decode("utf8", errors="replace"), day)
+        except (OSError, subprocess.SubprocessError, ValueError):
+            continue
+    return None
 
 
 def main(day):

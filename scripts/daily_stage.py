@@ -155,6 +155,23 @@ def promote(day, work):
         marker.write_text(json.dumps(entries))
         marker.replace(PENDING/"manifest.json")
         recover()
+    # Emit quality telemetry & trim heavy staging copies (keep tiny work/tmp for audit).
+    try:
+        rows = [json.loads(l) for l in (Path(paths(day)[1])).read_text().splitlines() if l.strip()]
+        sel = [r for r in rows if r.get("selected")]
+        h_cnt = sum(1 for r in sel if r.get("section") == "头条")
+        c_cnt = sum(1 for r in sel if r.get("section") == "核心动态")
+        b_cnt = sum(1 for r in sel if r.get("section") == "其他要闻")
+        p_cnt = sum(1 for r in sel if r.get("category") == "paper")
+        print(f"QUALITY {day}: pool={len(rows)} selected={len(sel)} (头条={h_cnt} 核心={c_cnt} 要闻={b_cnt} paper={p_cnt})", flush=True)
+        if len(rows) >= 60 and h_cnt == 0:
+            print(f"WARN {day}: 大候选池({len(rows)}条)产出 0 条头条，请抽检评级是否偏紧", flush=True)
+        if p_cnt == 0 and any(r.get("category") == "paper" for r in rows):
+            print(f"WARN {day}: 候选池含论文但精选 paper=0", flush=True)
+    except (OSError, ValueError, KeyError):
+        pass
+    for heavy in ("data", "memory", "reports", "scripts", ".kimi-code"):
+        shutil.rmtree(work / heavy, ignore_errors=True)
 
 
 def archive(month):
@@ -191,23 +208,30 @@ def archive(month):
     subprocess.run(["bash","scripts/archive-month.sh",month,draft],check=True)
 
 
-def audit():
+def audit(days=None):
+    from evidence import url_key
+    files = sorted(Path("data/items").glob("*.jsonl"))
+    if days is not None:
+        files = files[-days:]
     seen = set()
     problems = 0
-    for path in sorted(Path("data/items").glob("*.jsonl")):
+    for path in files:
         day = path.stem
         report = Path(f"reports/{day[:7]}.md")
-        body = blocks(report.read_text()).get(day,"")
+        body = blocks(report.read_text()).get(day, "") if report.exists() else ""
         if not body:
-            print(day,"缺少日期标题")
+            print(day, "缺少日期标题")
             problems += 1
-        for i,line in enumerate(path.read_text().splitlines(),1):
+        for i, line in enumerate(path.read_text().splitlines(), 1):
+            if not line.strip():
+                continue
             row = json.loads(line)
-            url = row["url"].rstrip("/")
+            url = row["url"].strip()
+            ukey = url_key(url)
             warnings = []
-            if url in seen:
+            if ukey in seen:
                 warnings.append("历史重复")
-            seen.add(url)
+            seen.add(ukey)
             if row["selected"] and url not in body:
                 warnings.append("精选链接不匹配")
             if not row.get("publishedAt"):
@@ -215,9 +239,10 @@ def audit():
             if not row.get("category"):
                 warnings.append("缺分类")
             if warnings:
-                print(f"{path}:{i}",*warnings)
+                print(f"{path}:{i}", *warnings)
                 problems += 1
-    print("需核对",problems)
+    scope = f"最近{days}期" if days is not None else "全量"
+    print(f"需核对（{scope}）", problems)
     return problems
 
 
@@ -232,6 +257,9 @@ if __name__=="__main__":
     elif mode=="archive":
         archive(*args)
     elif mode=="audit":
-        sys.exit(int(bool(audit())))
+        days = None
+        if len(args) >= 2 and args[0] == "--days" and args[1].isdigit():
+            days = int(args[1])
+        sys.exit(int(bool(audit(days=days))))
     else:
         sys.exit("未知操作")

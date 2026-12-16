@@ -40,7 +40,7 @@ python3 - "$ITEMS_FILE" "$TARGET_DIR" "$BLACKLIST" "$FILTERED" <<'PYEOF'
 import json
 import sys
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit
 
 items_path, target_dir, blacklist_path, filtered_path = sys.argv[1:5]
 errors = []
@@ -61,7 +61,18 @@ def is_blacklisted(url):
     host = (urlsplit(url).hostname or "").lower()
     return any(host == d or host.endswith("." + d) for d in blacklist)
 
-# 历史 URL（用于精确去重；规范化：去末尾斜杠）
+def url_key(url):
+    p = urlsplit(url.strip())
+    host = (p.hostname or "").lower().rstrip(".").removeprefix("www.")
+    query = urlencode(sorted(
+        (k, v) for k, v in parse_qsl(p.query)
+        if not k.lower().startswith("utm_")
+        and k.lower() not in ("fbclid", "gclid")
+        and not (k.lower() == "f" and v.lower() == "rss")
+    ))
+    return host + p.path.rstrip("/") + ("?" + query if query else "")
+
+# 历史 URL（与 evidence.url_key 保持一致的规范化去重）
 history = set()
 for f in Path(target_dir).glob("*.jsonl"):
     for line in f.read_text(encoding="utf-8").splitlines():
@@ -73,7 +84,7 @@ for f in Path(target_dir).glob("*.jsonl"):
         except json.JSONDecodeError:
             continue
         if isinstance(u, str) and u.strip():
-            history.add(u.strip().rstrip("/"))
+            history.add(url_key(u))
 
 with open(items_path, encoding="utf-8") as f:
     lines = [l for l in f.read().splitlines() if l.strip()]
@@ -108,11 +119,12 @@ for i, line in enumerate(lines, 1):
         print(f"WARN line {i}: 聚合站黑名单来源，剔除: {url}", file=sys.stderr)
         dropped_blacklist += 1
         continue
-    if url.rstrip("/") in history:
+    ukey = url_key(url)
+    if ukey in history:
         print(f"WARN line {i}: URL 与历史记录重复，剔除: {url}", file=sys.stderr)
         dropped_dup += 1
         continue
-    history.add(url.rstrip("/"))  # 本批内去重
+    history.add(ukey)  # 本批内去重
     kept.append(line)
 
 if errors:

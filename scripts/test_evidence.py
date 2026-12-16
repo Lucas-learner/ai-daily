@@ -49,3 +49,36 @@ class EvidenceTests(unittest.TestCase):
         for group in site["load_rss_feeds"]().values():
             for row in group:
                 self.assertNotIn("|",row["url"])
+
+    def test_canonical_url_key_and_hf_daily_papers_window(self):
+        self.assertEqual(
+            evidence.url_key("https://www.36kr.com/newsflashes/123?f=rss&utm_source=feed"),
+            evidence.url_key("https://36kr.com/newsflashes/123/"),
+        )
+        feed = runpy.run_path(str(Path(__file__).with_name("fetch-rss.py")))
+        self.assertEqual(
+            feed["normalize_url"]("https://www.36kr.com/newsflashes/123?f=rss&utm_medium=x"),
+            feed["normalize_url"]("https://36kr.com/newsflashes/123/"),
+        )
+        # HF Daily Papers: arXiv publishedAt is 4 days old, but submittedOnDailyAt is in window.
+        sample = [{
+            "publishedAt": "2026-12-10T19:00:00.000Z",
+            "paper": {
+                "id": "2612.18501",
+                "title": "Test World Model Paper",
+                "upvotes": 142,
+                "publishedAt": "2026-12-11T00:00:00.000Z",
+                "submittedOnDailyAt": "2026-12-15T00:00:00.000Z",
+                "summary": "A world model summary.",
+            },
+        }]
+        cutoff = dt.datetime(2026, 12, 15, 0, 0, tzinfo=dt.timezone.utc)
+        end = dt.datetime(2026, 12, 16, 0, 0, tzinfo=dt.timezone.utc)
+        import json
+        from unittest.mock import patch
+        with patch.dict(feed["fetch_hf_papers"].__globals__, {"fetch_bytes": lambda _u: json.dumps(sample).encode()}):
+            _, papers, err = feed["fetch_hf_papers"](cutoff, end, "2026-12-16")
+        self.assertIsNone(err)
+        self.assertEqual(len(papers), 1)
+        self.assertIn("142↑", papers[0]["title"])
+        self.assertEqual(papers[0]["publishedAt"], "2026-12-15T00:00:00+00:00")

@@ -71,6 +71,12 @@ def publish(live, stage, date, digest):
             exchange(live/name, stage/name)
         print("线上检查未通过，已恢复上一版", file=sys.stderr)
         raise
+    for extra in ("feed.xml", "sitemap.xml"):
+        src = stage / extra
+        if src.is_file() and not src.is_symlink():
+            tmp_dst = live / f".{extra}.tmp"
+            shutil.copyfile(src, tmp_dst)
+            tmp_dst.replace(live / extra)
     if previous.exists():
         exchange(stage, previous)
     else:

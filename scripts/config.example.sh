@@ -3,12 +3,16 @@
 # 使用方法：cp scripts/config.example.sh scripts/config.sh，然后填入真实值。
 # scripts/config.sh 已被 .gitignore 忽略，不会进入 git（避免手机号等隐私泄漏到公开仓库）。
 
-# iMessage 通知接收人（手机号或邮箱）。留空则不发送任何通知。
-# 失败时始终通知（若已配置）；用于 cron-run.sh 的失败告警与昨日缺席检测。
+# 通知默认以飞书卡片（~/.local/bin/notify --channel aidaily）为主；
+# 如需额外开启 iMessage 兜底告警，设为 1 并填写 NOTIFY_TO（手机号或邮箱）。
+IMESSAGE_ENABLED=0
 NOTIFY_TO=""
 
-# 成功时是否也发送一行简报：1 发送 / 0 不发送
+# 成功时是否同步触发 notify（含可选 iMessage）；0 时仅发飞书卡片，1 时同时发 iMessage
 NOTIFY_ON_SUCCESS=0
+
+# iCloud 辅助同步开关（1 开启 best-effort 60s 超时不阻断发布；0 关闭）
+ICLOUD_SYNC_ENABLED=0
 
 DEEPSEEK_MODEL="deepseek-flash"
 DEEPSEEK_LOW_CNY=10  # 仅在备用调用时查询余额，设 0 关闭

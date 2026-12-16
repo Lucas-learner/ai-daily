@@ -27,6 +27,10 @@ Simon Willison | https://simonwillison.net/atom/everything/ | ai
 MarkTechPost | https://www.marktechpost.com/feed/ | ai
 Ars Technica | https://feeds.arstechnica.com/arstechnica/index | general
 MIT Technology Review | https://www.technologyreview.com/feed/ | general
+Wired AI | https://www.wired.com/feed/tag/ai/latest/rss | ai | 6
+CNBC Tech | https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910 | general | 6
+Bloomberg Tech | https://feeds.bloomberg.com/technology/news.rss | general | 6
+Financial Times Tech | https://www.ft.com/technology?format=rss | general | 6
 
 # 海外研究、开发工具、政策与芯片（每源最多 3 条）
 Microsoft Research | https://www.microsoft.com/en-us/research/feed/ | general | 3

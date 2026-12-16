@@ -11,11 +11,16 @@ BLACKLIST = {s.strip() for s in Path(__file__).with_name("aggregator-blacklist.t
              if s.strip() and not s.startswith("#")}
 OFFICIAL = set(("openai.com anthropic.com claude.com deepmind.google blog.google google.com aws.amazon.com "
                 "microsoft.com github.blog nvidia.com apple.com cloudflare.com huggingface.co arxiv.org "
-                "ftc.gov nist.gov sec.gov europa.eu deepseek.com kimi.com qwen.ai").split())
+                "ftc.gov nist.gov sec.gov europa.eu gov.uk whitehouse.gov congress.gov "
+                "deepseek.com kimi.com qwen.ai meta.com ai.meta.com x.ai mistral.ai "
+                "alibaba.com alibabacloud.com baidu.com tencent.com huawei.com "
+                "tsmc.com amd.com intel.com broadcom.com oracle.com").split())
 MEDIA_DOMAINS = set(("theverge.com techcrunch.com qbitai.com leiphone.com 36kr.com ithome.com infoq.cn "
                      "infoq.com arstechnica.com technologyreview.com semianalysis.com spectrum.ieee.org "
                      "eetimes.com tomshardware.com reuters.com bloomberg.com ft.com wsj.com nature.com "
-                     "science.org theinformation.com caixin.com cnbc.com wired.com nytimes.com theguardian.com apnews.com bbc.com politico.com scmp.com").split())
+                     "science.org theinformation.com caixin.com cnbc.com wired.com nytimes.com theguardian.com "
+                     "apnews.com bbc.com politico.com scmp.com semafor.com theregister.com venturebeat.com "
+                     "axios.com forbes.com economist.com siliconangle.com the-decoder.com").split())
 RELAY = re.compile(r"转载|据(?:路透|彭博|华尔街日报|金融时报)|转引|编译|援引|据外媒|综合报道|早报|新闻汇总|press release|syndicated",re.I)
 
 
@@ -28,8 +33,13 @@ def belongs(domain, names):
 
 
 def url_key(url):
-    p = urlsplit(url)
-    query = urlencode(sorted((k,v) for k,v in parse_qsl(p.query) if not k.lower().startswith("utm_")))
+    p = urlsplit(url.strip())
+    query = urlencode(sorted(
+        (k, v) for k, v in parse_qsl(p.query)
+        if not k.lower().startswith("utm_")
+        and k.lower() not in ("fbclid", "gclid")
+        and not (k.lower() == "f" and v.lower() == "rss")
+    ))
     return host(url)+p.path.rstrip("/")+("?"+query if query else "")
 
 
