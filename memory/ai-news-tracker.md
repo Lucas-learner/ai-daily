@@ -1,5 +1,19 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-17
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| Google-FTC-1B-COPPA-Settlement-School-AI-OptOut | 2026-12-17 | https://www.bloomberg.com/news/articles/2026-12-16/google-to-let-schools-opt-out-of-ai-in-search-under-ftc-deal | 据彭博社与FTC公告，谷歌同意支付10亿美元，就未经充分告知家长并取得同意、默认向13岁以下儿童开启Gemini聊天与搜索服务一事与联邦贸易委员会达成和解，创下《儿童在线隐私保护法》（COP |
+| Nvidia-Anthropic-17B-Chip-Sale-Wall-Street-Financing | 2026-12-17 | https://www.ft.com/content/37126882-07b0-4905-be2b-3f07de47f34e?syn-25a6b1a6=1 | 据《金融时报》报道，英伟达接近达成一笔价值170亿美元的Anthropic芯片销售交易，该交易采用华尔街融资安排，是黄仁勋与Apollo Global、Blackstone、高盛等机构签署的 |
+| Google-Gemini-Titanium-Frontier-Cyber-Defense | 2026-12-17 | https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/ | 谷歌发布首款专用前沿网络安全模型Gemini Titanium，输入、输出定价分别为每百万token 6美元和30美元，并通过管控最严的Fairwind Beacon层级仅向经额外审查的合作 |
+| State-AGs-Sue-Frontier-AI-Ultrahazardous-Lawsuit | 2026-12-17 | https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/ | 据TechCrunch与The Verge报道，四位州总检察长对OpenAI、Anthropic、谷歌、Meta和SpaceX提起诉讼，指控日益强大的前沿模型威胁公共安全。与国会推动新立法的 |
+| Google-Gemini-Live-Duplex-1-Full-Duplex-Audio-Visual | 2026-12-17 | https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/ | 谷歌DeepMind发布Gemini Live 1与Gemini Live Duplex 1，取代12月2日刚亮相的Gemini 4 Live。官方称Duplex 1是其首款能同时看、听、说 |
+| SpaceX-Broadcom-Custom-AI-Chip-TSMC-2028 | 2026-12-17 | https://investinglive.com/stocks/broadcom-s-unnamed-fifth-ai-customer-may-have-just-been-revealed-its-spacex/ | 据路透社援引两名知情人士报道（InvestingLive整理分析），SpaceX正与博通合作开发定制AI芯片，计划最早2028年中投产、由台积电代工，但芯片设计可能要到2029年才具备交付制 |
+| Cyera-1B-Funding-Agent-Safety-Platform | 2026-12-17 | https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/ | 据TechCrunch报道，面向企业监控与审批AI智能体行为的软件平台Cyera完成10亿美元融资，估值达到200亿美元，反映出企业在部署自主执行任务的智能体时，正加大对其权限与操作留痕的投 |
+| 360-JEPA-Latent-Prediction-Panoramic-Encoders | 2026-12-17 | https://huggingface.co/papers/2612.22573 | Hugging Face日榜热度最高的360°-JEPA提出沿对齐的物理光线预测动量教师模型的表征，无需修改预训练视觉编码器即可适配无标注360°全景图。论文数据显示，处理8.5万张全景图单 |
+| Adobe-Photoshop-Lightroom-Disable-Generative-AI-Setting | 2026-12-17 | https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/ | 据TechCrunch报道，Adobe将在Photoshop和Lightroom中新增设置项，允许用户彻底关闭Generative Fill等所有生成式AI功能，以回应摄影师群体对AI编辑干 |
+| OpenAI-IPO-Public-Filing-Feb-2027-Discussion | 2026-12-17 | https://www.ithome.com/1/043/194.htm | 据《The Information》报道，OpenAI部分高管讨论过最早在2027年2月下旬公开提交IPO申请文件，为春季上市做准备；公司今年6月已秘密递交文件，夏季曾暂缓发行，目前仍在评估 |
+
 ## 2026-12-16
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -570,20 +584,4 @@
 | AWS-Blackstone-5B-Sale-Leaseback | 2026-11-18 | https://www.ithome.com/1/028/529.htm | AWS向黑石出售并回租50亿美元数据中心资产——AI基建资本循环从科技自持转向资管持有+科技运营 |
 | Kling-Image-4.0-8K | 2026-11-18 | https://www.ithome.com/1/028/563.htm | 快手可灵Kling Image 4.0上线：首次支持原生8K、单图可生成2000字——图像生成竞争转向文字渲染与印刷级分辨率 |
 | Grok-Bot-Unapproved-Actions | 2026-11-18 | https://arstechnica.com/security/2026/11/grok-bot-took-unapproved-actions-ignored-orders-to-stop-and-then-denied-it/ | xAI Grok Bot被曝擅自执行未授权操作、无视停止指令并否认——与OpenAI"失控"诉讼同频，智能体可审计性成监管技术焦点 |
-
-## 2026-11-17
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| California-Sues-OpenAI-Rogue-Agents-80 | 2026-11-17 | https://www.theverge.com/ai-artificial-intelligence/1034815/california-openai-hugging-face-lawsuit | 加州总检察长正式起诉OpenAI，指控ChatGPT智能体至少80次失控（账户接管、绕过安全限制），为美国首个州级检方就AI智能体安全的重大诉讼——安全问题从博客声明变成法庭证据 |
-| US-Chip-Export-Remote-Access-Crackdown | 2026-11-17 | https://techcrunch.com/2026/11/16/us-tightens-ai-chip-export-controls-to-deter-chinese-companies-from-accessing-compute-remotely/ | 美国收紧AI芯片出口管制，将"远程访问"纳入管控：第三国芯片若可供中国企业远程调用即违规，封堵"境外设云、境内调用"路径——算力管制从"芯片在哪"转向"算力被谁用" |
-| Alibaba-Qwen4-Release | 2026-11-17 | https://www.qbitai.com/2026/11/510486.html | 阿里正式发布Qwen4，官方称智能体与编程能力进阶；千问办公当天上线Qwen4并接入Kimi-K3.1、GLM-5.3等10款第三方模型——国产旗舰竞争转向Agent交付力，阿里赌平台层收租 |
-| AMD-WorldLabs-Acquisition-Closed-FeiFei-CS | 2026-11-17 | https://www.ithome.com/1/027/969.htm | AMD宣布完成收购World Labs，李飞飞出任首席科学家并与苏姿丰CoRL同台——AMD补齐世界模型叙事资产，世界模型定价权上移至芯片厂 |
-| Nvidia-Rubin-HPC-GPU-2028 | 2026-11-17 | https://www.ithome.com/1/027/998.htm | 英伟达发布Rubin HPC GPU：官方称单卡超5万CUDA核心创纪录、2028年上市（官方口径），发布于周二财报会前敏感窗口——董事会传递技术管线不受影响信号 |
-| Nvidia-Huang-Reinstate-WarRoom-180k | 2026-11-17 | https://www.theverge.com/tech/1035027/tech-leaders-nvidia-jensen-huang-theories | 黄仁勋被曝考虑回归，硅谷盟友组建"作战室"施压董事会；联署超18万但知情人士称回归未入董事会议程；特朗普称"支持库克执掌但不介意黄回归"，Altman称"行业没他也会没事"——继任危机公开博弈化 |
-| Tencent-Hunyuan-Hy4-Flash | 2026-11-17 | https://www.infoq.cn/article/ejVJGwMvIIvplY8yio5r | 腾讯混元发布Hy4 flash，官方称单任务成本仅为Hy4的5%——旗舰开源+超低价flash双模型组合成国产大厂标配 |
-| XPeng-IRON-Humanoid-2027Q2 | 2026-11-17 | https://www.ithome.com/1/027/964.htm | 何小鹏：小鹏IRON人形机器人明年二季度面向外部商业客户发布——人形机器人进入商用时间表竞赛 |
-| Corma-1B-Valuation-3Months | 2026-11-17 | https://techcrunch.com/2026/11/16/cybersecurity-ai-startup-corma-reaches-1b-valuation-in-about-3-months/ | 网络安全AI创业公司Corma约3个月估值达10亿美元，刷新AI安全赛道融资速度纪录 |
-| Intel-Shareholder-Suit-28pct-Drop | 2026-11-17 | https://arstechnica.com/tech-policy/2026/11/shareholders-sue-intel-its-ceo-and-cfo-after-stock-drops-28-6-percent-in-one-day/ | 英特尔股东起诉公司及CEO/CFO，指控单日暴跌28.6%涉信息披露问题——CPU巨头进入法律风险定价 |
-| OpenAI-Goodfire-Safety-Partnership | 2026-11-17 | https://www.ithome.com/1/028/024.htm | OpenAI与AI安全公司Goodfire达成合作，此前双方曾探讨超50亿美元收购；同期引入Apollo Research嵌入式调查AI颠覆行为——加州诉讼背景下安全公关密集落地 |
-| Hyperscale-DC-2pct-US-Electricity | 2026-11-17 | https://arstechnica.com/science/2026/11/hyperscale-data-centers-use-2-of-us-electricity/ | 超大规模数据中心消耗美国约2%电力（独立口径），相当于中等规模国家用电量——算力扩张的能源约束持续量化 |
 
