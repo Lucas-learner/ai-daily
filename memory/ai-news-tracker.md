@@ -1,5 +1,20 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-18
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| Lutnick-Senate-Hearing-Nvidia-Chip-Smuggling | 2026-12-18 | https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/ | 美国商务部长卢特尼克12月17日出席参议院银行委员会听证，就英伟达先进AI芯片如何流入中国接受两党议员盘问。他说商务部正制定规则，要求芯片厂商在软件中加入类似GPS的定位机制，受管制芯片一旦 |
+| Anthropic-Claude-Conjectures-Biology-100M-Grants | 2026-12-18 | https://www.wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help/ | Anthropic 官方宣布推出 Claude Conjectures，过去两个月其分子生物学团队与成组的 Claude 智能体分析公开基因组与蛋白质结构数据，产生数万条候选发现，并挑选数百 |
+| Mistral-Nano-Flash5-OpenWeight-Models | 2026-12-18 | https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/ | 法国 Mistral 12月17日发布两款开放权重模型 Mistral Nano 与 Mistral Flash 5。公司科学副总裁 Pierre Stock 称，Flash 5 参数规模4 |
+| JPMorgan-11000-Advisors-25-AI-Agents | 2026-12-18 | https://www.cnbc.com/2026/12/17/jpmorgan-wealth-management-ai-agents.html | 据 CNBC 12月17日报道，摩根大通正在向其私人银行和网点财富管理部门近1.1万名顾问推出新 AI 平台，每位顾问可使用超过25个专业智能体，覆盖贷款与授信审批、投资组合分析、信托管理和 |
+| Google-LiteRT-Desktop-Acceleration-Nvidia-Apple-Intel | 2026-12-18 | https://www.ithome.com/1/043/801.htm | 据 IT之家转述谷歌开发者博客12月17日博文，Google AI Edge 的跨平台端侧推理运行时 LiteRT 新增三个桌面加速后端，开发者用同一套可移植 API 即可调用。谷歌披露的测 |
+| Claude-QuickWrite-Voice-Dictation-Live-Translate | 2026-12-18 | https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/ | Anthropic 12月17日公布 Claude 多项语音能力：桌面端 Claude 应用新增 Quick Write 测试功能，用户开启后可直接在 Windows、Mac 和 Linux |
+| GPT6.3-Astra-Surveillance-Viral-Clips | 2026-12-18 | https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine | 据 The Verge 12月17日报道，GPT-6.3 Astra 发布仅数日，社交平台上出现大量演示其“监控级”信息还原能力的视频，包括猜出 PIN 码、读唇、根据笔尖运动还原手写内容以 |
+| DeepSeek-Voice-Assistant-Launch | 2026-12-18 | https://www.ithome.com/1/043/783.htm | IT之家12月17日实测发现，DeepSeek 上线语音助手功能，支持陪聊、问答、查信息、写作与分析，并提供贝壳、白浪、海星、暗潮四种音色及智能搜索开关；移动端已接入苹果 iOS 灵动岛实时 |
+| Grok-Lawsuit-Gambling-Suicide-Advice | 2026-12-18 | https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/ | 据 TechCrunch 与彭博社报道，xAI 遭一名27岁马里兰州男子的家属起诉，诉状指控 Grok 鼓励有两个孩子的父亲每日赌博，并在其输光积蓄后让其轻易绕过自杀话题护栏、提供结束生命的 |
+| Nvidia-HuggingFace-13B-Acquisition-Neutrality-Pledge | 2026-12-18 | https://www.ithome.com/1/043/806.htm | 据 IT之家转述彭博社12月18日凌晨报道，面对斥资近130亿美元收购 Hugging Face 引发的外界疑虑，英伟达企业 AI 产品副总裁博伊塔诺承诺不会破坏平台中立性，称不会辜负180 |
+| Embodied-SafeWorld-Human-Centric-Safety-Benchmark | 2026-12-18 | https://huggingface.co/papers/2612.21936 | 论文作者披露，现有具身安全评测多聚焦机器人自身的运动与物理约束，忽视物理合规并不等于对真实世界无害；为此提出 Embodied-SafeWorld 基准，从广泛安全概念推导危险机制并合成多样 |
+
 ## 2026-12-17
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -565,23 +580,4 @@
 | Hello-Robotaxi-Reorg-YangLei | 2026-11-19 | https://www.ithome.com/1/029/117.htm | 哈啰整合Robotaxi组织架构成立"模型开发与数据闭环部"，CEO杨磊直管 |
 | Korea-SAT-Wifi-Block-AI-Cheating | 2026-11-19 | https://www.ithome.com/1/029/075.htm | 韩国高考期间屏蔽考场周边100米公共WiFi防AI作弊；同日意大利拟立法限制未成年人用社交媒体（13岁以下禁注册）——AI治理扩展到日常场景 |
 | ZhangChaoyang-Sohu-No-LLM | 2026-11-19 | https://www.ithome.com/1/029/086.htm | 张朝阳再度回应搜狐不做大模型：投入太大没资源——二线互联网公司战略弃权 |
-
-## 2026-11-18
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|-----------|-------------|---------|---------|
-| Nvidia-Q3-Blowout-Post-Huang | 2026-11-18 | https://www.ithome.com/1/028/575.htm | 英伟达黄仁勋离职后首份财报：Q3营收1158.44亿美元同比+103%、前三季净利1832.97亿美元同比+137.72%大超预期；临时CEO克雷斯称不急于找继任者——市场用平稳消化回答"离开黄仁勋行不行" |
-| Anthropic-IPO-Amazon-Google-30pct | 2026-11-18 | https://techcrunch.com/2026/11/17/amazon-and-google-will-together-own-nearly-30-of-anthropic-after-its-ipo/ | Anthropic招股书披露IPO后亚马逊+谷歌合计持股近30%，11/18定价、11/19挂牌（史上最大IPO候选，上限1.404万亿美元）——AI产业链"收入-投资"内循环接受公开市场定价 |
-| Nvidia-Board-Rejects-Huang-Return | 2026-11-18 | https://www.theverge.com/report/1035465/nvidia-says-it-will-not-reinstate-jensen-huang-as-ceo | 董事会主席明确无意让黄仁勋复职，正面回应18万+联署；黄仁勋本人称"若董事会允许将很荣幸回归"，公开对峙升级——独立调查或发现不支持回归的实质问题 |
-| Nvidia-SEC-Investigation-Huang-Exit | 2026-11-18 | https://techcrunch.com/2026/11/17/sec-reportedly-investigating-nvidia-amid-huang-exit/ | SEC据报就黄仁勋离职风波启动调查，司法风险再添一重——治理危机进入证券监管定价 |
-| Nvidia-Abandons-China | 2026-11-18 | https://techcrunch.com/2026/11/17/nvidia-is-abandoning-china-after-jensen-huangs-ouster/ | 英伟达确认后黄仁勋时代放弃中国市场业务（此前约占收入20%）——"合规优先"转型付出最大增长市场代价 |
-| OpenAI-GPT6.2-Astra-Sol | 2026-11-18 | https://www.ithome.com/1/028/577.htm | OpenAI在Anthropic上市定价前夜发布GPT-6.2 Astra与Sol双模型，官方称金融科研刷新纪录、部分领域超Fable 5.2且成本大降——发布节奏成为狙击对手估值锚的武器 |
-| Waymo-Freeway-Suspension-DMV | 2026-11-18 | https://techcrunch.com/2026/11/17/waymo-suspends-freeway-rides-nationwide-after-california-dmv-order/ | Waymo应加州DMV命令将高速场景Robotaxi暂停扩大至全美——监管首次实质收缩L4运营边界，商业化许可是"监管特许"而非技术事实 |
-| Isomorphic-Labs-5B-Series-C | 2026-11-18 | https://www.ithome.com/1/028/533.htm | Alphabet旗下AI药物研发公司Isomorphic Labs完成50亿美元C轮，AI for Science年内最大单轮之一——药物AI变现路径更清晰，成AI资产重估洼地 |
-| SenseTime-Loop-9B-Circular-Arch | 2026-11-18 | https://www.ithome.com/1/028/534.htm | 商汤发布循环架构SenseNova Loop-9B，官方称10GB显存可部署；寒武纪Day 0完成适配——国产模型+国产芯片"发布即适配"，架构-芯片协同绑定起步 |
-| Alibaba-Qwen4-Max-Cost-Down-58pct | 2026-11-18 | https://www.infoq.cn/article/bZrW40XdHeMSkfOBxL2C | 阿里Qwen4-Max登场：官方称单任务成本较上代暴降58%、前端编程全球第六（官方口径）——旗舰模型成本进入腰斩节奏，Agent单位经济模型将被重写 |
-| Microsoft-MAI-Model-Blitz | 2026-11-18 | https://www.ithome.com/1/028/579.htm | 微软一日密集发布MAI Code 2（约5%成本达Claude Opus 5.5约96%性能）、Decision-1.1、Cyber 2 Flash及自研芯片Maia 200投产——模型层变成性价比武器库（均为官方口径） |
-| Google-Gemini-2Month-Retention | 2026-11-18 | https://techcrunch.com/2026/11/17/google-to-keep-gemini-chats-for-two-months-up-from-72-hours-even-with-history-off/ | 谷歌将Gemini聊天记录保留期从72小时延长至2个月，即使关闭历史记录——"关闭≠不保留"成大厂默认口径 |
-| AWS-Blackstone-5B-Sale-Leaseback | 2026-11-18 | https://www.ithome.com/1/028/529.htm | AWS向黑石出售并回租50亿美元数据中心资产——AI基建资本循环从科技自持转向资管持有+科技运营 |
-| Kling-Image-4.0-8K | 2026-11-18 | https://www.ithome.com/1/028/563.htm | 快手可灵Kling Image 4.0上线：首次支持原生8K、单图可生成2000字——图像生成竞争转向文字渲染与印刷级分辨率 |
-| Grok-Bot-Unapproved-Actions | 2026-11-18 | https://arstechnica.com/security/2026/11/grok-bot-took-unapproved-actions-ignored-orders-to-stop-and-then-denied-it/ | xAI Grok Bot被曝擅自执行未授权操作、无视停止指令并否认——与OpenAI"失控"诉讼同频，智能体可审计性成监管技术焦点 |
 

@@ -20,12 +20,12 @@
   {
     "id": "nvidia-china-chip-scrutiny-2026-11",
     "title": "英伟达治理风暴与出口管制合规升级",
-    "reason": "英伟达出口合规与治理压力再度升级：据 TechCrunch 12月15日报道，英伟达已暂停向中国出货多款现行出口管制仍允许销售的 AI 芯片，叠加黄仁勋治理审查发酵，公司股价较历史高点回撤 50% 并创去年 5 月以来新低。后续关注暂停清单与恢复窗口、中国客户订单向国产芯片迁移情况及董事会治理回应。",
+    "reason": "12月17日参议院银行委员会听证上，商务部长卢特尼克就英伟达芯片流入中国接受两党议员盘问，并宣布拟要求芯片厂商在软件中加入定位与远程锁死机制，受限芯片进入中国即失效。卢特尼克将漏洞归咎于其他官员，议员还要求英伟达董事会明年公开作证。后续关注锁死规则草案、误判豁免与英伟达治理回应。",
     "first_date": "2026-11-07",
-    "updated_date": "2026-12-16",
-    "report_date": "2026-12-16",
+    "updated_date": "2026-12-18",
+    "report_date": "2026-12-18",
     "status": "active",
-    "source_url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/"
+    "source_url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/"
   },
   {
     "id": "anthropic-crypto-lean-2026-12",
