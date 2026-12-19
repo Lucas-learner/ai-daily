@@ -20,12 +20,12 @@
   {
     "id": "nvidia-china-chip-scrutiny-2026-11",
     "title": "英伟达治理风暴与出口管制合规升级",
-    "reason": "12月17日参议院银行委员会听证上，商务部长卢特尼克就英伟达芯片流入中国接受两党议员盘问，并宣布拟要求芯片厂商在软件中加入定位与远程锁死机制，受限芯片进入中国即失效。卢特尼克将漏洞归咎于其他官员，议员还要求英伟达董事会明年公开作证。后续关注锁死规则草案、误判豁免与英伟达治理回应。",
+    "reason": "12月18日CNBC披露的合规文件显示，英伟达要求云厂商直接上报疑似出口违规并审查客户的客户，部分芯片发货预计因此延迟。合规责任正从芯片库存追踪延伸至算力租赁环节，后续关注标准合同条款、商务部对云厂商的问责口径以及交付延迟范围。",
     "first_date": "2026-11-07",
-    "updated_date": "2026-12-18",
-    "report_date": "2026-12-18",
+    "updated_date": "2026-12-19",
+    "report_date": "2026-12-19",
     "status": "active",
-    "source_url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/"
+    "source_url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
   },
   {
     "id": "anthropic-crypto-lean-2026-12",
