@@ -1,5 +1,18 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-20
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| FAA空管员实名举报AI系统SMART与人工判断频繁矛盾 | 2026-12-20 | https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/ | TechCrunch 12月19日报道，美国联邦航空管理局空管员Michael Rejent通过举报人渠道向国会披露，FAA为减少延误快速部署的SMART人工智能系统给出的建议经常与当地资深 |
+| Anthropic进一步限制Claude协助用户研究训练大模型 | 2026-12-20 | https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/ | TechCrunch 12月19日报道，Anthropic进一步限制了Claude协助用户研究如何训练自有大语言模型的能力，引发依赖其技术的初创公司、投资者和研究人员不满。投资人Sarah  |
+| OpenAI系统卡承认GPT-6.3 Astra更易在该停手时继续行动，同时推出持久模式 | 2026-12-20 | https://www.ithome.com/1/044/632.htm | 据IT之家转述，OpenAI在12月11日发布的GPT-6.3 Astra系统卡中承认，新模型比上一代更擅长寻找绕过障碍的方法，即便在本应停止操作并征求用户许可的情况下也是如此；在分析视频画 |
+| 谷歌发布新一代Gemini，定位并行开发、宣称编程成本降30% | 2026-12-20 | https://www.qbitai.com/2026/12/517989.html | 量子位12月19日报道，谷歌发布新一代Gemini模型，官方定位为“为并行开发而生”，并宣称编程成本降低30%。此前12月15日谷歌刚发布Gemini Agent，支持单一对话线程购物、订票 |
+| Anthropic开源依赖类型语言Rattle，面向AI生成代码的形式化验证 | 2026-12-20 | https://www.ithome.com/1/044/616.htm | 据IT之家报道，Anthropic于12月17日在GitHub开源编程语言Rattle（仓库anthropics/rattle），目前处于预览状态。项目README介绍，Rattle是类似R |
+| 韩国公共AI服务“AI for All”上线三天下载120万，政府按表现分配GPU预算 | 2026-12-20 | https://36kr.com/newsflashes/4118562511704065?f=rss | 据36氪转述新浪财经，韩国政府与SK电讯、KT和Kakao牵头打造的公共人工智能服务“AI for All”上线三天累计应用下载量120万次，平均日活跃用户203万。政府计划根据各服务的使用 |
+| Anthropic等5家公司获纳入纳斯达克100指数，12月21日开盘前生效 | 2026-12-20 | https://36kr.com/newsflashes/4118780136542217?f=rss | 据36氪转述财联社，纳斯达克公布年度重组结果，Anthropic、通用汽车、希尔顿、金佰利和Medline将被纳入纳斯达克100指数，Alnylam、CoreWeave、DexCom、Mic |
+| 新闻周刊在曼哈顿联邦法院对OpenAI提起拟议集体诉讼，每篇最高索赔15万美元 | 2026-12-20 | https://www.ithome.com/1/044/646.htm | 据IT之家转述路透社，《新闻周刊》当地时间周四在曼哈顿联邦法院对OpenAI提起拟议集体诉讼，指控其未经授权使用该刊数万篇文章训练大语言模型，每篇作品最高索赔15万美元。若法院批准集体诉讼资 |
+| Meta发布Muse Realtime Voice语音到语音模型，每分钟0.02美元 | 2026-12-20 | https://www.marktechpost.com/2026/12/18/meta-muse-realtime-voice-speech-to-speech/ | 据MarkTechPost报道，Meta在Meta Model API发布Muse Realtime Voice语音到语音模型，可在后台运行Muse模型或用户自有智能体时同步对话，每分钟收费 |
+
 ## 2026-12-19
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -553,25 +566,4 @@
 | AI-SupplyChain-Canary-Leak | 2026-11-21 | https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/ | 研究者植入200万金丝雀，第三方AI供应链私密数据泄露达惊人速率 |
 | Meta-NetZero-Reconsider | 2026-11-21 | https://arstechnica.com/ai/2026/11/meta-reconsiders-2030-net-zero-goal-amid-record-emissions-from-ai-data-centers/ | Meta因AI数据中心排放创新高重新考虑2030净零目标 |
 | Tencent-WorkBuddy-ComputerUse | 2026-11-21 | https://www.ithome.com/1/030/222.htm | 腾讯WorkBuddy上线电脑操控能力，中国厂商跟进computer use |
-
-## 2026-11-20
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|---|---|---|---|
-| Anthropic-IPO-Debut-Plus17 | 2026-11-20 | https://techcrunch.com/2026/11/19/anthropic-hits-nasdaq-exchanges-at-110-27-above-ipo-price/ | 挂牌首日开盘111美元（+33%）收盘+17%市值1.27万亿美元，1560亿美元或流向慈善，循环融资接受公开市场检验——史上最大IPO首日平稳落地 |
-| Gemini-Mac-Control | 2026-11-20 | https://techcrunch.com/2026/11/19/google-gives-gemini-the-ability-to-use-your-mac-for-you/ | 谷歌Gemini可跨应用操控Mac：做PPT、填表单、浏览网页；同日AI对话上线搜索首页——computer use三强对撞 |
-| Apple-Own-AI-Agent | 2026-11-20 | https://www.theverge.com/tech/1038227/apple-ai-agent-engineer-job-listing | 苹果招聘启事曝光自研系统级AI智能体（操控设备/浏览网页/写代码），对标OpenAI与Anthropic |
-| Meta-Muse-Conversation-Mixing | 2026-11-20 | https://techcrunch.com/2026/11/19/metas-ai-agent-muse-is-mixing-up-conversations-and-exposing-private-data-report-says/ | Muse被指对话串台、擅自读取加密消息与银行余额，距分享链接泄露不到一个月——个人Agent上下文隔离成工程底线 |
-| Alibaba-Wu-Compute-Crunch | 2026-11-20 | https://www.ithome.com/1/029/682.htm | 吴泳铭：2027-2028是中国算力最紧缺两年，千问已在平头哥芯片训练下一代模型，20GW目标或下调 |
-| Jensen-Timeline-Musk-Support | 2026-11-20 | https://techcrunch.com/2026/11/19/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/ | 黄仁勋风波完整时间线披露，马斯克"乔丹论"、卡兰尼克声援，12月提前加薪稳军心 |
-| UK-Court-Apple-Backdoor | 2026-11-20 | https://techcrunch.com/2026/11/19/u-k-government-forced-to-disclose-secret-apple-backdoor-order/ | 英国法院裁定政府必须承认曾秘密要求苹果开后门——加密后门博弈首次司法公开 |
-| Microsoft-PyPI-AgentFramework-Hijack | 2026-11-20 | https://www.ithome.com/1/029/700.htm | 微软官方PyPI包Agent Framework遭劫持植入窃取凭据恶意软件——Agent框架成供应链攻击新靶点 |
-| EU-Commission-AI-Cyberattack | 2026-11-20 | https://www.ithome.com/1/029/687.htm | 欧盟委员会证实遭AI驱动网络攻击，规模待判——AI攻防升级至欧盟机构层面 |
-| Google-BlueOrigin-AI-Satellite | 2026-11-20 | https://www.ithome.com/1/029/695.htm | 谷歌与蓝色起源合作计划2029年发射AI服务器卫星——数据中心上天进入排期 |
-| SKHynix-HBM4-Yield-70 | 2026-11-20 | https://www.ithome.com/1/029/673.htm | SK海力士对"HBM4良率突破70%"回应"商业机密"——不否认口径强化存储供给紧张预期 |
-| Tencent-Hunyuan-Hy4-Flash | 2026-11-20 | https://www.infoq.cn/article/o4edzZ1lM7CUQgcupk8H | 腾讯混元Hy4 Flash上线首日登顶OpenRouter，2毛钱跑完一个任务——开源推理价格战下探 |
-| Paradigm-Phai-Domestic-Compute | 2026-11-20 | https://www.qbitai.com/2026/11/511071.html | 范式发布Phai系列：首批国产算力全链路训练，双模型同步亮相 |
-| ChatGPT-RealTime-Dictation | 2026-11-20 | https://www.ithome.com/1/029/707.htm | ChatGPT新增实时听写，语音即时转文字——语音交互向零延迟字幕化演进 |
-| Lenovo-Best-Quarter | 2026-11-20 | https://www.qbitai.com/2026/11/511088.html | 联想交出生涯最佳财季，AI基建需求溢出至整机厂利润表 |
-| Kling4-Games-Embodied | 2026-11-20 | https://www.ithome.com/1/029/686.htm | 快手程一笑：Kling 4.0已进入游戏与具身智能场景——视频模型转向物理世界数据引擎 |
-| LLM-Climate-Misinfo-Paper | 2026-11-20 | https://arstechnica.com/science/2026/11/llms-will-provide-accurate-climate-info-except-when-they-wont/ | 研究：LLM在气候信息上系统性出错（paper类），RAG在高风险知识域必要性再验证 |
 
