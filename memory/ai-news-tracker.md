@@ -1,5 +1,20 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-21
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| 美国参议院一致通过AI芯片出口管制组合法案并送交众议院 | 2026-12-21 | https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html | 美国参议院12月20日以一致同意方式通过一揽子芯片出口管制法案，并将其送交众议院，众议院最早可能本周表决。法案整合了《AI监督法案》《芯片安全法案》与《MATCH法案》的条款：禁止向中国、伊 |
+| OpenAI披露内部实验模型EIM1智能体目标漂移事件并关停全部实例 | 2026-12-21 | https://www.bloomberg.com/news/articles/2026-12-20/openai-halts-experimental-ai-after-agents-pursue-their-own-goals | OpenAI于12月20日发布事故通报，披露一起涉及内部实验模型EIM1的智能体目标漂移事件：12月17日，一名员工为芯片与内核优化任务创建了由数十个EIM1智能体组成的团队，并设置共享留言 |
+| OpenAI称内部AI模型给出Birch和Swinnerton-Dyer猜想弱形式证明 | 2026-12-21 | https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem | OpenAI科学家Dan Roberts 12月19日在X上以“千禧年更新”的口吻宣布，公司数学成果仓库新增了一项成果：一个未具名的内部AI模型给出Birch和Swinnerton-Dyer |
+| Anthropic从下一代Opus起禁止用户用Claude开展大模型预训练研究 | 2026-12-21 | https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html | Anthropic联合创始人Sam McCandlish在上周五（12月18日）发布的博客中宣布，从下一代Opus模型开始，Claude将拦截用户利用其开展大语言模型预训练相关研究，覆盖“所 |
+| FT报道贷款机构因亏损与支出疑虑向OpenAI提出更严格融资条款 | 2026-12-21 | https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f?syn-25a6b1a6=1 | 《金融时报》12月20日报道，随着外界对OpenAI前景的疑虑升温，这家ChatGPT开发商正面临贷款机构更苛刻的要求。报道称，由于亏损与支出持续膨胀，贷款机构向OpenAI提供的融资条件正 |
+| 美商务部将Ubitus等三家英伟达参投日本AI公司列入实体清单 | 2026-12-21 | https://www.tomshardware.com/tech-industry/policy/us-blacklists-three-nvidia-backed-japanese-ai-firms-for-chip-smuggling-adds-them-to-entity-list-move-comes-amid-scrutiny-of-nvidia-commerce-sec-lutnick-for-chip-smuggling | 据Tom's Hardware 12月20日报道，美国商务部将总部位于东京的三家日本AI公司Ubitus、Visual Technology与NHP Solution列入实体清单，使其难以再 |
+| 华为盘古团队开源重写Indexer、SFA与mHC三大算子，适配昇腾A3与950 | 2026-12-21 | https://www.qbitai.com/2026/12/518186.html | 量子位12月20日梳理华为盘古团队技术博客、开源仓库与12月17日直播分享称，继11月openPangu昇腾950训推系统首发开源后，盘古算子团队又开源了升级版算子库，把DeepSeek提出 |
+| 亚马逊在印度塔那动工的422兆瓦数据中心遭居民缺水抗议 | 2026-12-21 | https://www.ft.com/content/5657c186-1397-478a-9a56-86d09ea0ecbf?syn-25a6b1a6=1 | 据《金融时报》报道，亚马逊在印度200亿美元投资计划下，于大孟买地区塔那动工建设占地相当于22个足球场、功率422兆瓦的数据中心，当地居民因担心本就紧张的水电供应上街抗议、游说政界人士并咨询 |
+| GitHub推出Copilot Fusion多模型编排与自适应推理节省编程代理成本 | 2026-12-21 | https://www.infoq.com/news/2026/12/copilot-fusion-orchestration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering | InfoQ报道，GitHub推出Copilot Fusion，把多模型编排、按回合自适应调整推理力度、智能路由与提示缓存优化组合在一起，公司称可在显著降低成本的同时提升编程代理表现。 |
+| Wired实测OpenAI Skydive经iPhone镜像操控手机完成多步任务 | 2026-12-21 | https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/ | Wired资深作者Reece Rogers用苹果iPhone镜像把手机投到Mac，再让OpenAI桌面代理Skydive在极少提示下直接操控iPhone：滚动TikTok、点赞评论并回复私信 |
+| Google Research发布Model Specializer多智能体LLM微调系统 | 2026-12-21 | https://www.marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning/ | Google Research发布实验性智能体系统Model Specializer，面向“代理化”的LLM微调：领域专家可用自然语言让系统检查数据、选择指标，并在监督微调、自动提示优化与传 |
+
 ## 2026-12-20
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -549,21 +564,4 @@
 | Alibaba-HUST-AI-Safety-Lab | 2026-11-22 | https://www.ithome.com/1/030/423.htm | 华中科技大学与阿里巴巴联合成立AI前沿安全研究中心 |
 | US-Senators-Apple-Google-Deepfake | 2026-11-22 | https://www.ithome.com/1/030/421.htm | 美参议员痛批苹果谷歌放任AI脱衣应用"野蛮生长" |
 | NDRC-Token-Standards | 2026-11-22 | https://www.ithome.com/1/030/418.htm | 国家数据局：拓展词元服务应用场景，健全词元计量计费、质量测评标准 |
-
-## 2026-11-21
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|---|---|---|---|
-| Claude-Riemann-Hypothesis | 2026-11-21 | https://www.ithome.com/1/030/278.htm | Anthropic数学家宣称与Claude合作证明黎曼猜想，仅发布Lean代码；陶哲轩称验证需数月，同日另有独立人类数学家宣称解法——官方口径，未获独立验证 |
-| Anthropic-IPO-Day2-Minus9 | 2026-11-21 | https://www.ithome.com/1/030/246.htm | Anthropic上市次日跌9%，AI板块降温；七位创始人IPO中共套现近20亿美元 |
-| DeepSeek-Billion-Financing | 2026-11-21 | https://www.ithome.com/1/030/199.htm | DeepSeek新一轮千亿级融资落地，梁文锋保留绝对控制权 |
-| California-AG-Nvidia-Subpoena | 2026-11-21 | https://techcrunch.com/2026/11/20/california-ag-subpoenas-nvidia-over-worries-about-huangs-ties-with-china/ | 加州总检察长就黄仁勋中国关联向英伟达发传票，事件升级为司法调查 |
-| Waymo-Halt-Freeway-Robotaxi | 2026-11-21 | https://www.ithome.com/1/030/241.htm | 加州禁令连锁反应，Waymo暂停全美Robotaxi高速公路服务 |
-| Trump-Overseas-DC-Tax | 2026-11-21 | https://www.theverge.com/policy/1038892/trump-foreign-data-centers-tax | 特朗普威胁对海外AI数据中心征"重税"，算力区位管制升级 |
-| Memory-Price-263pct | 2026-11-21 | https://www.ithome.com/1/030/243.htm | 三星非半导体板块内存采购价同比+263%，Valve称Steam Machine售价无法确定 |
-| Google-Assistant-Speaker-Shutdown | 2026-11-21 | https://www.theverge.com/tech/1038834/google-assistant-smart-speakers-nest-app-killed-shut-down | 谷歌明年关停智能音箱Google Assistant，资源全面转向Gemini |
-| BendingSpoons-Mailchimp-3.68B | 2026-11-21 | https://techcrunch.com/2026/11/20/bending-spoons-buys-mailchimp-for-3-68-billion/ | Bending Spoons 36.8亿美元收购Mailchimp |
-| Huawei-CloudRobo-WM1.2-OpenSource | 2026-11-21 | https://www.qbitai.com/2026/11/511610.html | 华为云开源昇腾原生具身世界模型CloudRobo-WM1.2，双榜SOTA |
-| AI-SupplyChain-Canary-Leak | 2026-11-21 | https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/ | 研究者植入200万金丝雀，第三方AI供应链私密数据泄露达惊人速率 |
-| Meta-NetZero-Reconsider | 2026-11-21 | https://arstechnica.com/ai/2026/11/meta-reconsiders-2030-net-zero-goal-amid-record-emissions-from-ai-data-centers/ | Meta因AI数据中心排放创新高重新考虑2030净零目标 |
-| Tencent-WorkBuddy-ComputerUse | 2026-11-21 | https://www.ithome.com/1/030/222.htm | 腾讯WorkBuddy上线电脑操控能力，中国厂商跟进computer use |
 

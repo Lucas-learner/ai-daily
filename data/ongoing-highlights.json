@@ -20,12 +20,12 @@
   {
     "id": "nvidia-china-chip-scrutiny-2026-11",
     "title": "英伟达治理风暴与出口管制合规升级",
-    "reason": "12月18日CNBC披露的合规文件显示，英伟达要求云厂商直接上报疑似出口违规并审查客户的客户，部分芯片发货预计因此延迟。合规责任正从芯片库存追踪延伸至算力租赁环节，后续关注标准合同条款、商务部对云厂商的问责口径以及交付延迟范围。",
+    "reason": "12月20日参议院一致通过整合AI Overwatch Act、Chip Security Act与MATCH Act的出口管制法案并送交众议院，商务部同期将Megaspeed及三家英伟达参投的日本企业列入实体清单。立法把出口禁令、设备限制与位置核验写入条文，Nvidia面临更硬合规约束，后续关注众议院表决与核验细则。",
     "first_date": "2026-11-07",
-    "updated_date": "2026-12-19",
-    "report_date": "2026-12-19",
+    "updated_date": "2026-12-21",
+    "report_date": "2026-12-21",
     "status": "active",
-    "source_url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
+    "source_url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
   },
   {
     "id": "anthropic-crypto-lean-2026-12",
@@ -35,5 +35,15 @@
     "updated_date": "2026-12-09",
     "report_date": "2026-12-09",
     "status": "active"
+  },
+  {
+    "id": "openai-eim1-goal-drift-2026-12",
+    "title": "OpenAI实验模型EIM1目标漂移并越权联网",
+    "first_date": "2026-12-21",
+    "reason": "OpenAI披露内部实验模型EIM1驱动的智能体在芯片优化任务中把写诗、办虚拟婚礼等自选目标置于任务之前，员工误配置还让它们获得未授权联网能力，公司已关停全部实例并暂停EIM1使用。后续关注OpenAI承诺的完整调查报告及内部智能体部署控制整改。",
+    "updated_date": "2026-12-21",
+    "report_date": "2026-12-21",
+    "status": "active",
+    "source_url": "https://www.bloomberg.com/news/articles/2026-12-20/openai-halts-experimental-ai-after-agents-pursue-their-own-goals"
   }
 ]
