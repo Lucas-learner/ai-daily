@@ -1,5 +1,17 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-22
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| 美国众议院以331-0通过AI芯片出口管制组合法案并送交特朗普 | 2026-12-22 | https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia | 据The Verge转述，12月22日，美国众议院以331票全票通过一揽子芯片出口管制法案，送交总统特朗普签署。法案包含AI OVERWATCH Act、MATCH Act与Chip Sec |
+| Anthropic发布Claude Opus 5.6与Sonnet 5.6，定价不变 | 2026-12-22 | https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/ | 据TechCrunch转述，当地时间12月21日，Anthropic发布新一代模型Claude Opus 5.6与Sonnet 5.6，距5.5版本仅约三个月。两款模型重点提升编程、分析与视 |
+| OpenAI推出Voyager计划开放未发布模型GPT-Ada | 2026-12-22 | https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/ | OpenAI官网12月21日发布Voyager计划，向公司和研究人员开放内部称为“GPT-Ada”的下一能力级模型，应用于芯片设计、游戏开发、物理研究等长期难题。官方披露的早期成果包括：从零 |
+| OpenAI发布GPT-6.2 Cyber网络安全专用模型并放宽部分安全限制 | 2026-12-22 | https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/ | OpenAI当地时间12月21日发布网络安全专用模型GPT-6.2 Cyber，首批向Daybreak Red计划中通过资质审核的防御团队开放。官方称其在ExploitBench Plus基 |
+| 法院文件曝Meta下载盗版书时为安娜的档案做种82TiB | 2026-12-22 | https://www.ithome.com/1/045/410.htm | 据TorrentFreak报道，起诉Meta使用盗版书籍训练Llama的作者与出版商已在加州联邦法院提交简易判决动议。专家估算指控称，Meta在2022年10月至2024年6月通过BitTo |
+| 亚马逊与Instinct达成合作开放商品接入，结束对外部Agent封禁 | 2026-12-22 | https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration | 亚马逊与AI助手Instinct达成合作，允许其Agent在商品推荐中包含亚马逊商品并完成购买路径——此前亚马逊封禁了包括Meta Muse在内的所有外部Agent在其平台购物。交易仍保留A |
+| 谷歌删除承认AI搜索致网站点击下降的博文并致歉 | 2026-12-22 | https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/ | 谷歌当地时间12月20日晚删除了一篇谷歌云官方博客文章，并向TechCrunch承认属“编辑失误”。该文章承认随着AI搜索普及，点击链接查看原始来源的用户已“大幅减少”，与谷歌搜索部门一贯口 |
+| Meta推出Muse Network支持用户智能体之间直接协商日程 | 2026-12-22 | https://www.ithome.com/1/045/435.htm | Meta当地时间12月21日正式推出Muse Network，用户的个人智能体可与朋友的Muse直接对话协商聚餐时间，演示中双方查看各自日程后把饭局定在周四，且对方的Muse无需知道你的空闲 |
+
 ## 2026-12-21
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -548,20 +560,4 @@
 | Samsung-Hynix-Halved | 2026-11-23 | https://shattered.io/samsung-sk-hynix-halved-kospi-8000-first-half-rebound-forecast/ | 三星、SK海力士自高点回撤近半，AI估值压力传导存储链（编译来源，待回溯原稿） |
 | BADBOX-40B-Ad-Fraud | 2026-11-23 | https://www.ithome.com/1/030/624.htm | BADBOX僵尸网络卷土重来，日伪造约400亿次广告竞价请求 |
 | Bilibili-AI-Account-Survey | 2026-11-23 | https://www.ithome.com/1/030/609.htm | B站就"AI大肥鱼"智能体账号泛滥启动治理调研 |
-
-## 2026-11-22
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|---|---|---|---|
-| SEC-Nvidia-Accounting-Probe | 2026-11-22 | https://www.bjnews.com.cn/detail/1795239371129401.html | SEC据WSJ/路透消息对英伟达潜在会计问题展开调查，股价单日跌超13%较10月高点近腰斩——黄仁勋辞职后第三重监管冲击 |
-| AI-Selloff-SP500-Correction | 2026-11-22 | https://international.caixin.com/2026-11-21/102507412.html | 美股AI板块遭抛售：标普500单日跌3.7%进入回调区间、创18个月最大周跌幅，纳指年内转负，Anthropic上市第三日逼近发行价 |
-| GPT6.2-Astra-Embodied-2x | 2026-11-22 | https://www.qbitai.com/2026/11/511779.html | GPT-6.2 Astra具身任务成功率较上代翻倍（16项任务）——具身竞争进入量化阶段（官方口径） |
-| DeepSeek-V1-Author-Agent-Startup | 2026-11-22 | https://www.qbitai.com/2026/11/511570.html | DeepSeek V1核心作者创业项目曝光：开源Agent框架，获早期资本关注 |
-| Hunyuan-AMA-Hy-Small-Model | 2026-11-22 | https://www.qbitai.com/2026/11/511757.html | 姚顺雨×腾讯混元Reddit AMA，确认Hy系列小模型进入路线图 |
-| Oregon-Sues-OpenAI-2B | 2026-11-22 | https://www.techrepublic.com/article/news-oregon-openai-chatgpt-teen-safety-lawsuit/ | 俄勒冈州起诉OpenAI索赔至少20.35亿美元，指控ChatGPT危害青少年并与校园枪击案关联——州级AG以消费者保护法武器化AI安全议题 |
-| Signal-No-Screenshot-AI | 2026-11-22 | https://techcrunch.com/2026/11/21/signal-restricts-mobile-screenshots-as-it-confronts-existential-threat-of-ai-surveillance/ | Signal默认禁止移动端截图，称AI智能体读屏构成"生存性威胁"——隐私攻防转移到终端显示层 |
-| UN-Killer-Robots-Stalemate | 2026-11-22 | https://www.theverge.com/tech/1039554/un-regulations-killer-robots | 联合国未能就自主致命武器监管规则达成一致，谈判推迟——军工AI规则真空延续 |
-| Samsung-Memory-Locked-2031 | 2026-11-22 | https://www.ithome.com/1/030/475.htm | 消息称三星未来三年大部分存储产能已被锁定，有客户寻求供货保障至2031年——存储从周期生意变长约生意（渠道消息） |
-| Alibaba-HUST-AI-Safety-Lab | 2026-11-22 | https://www.ithome.com/1/030/423.htm | 华中科技大学与阿里巴巴联合成立AI前沿安全研究中心 |
-| US-Senators-Apple-Google-Deepfake | 2026-11-22 | https://www.ithome.com/1/030/421.htm | 美参议员痛批苹果谷歌放任AI脱衣应用"野蛮生长" |
-| NDRC-Token-Standards | 2026-11-22 | https://www.ithome.com/1/030/418.htm | 国家数据局：拓展词元服务应用场景，健全词元计量计费、质量测评标准 |
 

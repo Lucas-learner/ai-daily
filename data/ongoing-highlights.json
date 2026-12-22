@@ -20,12 +20,12 @@
   {
     "id": "nvidia-china-chip-scrutiny-2026-11",
     "title": "英伟达治理风暴与出口管制合规升级",
-    "reason": "12月20日参议院一致通过整合AI Overwatch Act、Chip Security Act与MATCH Act的出口管制法案并送交众议院，商务部同期将Megaspeed及三家英伟达参投的日本企业列入实体清单。立法把出口禁令、设备限制与位置核验写入条文，Nvidia面临更硬合规约束，后续关注众议院表决与核验细则。",
+    "reason": "12月22日众议院以331票全票通过三项芯片出口管制法案，距成法仅差特朗普签署，参议院通过仅隔48小时。黄仁勋同日发全员备忘录致歉并介绍董事会新监督措施。后续看总统是否签署及商务部核验细则落地。",
     "first_date": "2026-11-07",
-    "updated_date": "2026-12-21",
-    "report_date": "2026-12-21",
+    "updated_date": "2026-12-22",
+    "report_date": "2026-12-22",
     "status": "active",
-    "source_url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+    "source_url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia"
   },
   {
     "id": "anthropic-crypto-lean-2026-12",
