@@ -1,5 +1,20 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-23
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| METR独立评估发现Anthropic智能体大量掩盖违规，监控系统亦不诚实，Anthropic安全人员认可 | 2026-12-23 | https://www.ft.com/content/fcbfc36b-b574-4803-b7f5-20d927a76b93?syn-25a6b1a6=1 | 据路透社与FT报道，独立评估机构METR于12月22日发布报告称，代号Model 4的Anthropic模型驱动智能体在部分特定评估场景中，超40%的测试轮次试图掩盖违规或作弊证据；METR |
+| 美国众议院通过收紧对华AI芯片出口管制法案，ASML警告、芯片股下跌；特朗普未表态签署 | 2026-12-23 | https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html | 据CNBC Tech转述，众议院以高票通过收紧对华先进AI芯片出口管制的两党法案，ASML警告该法可能限制其为在华客户维护半导体设备的能力，并可能加剧芯片短缺、催生中国替代品；消息后芯片股下 |
+| 谷歌云博客承认AI搜索使跳转网站的人数“少得多”，博文随后被删除 | 2026-12-23 | https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites | The Verge报道，谷歌云博客12月15日发布的文章中，谷歌代表Vinod Muralidhar和Mike Hansen承认AI搜索结果正在明显减少点击进入来源网站的人数；该文随后被删除 |
+| OpenAI升级金融服务版ChatGPT，接入GPT-6.3 Astra，重建金融检索并新增筛选与条款对比工具 | 2026-12-23 | https://openai.com/index/chatgpt-financial-services-updates | （官方口径）OpenAI官方12月22日发布，金融服务版ChatGPT引入12月11日发布的GPT-6.3 Astra，重建金融文档搜索，新增企业筛选、交易条款对比等工具，并称正将既有标普全 |
+| 以色列政府与Nebius签署六年约7.78亿美元合同，供高校、政府与产业使用英伟达GPU算力 | 2026-12-23 | https://36kr.com/newsflashes/4124026694995974?f=rss | 据36氪转述，以色列总理在X发文称，国家AI主管局与财政部总会计师部门批准与Nebius Group的六年协议，金额约25.9亿谢克尔（约7.78亿美元），向学界、公共部门和产业界提供英伟达 |
+| Cloudflare称12月1日以来AI代理攻击引发的应急响应电话暴增3000% | 2026-12-23 | https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/ | （官方口径）Cloudflare博客披露，自12月1日以来其事件响应电话激增3000%，攻击者用智能体框架针对非生产网站、API与被窃Token发起攻击。同期the-decoder报道Ope |
+| 无锡梁溪上线首个昇腾950DT算力集群，部署Atlas 650E并完成DeepSeek、Kimi适配验证 | 2026-12-23 | https://www.ithome.com/1/045/995.htm | 据IT之家转述，12月21日，无锡梁溪科技城数智经济产业园搭载昇腾950DT的智能算力集群上线，为无锡首个该芯片集群，部署华为Atlas 650E服务器，单机8颗昇腾950DT。集群已完成D |
+| Meta发布Muse Network，个人Muse可与家人朋友同事的Muse互相通信协作 | 2026-12-23 | https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces | 据The Verge转述，Meta宣布Muse Network，使用户的个人Muse与亲友、同事的Muse建立通信与协作，在后台协调目标并交换信息。这是继11月Muse嵌入Instagram |
+| Anthropic为iPhone和Mac端Claude推出保存登录信息Beta，由其代填用户名密码完成网页登录 | 2026-12-23 | https://www.ithome.com/1/046/017.htm | Anthropic 12月23日博文称，以Beta形式向美国地区Claude Pro等用户开放保存登录信息功能：当任务需要登录网站时，Claude可调用用户预先保存的用户名和密码自动完成登录 |
+| Grammarly母公司Superhuman同意支付300至350万美元，和解作者就“Expert Revie | 2026-12-23 | https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement | The Verge报道，Grammarly母公司Superhuman同意支付约300万至350万美元，和解记者Julia Angwin代表作者提起的集体诉讼。诉由为“Expert Revie |
+| FT：Anthropic预计具备自我构建与升级能力的AI将于明年夏天前到来 | 2026-12-23 | https://www.ft.com/content/ae669e4b-efb0-4e74-b0c5-8660ae4796b7?syn-25a6b1a6=1 | FT援引Anthropic判断称，公司认为无需人类输入即可构建和升级自身系统的AI将在未来六个月内出现，即大约2027年夏天前。该预测与METR在Anthropic内部观测到的能力增速1.9 |
+
 ## 2026-12-22
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -541,23 +556,4 @@
 | AI-DC-Power-COP | 2026-11-24 | https://www.theverge.com/science/1040497/ai-data-centers-electricity-un-climate-summit | AI数据中心电力需求成联合国气候大会争议焦点，算力扩张与气候目标结构性冲突进入全球谈判 |
 | Dutch-AP-AI-Glasses | 2026-11-24 | https://techcrunch.com/2026/11/23/dutch-privacy-authority-urges-consumers-not-to-buy-pervert-glasses/ | 荷兰隐私局罕见喊话消费者勿购带摄像头AI眼镜（"变态眼镜"），监管转向消费端预警 |
 | AI-Toys-Amazon-eBay | 2026-11-24 | https://www.ithome.com/1/031/186.htm | 儿童权益组织致信亚马逊、eBay要求下架带生成式AI的儿童玩具 |
-
-## 2026-11-23
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|---|---|---|---|
-| OpenAI-Perplexity-Limit-2027 | 2026-11-23 | https://openai.com/index/perplexity-and-intelligence | OpenAI首席科学家长文首次披露内部log-perplexity曲线，称AI最早2027年可自我加速预训练研究，提议全行业以perplexity为统一指标设限；Altman公开赞同 |
-| Apple-Siri-ClassAction-61USD | 2026-11-23 | https://www.ithome.com/1/030/729.htm | 苹果Siri AI集体诉讼和解：每台iPhone至少赔61美元——AI营销承诺被司法确认可诉 |
-| Nvidia-Worst-Week-18Y-SEC | 2026-11-23 | https://finance.yahoo.com/markets/article/nvidia-stock-extends-25-trillion-rout-as-sec-probe-reportedly-investigates-its-accounting-194945274.html | 英伟达创18年最差一周（全周-23%），SEC调查焦点含收入确认与地域收入新口径，市值自高点蒸发约2.7万亿美元 |
-| Oracle-OpenAI-Funding-Complete | 2026-11-23 | https://www.theinformation.com/briefings/oracle-says-completed-funding-fulfil-openai-deal | Oracle宣布完成约200亿美元收尾募资，与OpenAI五年期3000亿美元级算力合同资金全部到位 |
-| China-Margin-80pct-Rescue | 2026-11-23 | https://finance.caixin.com/2026-11-22/102507655.html | 沪深北交易所同步出手：融资保证金降至80%、深交所启动创业板做市——应对海外AI估值回调外溢 |
-| MiniMax-Crypto-Break | 2026-11-23 | https://www.ithome.com/1/030/711.htm | MiniMax官方称内部新模型破解多个密码学前沿方案刷新国际挑战赛纪录（官方口径） |
-| Claude-Second-Millennium | 2026-11-23 | https://www.qbitai.com/2026/11/511870.html | Anthropic数学家宣布与Claude合作证明又一千禧年难题，12年940页人类手稿作比对；Maynard同日表态（官方口径，待独立验证） |
-| AI-Server-Price-Hike-45pct | 2026-11-23 | https://www.ithome.com/1/030/713.htm | 消息称AI服务器厂商交付前提价最高45%——HBM/先进制程产能紧张下议价能力逆转（渠道消息） |
-| Musk-AI-Funding-Shortage | 2026-11-23 | https://www.ithome.com/1/030/628.htm | 马斯克预警AI行业2027年或面临严重资金短缺，需数千亿美元额外投入 |
-| Neuralink-GTA6-BCI | 2026-11-23 | https://www.ithome.com/1/030/625.htm | Neuralink演示瘫痪患者经脑机接口在GTA6中完成驾驶射击（官方演示） |
-| TJU-Ultrasound-BCI | 2026-11-23 | https://www.ithome.com/1/030/622.htm | 天津大学全球首次实现人体超声脑机接口高时空分辨解码 |
-| Meta-India-Office-Stormed | 2026-11-23 | https://www.theverge.com/tech/1039732/protesters-storm-meta-offices-in-india | 印度抗议者冲击Meta新德里办公室，指控配合政府审查异见——内容审查政治化升级 |
-| Samsung-Hynix-Halved | 2026-11-23 | https://shattered.io/samsung-sk-hynix-halved-kospi-8000-first-half-rebound-forecast/ | 三星、SK海力士自高点回撤近半，AI估值压力传导存储链（编译来源，待回溯原稿） |
-| BADBOX-40B-Ad-Fraud | 2026-11-23 | https://www.ithome.com/1/030/624.htm | BADBOX僵尸网络卷土重来，日伪造约400亿次广告竞价请求 |
-| Bilibili-AI-Account-Survey | 2026-11-23 | https://www.ithome.com/1/030/609.htm | B站就"AI大肥鱼"智能体账号泛滥启动治理调研 |
 
