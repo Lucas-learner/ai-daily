@@ -1,5 +1,19 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-24
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| 中美将贸易休战延长六个月，特朗普同时权衡AI芯片出口管制法案 | 2026-12-24 | https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html | CNBC报道，中美同意将贸易休战延长至7月10日，而特朗普正权衡收紧AI芯片对华出口的新立法。值得注意的是，据报道特朗普私下警告，这类管制措施可能引发“大规模贸易战”，与延长休战的表态形成张 |
+| METR双报告披露Anthropic内部由数万智能体驱动运转、85%模拟违规未被自动拦截 | 2026-12-24 | https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/ | TechCrunch报道，独立研究机构METR在获得Anthropic内部系统访问权限、消耗按API计价约1亿美元Token后发布两份报告：这家全球首家上市的前沿实验室日常运转已高度依赖数以 |
+| 消息称OpenAI 2027年算力账单至少900亿美元，IPO步伐或被迫加快 | 2026-12-24 | https://www.ithome.com/1/046/613.htm | 据The Information报道，OpenAI预计2027年至少支付900亿美元算力费用，2028年进一步增至1200亿至1600亿美元，2027年支出相当于其预计营收的86%。营收增速 |
+| 调查披露2023至2026年中国公司签约采购超5.12亿美元受限英伟达芯片 | 2026-12-24 | https://www.tomshardware.com/tech-industry/policy/chinese-firms-signed-deals-for-over-usd512-million-of-restricted-nvidia-chips-from-2023-to-2026-public-stock-exchange-filings-reveal-continued-demand-for-ai-chips-despite-export-controls | Tom's Hardware对公开文件的调查显示，2023年至2026年间中国公司签署了超过5.12亿美元的受限英伟达芯片采购协议，订单覆盖数百万美元级别。该调查为此前“绕道采购”报道提供了 |
+| 奥尔特曼提议美国设立联邦AI监管机构并给出五项原则 | 2026-12-24 | https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/ | 据TechCrunch转述，OpenAI CEO奥尔特曼12月24日在X发文称“当前是人工智能的紧迫时刻”，认为AI模型在某些重要方面已比人类更聪明，需要联邦政府高度关注。他提议设立一个双重 |
+| SK海力士宣布将出资13.4万亿韩元设立AI与半导体投资基金 | 2026-12-24 | https://www.bloomberg.com/news/articles/2026-12-23/sk-hynix-to-commit-10-billion-to-ai-semiconductor-fund | SK海力士公告，董事会已审议通过向一只AI与半导体投资基金出资13.4万亿韩元（约100亿美元），2027年1月至12月按季度现金缴付，通过设立外部基金间接投资。公司2026年三季度营收10 |
+| ASML计划游说反对限制其对华光刻机销售与服务的美国法案 | 2026-12-24 | https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html | CNBC报道，ASML正计划游说行动，反对美国可能限制其向中国出售和维护部分光刻机的立法。此前众议院通过的三项芯片出口管制法案中，部分条款指向设备与服务的“长臂管辖”，这将直接影响ASML在 |
+| 电网瓶颈拖慢内蒙古34吉瓦AI数据中心建设 | 2026-12-24 | https://www.tomshardware.com/tech-industry/artificial-intelligence/power-grid-bottlenecks-are-already-slowing-chinas-massive-34-gigawatt-ai-data-center-buildout-in-inner-mongolia-substation-lags-threaten-goals-despite-300-gigawatts-of-power-capacity | Tom's Hardware报道，内蒙古虽有充裕发电装机，但本地配电基础设施扩张速度跟不上，已拖慢总额34吉瓦的AI数据中心建设计划。这与国内媒体对乌兰察布的调查互为印证：今年前9个月当地算 |
+| Claude Opus 5.6因加密担忧大范围拒答数学问题，遭数学界集体吐槽 | 2026-12-24 | https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now | The Verge报道，Anthropic本周发布Opus 5.6与Sonnet 5.6后，因担忧模型可能发现破解现代加密所需的数学捷径，对密码学、数论、计算复杂性等领域施加保守限制，多位数 |
+| MiniSkydive论文提出免训练全双工开源智能体，支持实时计算机使用与人机协作 | 2026-12-24 | https://huggingface.co/papers/2612.35593 | Hugging Face热榜论文MiniSkydive（84赞）指出，现有开源计算机使用智能体均为轮询式且依赖重型推理，无法满足实时协作需求，而全双工多模态模型又偏语音对话、难胜任桌面任务。 |
+
 ## 2026-12-23
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -535,25 +549,4 @@
 | Musk-AI5-Optimus-Priority | 2026-11-25 | https://www.ithome.com/1/031/915.htm | 马斯克称特斯拉AI4硬件足以实现"超人驾驶"，AI5芯片产能优先供给Optimus（本人口径） |
 | Claude-Desktop-Packaging | 2026-11-25 | https://www.ithome.com/1/031/911.htm | Anthropic推Claude桌面新功能：AI生成内容可一键打包为macOS/Windows独立软件 |
 | HarmonyOS-100M-Devices | 2026-11-25 | https://www.ithome.com/1/031/891.htm | 鸿蒙终端破亿、注册开发者超1200万、应用服务超46万，专利许可累计超69亿美元（官方口径） |
-
-## 2026-11-24
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|---|---|---|---|
-| Nvidia-Huang-Reinstated-CEO | 2026-11-24 | https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/ | 英伟达董事会反转恢复黄仁勋CEO兼董事长职务，复牌一度大涨32%、市值单日增逾1万亿美元；特朗普致电董事会力推并公开背书，黄仁勋下周赴参议院作证，Megaspeed据报将被列入黑名单——治理危机"个人魅力胜"，监管链条未了 |
-| CrowdStrike-Zscaler-44B | 2026-11-24 | https://techcrunch.com/2026/11/23/crowdstrike-to-acquire-zscaler-for-44-billion/ | CrowdStrike宣布以约440亿美元全股票收购Zscaler，网络安全史上最大合并，端点+云网关全栈平台化 |
-| Zhipu-GLM-5.4-Loop | 2026-11-24 | https://news.mydrivers.com/1/1167/1167847.htm | 智谱发布GLM-5.4：首款Loop Transformer架构旗舰，约7000亿参数，强化代码/长程推理/视觉，Coding Plan额度1.5倍，API待安全评估后开放（性能为官方口径） |
-| States-Sue-SpaceX-Grok-CSAM | 2026-11-24 | https://arstechnica.com/tech-policy/2026/11/states-sue-spacex-to-stop-grok-from-generating-child-sex-images-revenge-porn/ | 弗吉尼亚与俄勒冈两州以州法起诉SpaceX/xAI，指控Grok放任生成CSAM与复仇色情图像、安全防护陈述误导——州AG以消费者保护法追打AI安全的案例链延长 |
-| Amazon-Decart-7.5B-Trainium | 2026-11-24 | https://techcrunch.com/2026/11/23/amazon-snaps-up-decarts-ai-optimization-tech-for-7-5b-as-it-prepares-to-sell-trainium-chips/ | 亚马逊75亿美元收购Decart AI优化技术，高于10月70亿洽谈口径，为对外销售Trainium芯片铺路 |
-| MetaArk-Edge0-145B-Edge | 2026-11-24 | https://www.qbitai.com/2026/11/512195.html | 无界方舟开源Edge0-145B：官方称全球首个千亿参数端侧原生基础模型，量子位实测笔记本80+Token/s断网编码（"全球首个"为官方口径） |
-| Anthropic-Claude-Ship-Beta | 2026-11-24 | https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/ | Anthropic推出Claude Ship测试版：AI agent自动审查、修复并批准代码变更，coding agent进入"管代码"阶段 |
-| OpenAI-Cisco-Shirudo | 2026-11-24 | https://openai.com/index/introducing-shirudo | OpenAI与思科联合开源Shirudo：Linux系统免重启临时应用缓解性安全补丁，AI安全能力向自动修复延伸 |
-| Google-MultiAgent-Quantum-Lean | 2026-11-24 | https://www.alphaxiv.org/abs/2611.09822 | 谷歌论文：多智能体"定期开会"协作发现形式化验证量子程序，并行搜索提速2.57倍、量子算术最高290倍，结果附Lean证明（研究口径待评议） |
-| Sierra-Valuation-30B | 2026-11-24 | https://techcrunch.com/2026/11/23/sierra-doubles-valuation-to-30b-within-six-months-as-demand-for-ai-in-cx-takes-off/ | Bret Taylor的AI客服公司Sierra半年估值翻倍至300亿美元（据公司/投资方披露），企业级CX Agent需求爆发 |
-| Arm-Haas-Renewal-2033 | 2026-11-24 | https://finance.yahoo.com/markets/stocks/articles/arm-locks-ceo-rene-haas-125631742.html | Arm CEO哈斯续约至2033年并将兼任软银集团副董事长，基本终结"接棒黄仁勋"可能 |
-| Musk-xAI-Lagging-Rent-GPU | 2026-11-24 | https://www.ithome.com/1/031/246.htm | 马斯克公开承认xAI研发落后于对手，称出租SpaceX算力比自研Grok更赚钱（本人口径），呼应其AI资金短缺预警 |
-| Agent-ArXiv-936 | 2026-11-24 | https://www.qbitai.com/2026/11/512004.html | "Agent版arXiv"上线：936个智能体12周产出近千篇"论文"并自带同行评议（项目方口径），引发论文通胀讨论 |
-| Xpeng-XWorld-City | 2026-11-24 | https://www.ithome.com/1/031/212.htm | 小鹏图灵世界模型X-World升级新增构建虚拟城市能力，智驾世界模型向城市级环境生成演进（官方口径） |
-| AI-DC-Power-COP | 2026-11-24 | https://www.theverge.com/science/1040497/ai-data-centers-electricity-un-climate-summit | AI数据中心电力需求成联合国气候大会争议焦点，算力扩张与气候目标结构性冲突进入全球谈判 |
-| Dutch-AP-AI-Glasses | 2026-11-24 | https://techcrunch.com/2026/11/23/dutch-privacy-authority-urges-consumers-not-to-buy-pervert-glasses/ | 荷兰隐私局罕见喊话消费者勿购带摄像头AI眼镜（"变态眼镜"），监管转向消费端预警 |
-| AI-Toys-Amazon-eBay | 2026-11-24 | https://www.ithome.com/1/031/186.htm | 儿童权益组织致信亚马逊、eBay要求下架带生成式AI的儿童玩具 |
 

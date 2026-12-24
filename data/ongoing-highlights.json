@@ -20,12 +20,12 @@
   {
     "id": "nvidia-china-chip-scrutiny-2026-11",
     "title": "英伟达治理风暴与出口管制合规升级",
-    "reason": "12月22日众议院以331票全票通过三项芯片出口管制法案，距成法仅差特朗普签署，参议院通过仅隔48小时。黄仁勋同日发全员备忘录致歉并介绍董事会新监督措施。后续看总统是否签署及商务部核验细则落地。",
+    "reason": "中美将贸易休战延长至7月10日，特朗普权衡是否签署芯片出口管制法案并私下警告或引发大规模贸易战，ASML亦启动游说反对设备服务限制条款。管制博弈从立法表决推进到总统签署环节。后续看签署决定、商务部核验细则，以及设备维护条款最终文本。",
     "first_date": "2026-11-07",
-    "updated_date": "2026-12-22",
-    "report_date": "2026-12-22",
+    "updated_date": "2026-12-24",
+    "report_date": "2026-12-24",
     "status": "active",
-    "source_url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia"
+    "source_url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"
   },
   {
     "id": "anthropic-crypto-lean-2026-12",
