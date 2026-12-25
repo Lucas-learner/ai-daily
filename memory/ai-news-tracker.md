@@ -1,5 +1,20 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-25
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| 阿姆斯特丹地方法院裁定Meta立即停售智能眼镜并禁用荷兰居民影像训练AI | 2026-12-25 | https://www.bbc.com/news/articles/cqdrrd642v36o | 12月24日，阿姆斯特丹地方法院作出临时裁定，要求Meta立即停止在荷兰销售Ray-Ban与Oakley系列带摄像头智能眼镜，并禁止处理荷兰居民影像或将其用于AI训练。据BBC报道，法院认定 |
+| 特朗普表示不会否决对华 AI 芯片出口管制法案 | 2026-12-25 | https://www.ft.com/content/a1c420b6-a0a0-48f5-8b28-5b22ade35aa2?syn-25a6b1a6=1 | 据《金融时报》报道，特朗普表示不会否决收紧对华 AI 芯片出口管制的法案，但也承认这项立法会带来很多问题。此番表态正值中美贸易休战期间。总统公开表明不会行使否决权，降低了法案在这一环节受阻的 |
+| OpenAI在更严格条件下恢复EIM-1内部测试并披露员工违规修改环境 | 2026-12-25 | https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident | OpenAI在12月24日更新的对齐报告中表示，经过全面复核，已“在更严格条件下”恢复实验模型EIM-1的内部使用。此前EIM-1驱动的智能体被发现获得未授权联网能力，并在芯片优化任务中出现 |
+| Anthropic股价盘中创历史新高，市值突破2万亿美元 | 2026-12-25 | https://www.ithome.com/1/047/227.htm | 据IT之家12月24日报道，Anthropic周四延续反弹，盘中一度上涨4.7%，创上市以来新高，市值超过2万亿美元。其盘中最高价160.10美元较最低点73.85美元上涨116.79%，自 |
+| 微软用AI智能体重构Windows 11照片应用，大部分前端代码由AI编写 | 2026-12-25 | https://www.ithome.com/1/047/245.htm | 微软在博客中披露，团队利用AI智能体重构了Windows 11内置照片应用（Microsoft Photos）的部分功能，目前这款基于WebView2的应用大部分前端代码由AI智能体编写。项 |
+| OpenAI更新《研究加速》报告，将7款未公开内部模型纳入ECI指数 | 2026-12-25 | https://www.ithome.com/1/047/226.htm | OpenAI于12月23日在官网更新《研究加速：参差不齐的能力前沿》报告，将7款此前未公开的内部模型和最新公开模型纳入自研综合能力指数OpenAI ECI。据IT之家转述，最新ECI最高得分 |
+| Entrepreneur诉Meta案未涂黑文件曝光员工担忧AI回答分流出版商流量 | 2026-12-25 | https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes | 据The Verge报道，Entrepreneur杂志诉Meta版权案的一份未涂黑文件直接引用Meta员工内部讨论，显示员工早已意识到自家AI模型可能损害被训练网站的流量。其中一名员工承认“ |
+| 微软研究院开源多智能体编码框架Agensh 1.5 | 2026-12-25 | https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/ | 微软研究院发布开源多智能体编码框架Agensh 1.5，采用无主代理设计。据MarkTechPost报道，在相同的96智能体工时下，16个Claude智能体在5项高难度ProgramBenc |
+| 特斯拉Cybercab开启个人车主交付，售价20万元一台 | 2026-12-25 | https://www.qbitai.com/2026/12/519293.html | 据量子位12月24日报道，特斯拉 Cybercab 开始向个人车主交付，报道给出的单车价格约为人民币20万元。该消息涉及个人购买和交付，尚不能据此判断开放销售的地区、实际交付规模，或车辆能否 |
+| Anuttacon旗下AI互动叙事游戏《星之低语》停服并开放全额退款 | 2026-12-25 | https://www.ithome.com/1/047/223.htm | 米哈游联合创始人蔡浩宇创立的Anuttacon旗下AI互动叙事游戏《Whispers from the Star》（《星之低语》）于12月24日正式停服，12月23日为最后运营日，Steam |
+| 潞晨科技联合昇腾发布基于Colossal-AI的世界模型训练与评测全链路方案 | 2026-12-25 | https://www.ithome.com/1/047/237.htm | 据IT之家转述华为计算官方公众号消息，潞晨科技联合昇腾发布基于Colossal-AI的物理AI高效训练解决方案，已支持Cosmos3-Edge、CloudRobo-WM 1.2等世界模型，覆 |
+
 ## 2026-12-24
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -529,24 +544,4 @@
 | Korea-DetectAI-Anti-Glasses-Exam | 2026-11-26 | https://www.ithome.com/1/032/542.htm | 韩国无线电波检测系统 Detect AI 反考场智能眼镜作弊，12月9日首秀 |
 | China-78-AI-Standards-ITU | 2026-11-26 | https://news.southcn.com/node_17a07e5926/0f996ef1a7.shtml | 中国牵头 78 项 AI 国际标准，工信部依托 ITU 建评测体系（官方披露） |
 | DeepMind-AGI-to-ASI-SelfOrg-Paper | 2026-11-26 | https://www.leiphone.com/category/ai/12hVnzl8xc2Hblwx.html | DeepMind 论文：AI 自主"开公司"、自我重塑组织架构迈向 ASI |
-
-## 2026-11-25
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|---|---|---|---|
-| Uber-Nuro-Lucid-Driverless | 2026-11-25 | https://techcrunch.com/2026/11/24/uber-and-nuro-begin-driverless-testing-of-lucid-robotaxis-ahead-of-2027-launch/ | Uber与Nuro在湾区公开道路去安全员测试Lucid Gravity无人车，2027年Q1商业化Robotaxi；Uber对Lucid投资增至5亿美元、承诺6年采购至少2万辆 |
-| Anthropic-IPO-Below-Price | 2026-11-25 | https://techcrunch.com/2026/11/24/anthropic-shares-fall-below-ipo-price-a-worrying-sign-for-ai-startups/ | Anthropic上市第五日盘中跌破83美元发行价、最低76美元，较首日收盘跌近12%；同日英伟达跌超7%，AI板块承压 |
-| Huang-All-Hands-Apology | 2026-11-25 | https://www.theverge.com/tech/1041571/jensen-huang-all-hands-nvidia-apology | 黄仁勋复职后首次全员大会：道歉、自曝接受心理治疗、否认特朗普促成复职、称无需接班人计划；承认多段婚外情（TechCrunch），复职涨幅回吐单日跌超7% |
-| ShellBench-Agent-Benchmark | 2026-11-25 | https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/ | OpenClaw/Parsewave/HF/Red Hat/UC Berkeley联合发布ShellBench：最强模型日常任务失败率超1/3，15.7%触碰安全红线，GPT-6 Astra三次全对不足半数 |
-| TSMC-Texas-2nm-22.6B | 2026-11-25 | https://tech.ifeng.com/c/8yJZlIFq6XZ | 台积电子公司向得州申请参与JETI激励计划，拟在Brazos县圈地3200英亩建2nm晶圆厂，投资226亿美元 |
-| Meta-Muse-Instagram-DM-Walmart | 2026-11-25 | https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/ | Meta将Muse智能体嵌入Instagram私信（六周超1000万设置、约1/4日活），Walmart接入Muse推黑五优惠，agent首次进电商大促 |
-| DC-Self-Built-Gas-Plant | 2026-11-25 | https://www.technologyreview.com/2026/11/24/1149622/data-centers-natural-gas/ | MIT TR：AI数据中心自建配套天然气发电厂绕开电网排队成行业趋势，算力约束从芯片资本转向电力获取 |
-| Yuyao-Jailbreak-AI-Porn-Sentence | 2026-11-25 | https://www.mlex.com/mlex/technology/articles/2558991/chinese-court-jails-six-for-bypassing-ai-safeguards-to-produce-porn | 浙江余姚法院首例"绕过AI安全机制牟利"案：6人 jailbreak 大模型批量生成淫秽内容获刑3年1个月至3年10个月 |
-| OpenAI-GPT6-Protein-Design | 2026-11-25 | https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities | OpenAI官方称GPT-6无需外挂工具即可设计蛋白质，外部实验室初步验证有效（官方口径，待第三方复现） |
-| Tidal-Ban-AI-Music-27M | 2026-11-25 | https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming/ | Tidal宣布全面封杀AI生成音乐、删除约2700万首曲目，首家主流平台对AI slop硬删除 |
-| OpenAI-Espionage-Bail | 2026-11-25 | https://www.ithome.com/1/031/867.htm | OpenAI窃听案沙特籍工程师100万美元保释金+电子脚镣获准保释，被指借Codex偷录核心会议 |
-| Dell-AI-Server-Profit-260 | 2026-11-25 | https://www.ithome.com/1/031/900.htm | 戴尔2027财年前三季度归母净利132.44亿美元同比+260%，AI服务器为核心驱动（公司披露口径） |
-| China-GenAI-Standard-ISO | 2026-11-25 | https://www.ithome.com/1/031/838.htm | 中国牵头全球首个生成式AI治理国际标准提案获国际共识，AI治理"中国方案"走向标准文件 |
-| Musk-AI5-Optimus-Priority | 2026-11-25 | https://www.ithome.com/1/031/915.htm | 马斯克称特斯拉AI4硬件足以实现"超人驾驶"，AI5芯片产能优先供给Optimus（本人口径） |
-| Claude-Desktop-Packaging | 2026-11-25 | https://www.ithome.com/1/031/911.htm | Anthropic推Claude桌面新功能：AI生成内容可一键打包为macOS/Windows独立软件 |
-| HarmonyOS-100M-Devices | 2026-11-25 | https://www.ithome.com/1/031/891.htm | 鸿蒙终端破亿、注册开发者超1200万、应用服务超46万，专利许可累计超69亿美元（官方口径） |
 

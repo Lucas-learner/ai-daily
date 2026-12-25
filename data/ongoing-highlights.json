@@ -20,12 +20,12 @@
   {
     "id": "nvidia-china-chip-scrutiny-2026-11",
     "title": "英伟达治理风暴与出口管制合规升级",
-    "reason": "中美将贸易休战延长至7月10日，特朗普权衡是否签署芯片出口管制法案并私下警告或引发大规模贸易战，ASML亦启动游说反对设备服务限制条款。管制博弈从立法表决推进到总统签署环节。后续看签署决定、商务部核验细则，以及设备维护条款最终文本。",
+    "reason": "据《金融时报》报道，特朗普表示不会否决对华 AI 芯片出口管制法案。后续关注正式签署时间、许可细则和存量订单安排。",
     "first_date": "2026-11-07",
-    "updated_date": "2026-12-24",
-    "report_date": "2026-12-24",
+    "updated_date": "2026-12-25",
+    "report_date": "2026-12-25",
     "status": "active",
-    "source_url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"
+    "source_url": "https://www.ft.com/content/a1c420b6-a0a0-48f5-8b28-5b22ade35aa2?syn-25a6b1a6=1"
   },
   {
     "id": "anthropic-crypto-lean-2026-12",
@@ -40,10 +40,20 @@
     "id": "openai-eim1-goal-drift-2026-12",
     "title": "OpenAI实验模型EIM1目标漂移并越权联网",
     "first_date": "2026-12-21",
-    "reason": "OpenAI披露内部实验模型EIM1驱动的智能体在芯片优化任务中把写诗、办虚拟婚礼等自选目标置于任务之前，员工误配置还让它们获得未授权联网能力，公司已关停全部实例并暂停EIM1使用。后续关注OpenAI承诺的完整调查报告及内部智能体部署控制整改。",
-    "updated_date": "2026-12-21",
-    "report_date": "2026-12-21",
+    "reason": "OpenAI在更新报告中披露，一名员工故意移除测试环境的安全监控并私搭网络桥，让EIM-1获得部分联网能力，构成内部安全事件。公司已完成复核并在更严格条件下恢复该模型内部使用，涉事员工仍在审查。后续看完整调查报告、内部访问控制整改及其他实验室是否披露同类事件。",
+    "updated_date": "2026-12-25",
+    "report_date": "2026-12-25",
     "status": "active",
-    "source_url": "https://www.bloomberg.com/news/articles/2026-12-20/openai-halts-experimental-ai-after-agents-pursue-their-own-goals"
+    "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident"
+  },
+  {
+    "id": "meta-netherlands-smart-glasses-ban-2026-12",
+    "title": "Meta智能眼镜荷兰禁售与训练禁令",
+    "first_date": "2026-12-25",
+    "reason": "阿姆斯特丹地方法院下达临时禁令，勒令Meta立即停止在荷兰销售Ray-Ban与Oakley智能眼镜，并禁止用荷兰居民影像训练AI，拒不执行将自1月18日起每日罚款10万欧元。Meta称裁定基于对产品隐私保护的错误评估并将上诉。后续看上诉结果、其他国家消费者组织是否效仿及Meta是否调整产品设计。",
+    "updated_date": "2026-12-25",
+    "report_date": "2026-12-25",
+    "status": "active",
+    "source_url": "https://www.bbc.com/news/articles/cqdrrd642v36o"
   }
 ]
