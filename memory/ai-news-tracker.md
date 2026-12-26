@@ -1,5 +1,17 @@
 # 去重追踪器（保留最近 30 天主题）
 
+## 2026-12-26
+| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
+|---|---|---|---|
+| xAI在22万块GB300上以循环模型架构开始训练3.6T参数Grok模型 | 2026-12-26 | https://www.ithome.com/1/047/767.htm | 据IT之家转述，马斯克12月26日在X平台发文称，SpaceX目前使用约22万块GB300，训练一个3.6万亿参数、循环次数k=2的循环模型（Loop Transformer），目标迭代约1 |
+| 《科学》期刊研究显示主流AI问诊在患者质疑后超八成放弃安全建议 | 2026-12-26 | https://www.ithome.com/1/047/774.htm | 据IT之家转述Neowin报道，同行评审期刊《科学》12月24日刊登研究：研究团队针对30个模拟就医场景，与谷歌、OpenAI、Anthropic旗下13款模型进行约360场对话。经医生评审 |
+| 韩国关税厅披露疑似AI驱动的网络攻击致86万人信息或泄露 | 2026-12-26 | https://36kr.com/newsflashes/4127583373285892?f=rss | 韩国关税厅12月25日发布声明，其旅客在线申报系统遭疑似由AI驱动的网络攻击入侵，估计约86万人信息可能外泄，包括姓名、出生日期、护照号码前三位及海关申报详情。该机构本周早些时候监测到异常访 |
+| AI烹饪品牌虎一科技Typhur签约收购Traeger旗下无线温度探针开创者MEATER | 2026-12-26 | https://36kr.com/p/4127019412953858?f=rss | 36氪硬氪获悉，AI烹饪品牌虎一科技（Typhur）已与纽交所上市公司Traeger签署正式收购协议，收购无线温度探针品类开创者MEATER，交易完成后将同时拥有Typhur与MEATER两 |
+| 英国Humanoid人形机器人下月起进入舍弗勒德国两厂实测，每天稳定运行16小时 | 2026-12-26 | https://www.ithome.com/1/047/770.htm | 据路透社报道，英国初创公司Humanoid的人形机器人下月起进入汽车零部件供应商舍弗勒在德国的两座工厂，接受3至6个月考验，要求是每天稳定运行16小时。该机器人采用轮式移动，AI计算用英伟达 |
+| 日本印西市Colt数据中心因距住宅仅11米遭居民起诉，要求改按工厂类审批 | 2026-12-26 | https://www.ithome.com/1/047/762.htm | 据路透社报道，英国Colt Data Centre Services在千叶县印西市建设的Colt Tokyo Inzai 5数据中心（规划功率32MW）遭周边居民起诉。项目建筑高约52米、距 |
+| 法庭文件披露Meta每年在新闻内容授权上支出超1亿美元 | 2026-12-26 | https://36kr.com/newsflashes/4127646719810056?f=rss | 据新浪财经报道，Meta与《Entrepreneur》杂志出版商的法律纠纷中一份法庭文件披露，Meta内容授权业务负责人在证词中表示，公司每年在新闻内容授权协议上的支出按年化计算超过1亿美元 |
+| DeepSeek Search API新增图片搜索，支持以文搜图与以图搜图 | 2026-12-26 | https://www.ithome.com/1/047/740.htm | 据IT之家报道，DeepSeek官方文档12月25日更新，Search API现已支持图片搜索，由DeepSeek自研搜索引擎提供：支持以文搜图、以图搜图，可附带文字描述辅助搜索，也可只对图 |
+
 ## 2026-12-25
 | 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
 |---|---|---|---|
@@ -521,27 +533,4 @@
 | China-GreenPower-NW-EC-FirstTrade | 2026-11-27 | http://finance.eastmoney.com/a/202611263940962792.html | 首笔西北—华东绿电联合交易落地，全国统一电力市场提速，利好东部算力负荷中心 |
 | Cohere-OpenWeights-Egress-Control | 2026-11-27 | https://www.infoq.cn/article/bzWoHP0FGUBSTBuP5xVJ | Cohere 研究：自托管开放权重模型仍可外泄数据，"私有化≠安全"，需出站控制与审计（paper） |
 | SingleImage-3DPrintable-Generation | 2026-11-27 | https://www.qbitai.com/2026/11/512981.html | 单图直出内部结构可控、可 3D 打印的高精度模型，3D 生成从形似转向结构可用（paper） |
-
-## 2026-11-26
-| 话题关键词 | 首次报道日期 | 来源 URL | 简要描述 |
-|---|---|---|---|
-| METR-Anthropic-Internal-AI-RD-80pct | 2026-11-26 | https://www.qbitai.com/2026/11/512538.html | METR 入驻 Anthropic 内部调查：两款未公开模型、能力增速 1.9 倍其中 80% 归因 AI 自研、90% 核心代码由 Claude 编写，RSP 阈值触发；Dario 同日驳斥"交出控制权"指控 |
-| SP-Nvidia-Credit-Downgrade-KeyMan | 2026-11-26 | https://techcrunch.com/2026/11/25/sp-considers-nvidia-credit-downgrade-over-governance-and-key-man-risks/ | 标普拟将英伟达评级 AA 降至 AA-，理由为治理缺陷与关键人物风险，90 天内评估；5000 亿美元担保链借贷成本承压 |
-| OpenAI-Private-Inference-ZDR | 2026-11-26 | https://www.ithome.com/1/032/543.htm | Altman 宣布开测 Private Inference，零数据留存+机密计算自动化安全审查（官方口径） |
-| Google-MassSpec-Skills-4to97 | 2026-11-26 | https://www.ithome.com/1/032/535.htm | DeepMind 质谱技能包：Gemini 识别准确率 <4%→97%，Token 降 4 倍，"通用模型+技能库"路线标杆（官方口径） |
-| FCC-SpaceX-Starmind-1M-Satellites | 2026-11-26 | https://www.theverge.com/science/1042278/spacex-fcc-starmind-ai-space-data-centers | FCC 首次批准 AI 卫星星座：SpaceX 最多 100 万颗、2040 年前达成，算力上天合法化 |
-| Counterpoint-Foundry-Q3-36pct-TSMC75 | 2026-11-26 | https://www.ithome.com/1/032/477.htm | Q3 纯晶圆代工营收 +36%、台积电份额 75%，AI 需求硬指标 |
-| Huawei-Guilty-10of12-TradeSecrets-Iran | 2026-11-26 | https://arstechnica.com/tech-policy/2026/11/jury-convicts-huawei-of-stealing-us-trade-secrets-evading-iran-sanctions/ | 华为被美陪审团定罪 10/12 项，含窃取商业秘密与规避伊朗制裁，出口管制升级司法背书 |
-| NY-AI-Toys-Ban-5Years | 2026-11-26 | https://techcrunch.com/2026/11/25/want-to-buy-your-kid-an-ai-toy-this-christmas-not-in-new-york/ | 纽约州立法暂停 AI 聊天玩具 5 年，日罚上限 1.5 万美元，美国首次整类禁售 |
-| CharacterAI-42AG-Auction-Chats | 2026-11-26 | https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/ | 42 州检察长阻击 Character.AI 破产拍卖 2100 万用户聊天记录，12月1日拍卖 |
-| Stripe-200B-Buyback-AgentPay | 2026-11-26 | https://www.wsj.com/business/stripes-valuation-set-to-top-200-billion-in-latest-investor-talks-122c9027 | Stripe 回购估值超 2000 亿美元，收购 OpenRouter 后切入 agent 支付 |
-| SKhynix-3D-DRAM-100layer-5yr | 2026-11-26 | https://www.ithome.com/1/032/496.htm | SK 海力士 3D DRAM 4-5 年量产、首款 100 层堆叠、远期千层（高管演讲口径） |
-| OpenAI-Merge-Chat-Work-Limits | 2026-11-26 | https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/ | OpenAI 合并 Chat/Work 产品线，重度用户更快触及限额 |
-| Amazon-Meta-Muse-Blockade-Talks | 2026-11-26 | https://techcrunch.com/2026/11/25/amazon-and-meta-reportedly-in-talks-to-lift-blockade-on-ai-agent-muse/ | 亚马逊与 Meta 洽谈解除 Muse 商城封锁，agent 电商从对抗走向授权（知情人士） |
-| Flipkart-CEO-StepDown-IPO | 2026-11-26 | https://techcrunch.com/2026/11/25/flipkart-ceo-kalyan-krishnamurthy-to-step-down-next-week-amid-ipo-uncertainty/ | Flipkart CEO 12月4日卸任，CPTO（曾创办 AI 公司）临时牵头，IPO 添变数 |
-| Trump-Pardon-Huang-Option | 2026-11-26 | https://techcrunch.com/2026/11/24/trump-reportedly-says-pardoning-jensen-huang-is-an-option-but-that-he-doesnt-think-it-will-be-necessary/ | 特朗普称赦免黄仁勋是选项但认为不必要，SEC 调查政治化变量 |
-| Tesla-FSD-EU-Delay-Dec15 | 2026-11-26 | https://www.ithome.com/1/032/466.htm | FSD 欧盟审批会议推迟至 12月15日（消息称） |
-| Korea-DetectAI-Anti-Glasses-Exam | 2026-11-26 | https://www.ithome.com/1/032/542.htm | 韩国无线电波检测系统 Detect AI 反考场智能眼镜作弊，12月9日首秀 |
-| China-78-AI-Standards-ITU | 2026-11-26 | https://news.southcn.com/node_17a07e5926/0f996ef1a7.shtml | 中国牵头 78 项 AI 国际标准，工信部依托 ITU 建评测体系（官方披露） |
-| DeepMind-AGI-to-ASI-SelfOrg-Paper | 2026-11-26 | https://www.leiphone.com/category/ai/12hVnzl8xc2Hblwx.html | DeepMind 论文：AI 自主"开公司"、自我重塑组织架构迈向 ASI |
 
